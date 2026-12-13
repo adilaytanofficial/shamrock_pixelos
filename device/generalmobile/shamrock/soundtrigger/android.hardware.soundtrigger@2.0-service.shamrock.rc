@@ -1,0 +1,5 @@
+service vendor.soundtrigger-hal-2-0 /vendor/bin/hw/android.hardware.soundtrigger@2.0-service.shamrock
+    interface android.hardware.soundtrigger@2.0::ISoundTriggerHw default
+    class hal
+    user system
+    group system

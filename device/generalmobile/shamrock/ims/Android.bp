@@ -1,0 +1,13 @@
+cc_library {
+    name: "libbase_shim",
+    srcs: ["logging.cpp"],
+    shared_libs: ["libbase"],
+    vendor: true
+}
+
+cc_library {
+    name: "libshim_imsvt",
+    srcs: ["buffer_ims.cpp"],
+    shared_libs: ["libbase"],
+    vendor: false
+}

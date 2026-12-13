@@ -1,0 +1,7 @@
+type adsprpcd, domain;
+type adsprpcd_exec, exec_type, vendor_file_type, file_type;
+type adsprpcd_file, file_type, vendor_file_type;
+
+init_daemon_domain(adsprpcd)
+
+allow init adsprpcd_file:dir mounton;
