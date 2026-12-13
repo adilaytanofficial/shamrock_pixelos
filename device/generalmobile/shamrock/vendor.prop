@@ -179,7 +179,7 @@ ro.surface_flinger.set_touch_timer_ms=100
 ro.surface_flinger.set_display_power_timer_ms=1000
 ro.surface_flinger.support_kernel_idle_timer=true
 ro.sf.lcd_density=320
-debug.gralloc.map_fb_memory=1
+debug.gralloc.map_fb_memory=0
 
 # Force 810p override
 ro.config.density_override=320

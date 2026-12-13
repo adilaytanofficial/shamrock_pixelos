@@ -390,7 +390,7 @@ config SND_SOC_MSM8X16_WCD
 
 config SND_SOC_WCD_CPE
 	tristate
-	default y if SND_SOC_WCD9330=y || SND_SOC_WCD9335=y
+	default y if SND_SOC_WCD9330=y || SND_SOC_WCD9335=y || SND_SOC_MSM8X16_WCD=y
 
 config SND_SOC_MSM8909_WCD
 	tristate
@@ -567,10 +567,7 @@ config SND_SOC_ML26124
 	tristate
 
 config SND_SOC_TPA6130A2
-	bool "headphone pa TPA6130A2"
-	default n
-	help
-	It is for TPA6130A2
+	tristate
 
 config SND_SOC_MSM_STUB
 	tristate
@@ -581,9 +578,3 @@ config SND_SOC_MSM_HDMI_CODEC_RX
 	help
 	HDMI audio drivers should be built only if the platform
         supports hdmi panel.
-
-config SOUND_CONTROL_HAX_3_GPL
- 	tristate "new wcd93xx sound control hax"
-  	default y
-  	help
-  	  FauxSound WCD93xx chipset sound control hacks 3.0 for deeper hax

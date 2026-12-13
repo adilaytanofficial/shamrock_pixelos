@@ -176,10 +176,15 @@ PRODUCT_PACKAGES += \
     libtinyxml
 
 # Display: gralloc/qdutils/qdMetaData/memalloc/qservice are built from source in
-# hardware/qcom-caf/msm8952/display (64-bit safe). Only memtrack is still a
-# prebuilt, because no source module is shipped for it.
+# hardware/qcom-caf/msm8952/display (64-bit safe). memtrack and the HWC are
+# prebuilt: the validated combo is the LOS hwcomposer.msm8952.so (64-bit) with
+# the source-built gralloc. The prebuilt also guarantees the HWC lands on the
+# 64-bit path the composer service actually loads.
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/display/hw/memtrack.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/memtrack.msm8952.so
+    $(LOCAL_PATH)/prebuilt/display/hw/memtrack.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/memtrack.msm8952.so \
+    $(LOCAL_PATH)/prebuilt/display/hw/hwcomposer.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/hwcomposer.msm8952.so \
+    $(LOCAL_PATH)/prebuilt/bin/shamrock-kmsg.sh:$(TARGET_COPY_OUT_VENDOR)/bin/shamrock-kmsg.sh \
+    $(LOCAL_PATH)/prebuilt/etc/init/shamrock-kmsg.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/shamrock-kmsg.rc
 
 # Doze
 PRODUCT_PACKAGES += \

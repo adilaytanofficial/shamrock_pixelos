@@ -152,9 +152,16 @@ TARGET_COPY_OUT_VENDOR := vendor
 # Kernel
 #BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom user_debug=30 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlycon=msm_hsl_uart,0x78B0000 loop.max_part=7 androidboot.selinux=permissive
 #BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci loop.max_part=7 androidboot.selinux=permissive androidboot.force_normal_boot=1 console=tty0
-BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci earlyprintk loop.max_part=7 androidboot.selinux=permissive androidboot.verifiedbootstate=green buildvariant=userdebug console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0
+# The HSL UART console is not wired on production units; writing every
+# printk/init log to a 115200-baud serial port stalls init (vfs_write) and
+# eventually makes SystemProperties.native_set time out -> Android watchdog
+# kills system_server. LOS does not use it either.
+BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci earlyprintk loop.max_part=7 androidboot.selinux=permissive androidboot.verifiedbootstate=green buildvariant=userdebug
 BOARD_KERNEL_CMDLINE += androidboot.veritymode=disabled
-BOARD_KERNEL_CMDLINE += mdss_dsi_status.dsi_status_disable=1
+# NOTE: mdss_dsi_status.c is linked into the mdss_dsi module, so the kernel
+# command-line prefix must be "mdss_dsi." (the old "mdss_dsi_status." prefix
+# was ignored and the ESD status checker stayed enabled).
+BOARD_KERNEL_CMDLINE += mdss_dsi.dsi_status_disable=1
 BOARD_KERNEL_BASE := 0x80000000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_BOOTIMG_HEADER_VERSION := 0
@@ -163,6 +170,16 @@ BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 -
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_ARCH := arm64
+
+# The in-tree source (kernel/generalmobile/shamrock-108) is now the LOS
+# 3.10.108 tree, branch lineage-18.1, commit
+# 2e348833f33ea1902b3986d8b77836588bc665d7 (see its SOURCE.txt).
+# The validated prebuilt Image.gz-dtb is forced so a ROM build never compiles
+# the kernel and never hits the old 3.10.84 MDP5 hard-hang (QHSUSB 05c6:900e
+# at ~70-90 s). To build from source instead, clear
+# TARGET_FORCE_PREBUILT_KERNEL.
+TARGET_PREBUILT_KERNEL := device/generalmobile/shamrock/prebuilt/kernel
+TARGET_FORCE_PREBUILT_KERNEL := true
 TARGET_KERNEL_SOURCE := kernel/generalmobile/shamrock-108
 TARGET_KERNEL_CONFIG := shamrock_defconfig
 TARGET_KERNEL_VERSION := 3.10

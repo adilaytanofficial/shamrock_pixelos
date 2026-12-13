@@ -1,0 +1,8 @@
+service shamrock-kmsg /system/bin/sh /vendor/bin/shamrock-kmsg.sh
+    class core
+    user root
+    group root system
+    disabled
+
+on fs
+    start shamrock-kmsg

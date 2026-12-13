@@ -110,6 +110,10 @@ config ILLEGAL_POINTER_VALUE
 config STACKTRACE_SUPPORT
 	def_bool y
 
+config ILLEGAL_POINTER_VALUE
+	hex
+	default 0xdead000000000000
+
 config LOCKDEP_SUPPORT
 	def_bool y
 
@@ -148,18 +152,6 @@ config ARM64_DMA_USE_IOMMU
 	bool
 	select ARM_HAS_SG_CHAIN
 	select NEED_SG_DMA_LENGTH
-
-config SPEAKER_EXT_PA
-    default y
-    bool "Speaker external PA"
-    help
-        Support for external PA.
-
-config SPEAKER_EXT_PA_AW8738
-    default y
-    bool "Speaker external PA AW8738"
-    help
-        Support for the AW8738.
 
 if ARM64_DMA_USE_IOMMU
 
@@ -477,9 +469,7 @@ config SWP_EMULATE
 
 	  If unsure, say Y.
 
-config HZ
-	int
-	default 100
+source kernel/Kconfig.hz
 
 config ARCH_HAS_HOLES_MEMORYMODEL
 	def_bool y if SPARSEMEM

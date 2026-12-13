@@ -1,0 +1,9 @@
+Source: https://github.com/Andeveloperlab/shamrock-3.10.108
+Branch: lineage-18.1
+Commit: 2e348833f33ea1902b3986d8b77836588bc665d7
+Linux: 3.10.108 (LA.BR.1.3.7.c25-13000-8976.0)
+Built kernel string: 3.10.108-LA.BR.1.3.7.c25-13000-8976.0-g14b5ce91160
+
+This tree replaces the old OneX-Reborn 3.10.84 source. The ROM build uses
+the validated prebuilt Image.gz-dtb (device/generalmobile/shamrock/prebuilt/
+kernel) by default, so it does not compile this tree.

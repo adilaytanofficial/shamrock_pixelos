@@ -1039,19 +1039,6 @@ config TOUCHSCREEN_GT9XX
 
 source "drivers/input/touchscreen/gt9xx/Kconfig"
 
-config TOUCHSCREEN_HIMAX852X
-	tristate "Himax touchscreens"
-	depends on I2C
-	help
-		Say Y here if you have a hx852x touchscreen.
-		hx852x controllers are multi touch controllers which can
-		report 5 touches at a time.
-
-		If unsure, say N.
-
-		To compile this driver as a module, choose M here: the
-		module will be called hx852x.
-
 config TOUCHSCREEN_BU21150
 	tristate "JDI AFE BU21150"
 	depends on SPI_MASTER
@@ -1085,9 +1072,5 @@ config TOUCHSCREEN_IT7260_I2C
 
 	  To compile this driver as a module, choose M here: the
 	  module will be called it7258_ts_i2c.
-
-config TOUCHSCREEN_DOUBLETAP2WAKE
-  	tristate "DoubleTap2Wake for touchscreens"
-  	default n
 
 endif
