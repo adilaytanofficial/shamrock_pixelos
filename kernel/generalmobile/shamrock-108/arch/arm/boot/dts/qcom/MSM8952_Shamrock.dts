@@ -1027,7 +1027,6 @@
 			qcom,mdss_dsi_truly_r63350_1080p_video {
 				qcom,mdss-dsi-panel-name = "truly R63350 1080p video mode dsi panel";
 				qcom,mdss-dsi-panel-type = "dsi_video_mode";
-				qcom,cont-splash-enabled;
 				qcom,mdss-dsi-panel-framerate = <0x3c>;
 				qcom,mdss-dsi-virtual-channel-id = <0x0>;
 				qcom,mdss-dsi-stream = <0x0>;
@@ -1083,7 +1082,6 @@
 			qcom,mdss_dsi_truly2_r63350_1080p_video {
 				qcom,mdss-dsi-panel-name = "truly R63350 1080p video mode dsi panel";
 				qcom,mdss-dsi-panel-type = "dsi_video_mode";
-				qcom,cont-splash-enabled;
 				qcom,mdss-dsi-panel-framerate = <0x3c>;
 				qcom,mdss-dsi-virtual-channel-id = <0x0>;
 				qcom,mdss-dsi-stream = <0x0>;
@@ -1139,7 +1137,6 @@
 			qcom,mdss_dsi_dijing_otm1901a_1080p_video {
 				qcom,mdss-dsi-panel-name = "dijing OTM1901A 1080p video mode dsi panel";
 				qcom,mdss-dsi-panel-type = "dsi_video_mode";
-				qcom,cont-splash-enabled;
 				qcom,mdss-dsi-panel-framerate = <0x3c>;
 				qcom,mdss-dsi-virtual-channel-id = <0x0>;
 				qcom,mdss-dsi-stream = <0x0>;
@@ -1194,7 +1191,6 @@
 			qcom,mdss_dsi_truly_hx8399_1080p_video {
 				qcom,mdss-dsi-panel-name = "truly HX8399 1080p video mode dsi panel";
 				qcom,mdss-dsi-panel-type = "dsi_video_mode";
-				qcom,cont-splash-enabled;
 				qcom,mdss-dsi-panel-framerate = <0x3c>;
 				qcom,mdss-dsi-virtual-channel-id = <0x0>;
 				qcom,mdss-dsi-stream = <0x0>;
@@ -10436,14 +10432,6 @@
 			linux,phandle = <0x113>;
 			phandle = <0x113>;
 		};
-
-        ramoops@dffc0000 {
-            compatible = "ramoops";
-            reg = <0x0 0xdffc0000 0x0 0x40000>;
-            record-size = <0x10000>;
-            console-size = <0x10000>;
-            pmsg-size = <0x20000>;
-        };
 	};
 
 	firmware {

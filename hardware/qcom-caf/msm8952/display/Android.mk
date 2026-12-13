@@ -1,15 +1,8 @@
-display-hals := libgralloc libgenlock libcopybit
-display-hals += libhwcomposer liboverlay libqdutils libexternal libqservice
-display-hals += libmemtrack
-ifneq ($(TARGET_PROVIDES_LIBLIGHT),true)
-    display-hals += liblight
-endif
+LOCAL_PATH := $(call my-dir)
 
-ifeq ($(call is-vendor-board-platform,QCOM),true)
-    include $(call all-named-subdir-makefiles,$(display-hals))
-else
-ifneq ($(filter msm8960 msm8974 msm8x74,$(TARGET_BOARD_PLATFORM)),)
-    #This is for mako since it doesn't have the QCOM make functions
-    include $(call all-named-subdir-makefiles,$(display-hals))
-endif
-endif
+# Only the modules needed by the HWC2OnFBAdapter/gralloc path are built here.
+display-hals := libgralloc libmemtrack libqdutils libqservice
+display-hals += libgenlock libcopybit liboverlay libhdmi libexternal
+display-hals += libhwcomposer
+
+include $(call all-named-subdir-makefiles,$(display-hals))

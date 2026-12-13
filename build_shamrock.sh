@@ -19,6 +19,13 @@ export CCACHE_EXEC="$(command -v ccache)"
 export CCACHE_DIR="${CCACHE_DIR:-$HOME/.cache/ccache}"
 ccache -M 50G >/dev/null 2>&1
 
+# Incremental build hızlandırma:
+# - SHAMROCK_STATIC_VERSION: build numarası/tarihi sabitler, böylece kati her
+#   dakika başında build.ninja'yı yeniden üretmez.
+# - BUILD_DATETIME: ro.build.date sabitlenir (reproducible + hızlı).
+export SHAMROCK_STATIC_VERSION=true
+export BUILD_DATETIME="${BUILD_DATETIME:-1797120000}"
+
 TARGET="${1:-bootimage}"
 JOBS="${2:-$(nproc)}"
 LOG="${3:-/mnt/pixelos/_tmpfix/build-$(date +%Y%m%d-%H%M%S).log}"

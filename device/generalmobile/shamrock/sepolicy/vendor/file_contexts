@@ -5,3 +5,14 @@
 /dsp(/.*)?               u:object_r:adsprpcd_file:s0
 /(vendor|system/vendor)/bin/adsprpcd    u:object_r:adsprpcd_exec:s0
 /(vendor|system/vendor)/lib(64)?/libadsprpc\.so    u:object_r:adsprpcd_file:s0
+
+# kgsl/GPU device node. The AOSP vendor file_contexts in this tree does not
+# label it, so surfaceflinger/apps end up talking to an unlabeled "device".
+/dev/kgsl-3d0            u:object_r:gpu_device:s0
+
+# Sound trigger HAL wrapper for this legacy platform runs with the audio HAL
+# domain (the same thing AOSP does for patched audio/soundtrigger HALs).
+/(vendor|system/vendor)/bin/hw/android\.hardware\.soundtrigger@2\.0-service\.shamrock  u:object_r:hal_audio_default_exec:s0
+
+# Temporary gralloc debug log (root:root under /data/misc).
+/data/misc/shamrock_gralloc\.log  u:object_r:shamrock_gralloc_log:s0

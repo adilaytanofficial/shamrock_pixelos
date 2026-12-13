@@ -1,3 +1,7 @@
 type bt_firmware_file, file_type;
 type firmware_file, fs_type, contextmount_type;
 type persist_file, fs_type, contextmount_type;
+
+# Debug log written by the msm8952 gralloc HAL (see libgralloc/gpu.cpp).
+# Remove together with the logging once the display path is verified.
+type shamrock_gralloc_log, file_type, data_file_type;

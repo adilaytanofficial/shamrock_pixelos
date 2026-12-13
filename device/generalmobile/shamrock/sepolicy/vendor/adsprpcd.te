@@ -5,3 +5,4 @@ type adsprpcd_file, file_type, vendor_file_type;
 init_daemon_domain(adsprpcd)
 
 allow init adsprpcd_file:dir mounton;
+allow adsprpcd ion_device:chr_file r_file_perms;

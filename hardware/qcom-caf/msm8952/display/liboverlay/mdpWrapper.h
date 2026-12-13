@@ -29,6 +29,7 @@
 
 #ifndef MDP_WRAPPER_H
 #define MDP_WRAPPER_H
+
 #define ATRACE_TAG (ATRACE_TAG_GRAPHICS | ATRACE_TAG_HAL)
 
 /*
@@ -39,10 +40,15 @@
 #include <linux/msm_mdp.h>
 #include <linux/msm_rotator.h>
 #include <sys/ioctl.h>
-#include <utils/Log.h>
+#include <log/log.h>
+#include <utils/Trace.h>
 #include <errno.h>
 #include "overlayUtils.h"
-#include <utils/Trace.h>
+#include "overlay.h"
+
+#define IOCTL_DEBUG 0
+#define LIKELY( exp )       (__builtin_expect( (exp) != 0, true  ))
+#define UNLIKELY( exp )     (__builtin_expect( (exp) != 0, false ))
 
 namespace overlay{
 
@@ -65,6 +71,9 @@ bool rotate(int fd, msm_rotator_data_info& rot);
 /* MSMFB_OVERLAY_SET */
 bool setOverlay(int fd, mdp_overlay& ov);
 
+/* MSMFB_OVERLAY_PREPARE */
+int validateAndSet(const int& fd, mdp_overlay_list& list);
+
 /* MSM_ROTATOR_IOCTL_FINISH */
 bool endRotator(int fd, int sessionId);
 
@@ -76,9 +85,6 @@ bool getOverlay(int fd, mdp_overlay& ov);
 
 /* MSMFB_OVERLAY_PLAY */
 bool play(int fd, msmfb_overlay_data& od);
-
-/* MSMFB_OVERLAY_3D */
-bool set3D(int fd, msmfb_overlay_3d& ov);
 
 /* MSMFB_DISPLAY_COMMIT */
 bool displayCommit(int fd);
@@ -100,7 +106,6 @@ bool wbDequeueBuffer(int fbfd, struct msmfb_data& fbData);
 void dump(const char* const s, const msmfb_overlay_data& ov);
 void dump(const char* const s, const msmfb_data& ov);
 void dump(const char* const s, const mdp_overlay& ov);
-void dump(const char* const s, const msmfb_overlay_3d& ov);
 void dump(const char* const s, const uint32_t u[], uint32_t cnt);
 void dump(const char* const s, const msmfb_img& ov);
 void dump(const char* const s, const mdp_rect& ov);
@@ -175,6 +180,38 @@ inline bool setOverlay(int fd, mdp_overlay& ov) {
     return true;
 }
 
+inline int validateAndSet(const int& fd, mdp_overlay_list& list) {
+    ATRACE_CALL();
+    uint32_t id = 0;
+    if(UNLIKELY(Overlay::isDebugPipeLifecycle())) {
+        for(uint32_t i = 0; i < list.num_overlays; i++) {
+            if(list.overlay_list[i]->id != (uint32_t)MSMFB_NEW_REQUEST) {
+                id |= list.overlay_list[i]->id;
+            }
+        }
+
+        ALOGD("%s Total pipes needed: %d, Exisiting pipe mask 0x%04x",
+                __FUNCTION__, list.num_overlays, id);
+        id = 0;
+    }
+
+    if (ioctl(fd, MSMFB_OVERLAY_PREPARE, &list) < 0) {
+        ALOGD_IF(IOCTL_DEBUG, "Failed to call ioctl MSMFB_OVERLAY_PREPARE "
+                "err=%s", strerror(errno));
+        return errno;
+    }
+
+    if(UNLIKELY(Overlay::isDebugPipeLifecycle())) {
+        for(uint32_t i = 0; i < list.num_overlays; i++) {
+            id |= list.overlay_list[i]->id;
+        }
+
+        ALOGD("%s Pipe mask after OVERLAY_PREPARE 0x%04x", __FUNCTION__, id);
+    }
+
+    return 0;
+}
+
 inline bool endRotator(int fd, uint32_t sessionId) {
     ATRACE_CALL();
     if (ioctl(fd, MSM_ROTATOR_IOCTL_FINISH, &sessionId) < 0) {
@@ -187,6 +224,9 @@ inline bool endRotator(int fd, uint32_t sessionId) {
 
 inline bool unsetOverlay(int fd, int ovId) {
     ATRACE_CALL();
+    ALOGD_IF(Overlay::isDebugPipeLifecycle(), "%s Unsetting pipe 0x%04x",
+            __FUNCTION__, ovId);
+
     if (ioctl(fd, MSMFB_OVERLAY_UNSET, &ovId) < 0) {
         ALOGE("Failed to call ioctl MSMFB_OVERLAY_UNSET err=%s",
                 strerror(errno));
@@ -215,18 +255,10 @@ inline bool play(int fd, msmfb_overlay_data& od) {
     return true;
 }
 
-inline bool set3D(int fd, msmfb_overlay_3d& ov) {
-    ATRACE_CALL();
-    if (ioctl(fd, MSMFB_OVERLAY_3D, &ov) < 0) {
-        ALOGE("Failed to call ioctl MSMFB_OVERLAY_3D err=%s",
-                strerror(errno));
-        return false;
-    }
-    return true;
-}
-
 inline bool displayCommit(int fd, mdp_display_commit& info) {
     ATRACE_CALL();
+    ALOGD_IF(Overlay::isDebugPipeLifecycle(), "%s", __FUNCTION__);
+
     if(ioctl(fd, MSMFB_DISPLAY_COMMIT, &info) == -1) {
         ALOGE("Failed to call ioctl MSMFB_DISPLAY_COMMIT err=%s",
                 strerror(errno));
@@ -296,8 +328,8 @@ inline void dump(const char* const s, const msmfb_data& ov) {
             s, ov.offset, ov.memory_id, ov.id, ov.flags, ov.priv);
 }
 inline void dump(const char* const s, const mdp_overlay& ov) {
-    ALOGE("%s mdp_overlay z=%d fg=%d alpha=%d mask=%d flags=0x%x id=%d",
-            s, ov.z_order, ov.is_fg, ov.alpha,
+    ALOGE("%s mdp_overlay z=%d alpha=%d mask=%d flags=0x%x id=%d",
+            s, ov.z_order, ov.alpha,
             ov.transp_mask, ov.flags, ov.id);
     dump("src", ov.src);
     dump("src_rect", ov.src_rect);
@@ -319,11 +351,6 @@ inline void dump(const char* const s, const mdp_rect& ov) {
             s, ov.x, ov.y, ov.w, ov.h);
 }
 
-inline void dump(const char* const s, const msmfb_overlay_3d& ov) {
-    ALOGE("%s msmfb_overlay_3d 3d=%d w=%d h=%d",
-            s, ov.is_3d, ov.width, ov.height);
-
-}
 inline void dump(const char* const s, const uint32_t u[], uint32_t cnt) {
     ALOGE("%s user_data cnt=%d", s, cnt);
     for(uint32_t i=0; i < cnt; ++i) {

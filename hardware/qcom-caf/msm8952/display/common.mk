@@ -1,11 +1,15 @@
 #Common headers
-common_includes := hardware/qcom/display/msm8974/libgralloc
-common_includes += hardware/qcom/display/msm8974/liboverlay
-common_includes += hardware/qcom/display/msm8974/libcopybit
-common_includes += hardware/qcom/display/msm8974/libqdutils
-common_includes += hardware/qcom/display/msm8974/libhwcomposer
-common_includes += hardware/qcom/display/msm8974/libexternal
-common_includes += hardware/qcom/display/msm8974/libqservice
+display_top := $(call my-dir)
+
+#Common headers
+common_includes := $(display_top)/libgralloc
+common_includes += $(display_top)/liboverlay
+common_includes += $(display_top)/libcopybit
+common_includes += $(display_top)/libqdutils
+common_includes += $(display_top)/libhwcomposer
+common_includes += $(display_top)/libhdmi
+common_includes += $(display_top)/libqservice
+common_includes += $(display_top)/include
 
 common_header_export_path := qcom/display
 
@@ -14,31 +18,51 @@ common_libs := liblog libutils libcutils libhardware
 
 #Common C flags
 common_flags := -DDEBUG_CALC_FPS -Wno-missing-field-initializers
-common_flags += -Werror -Wno-unused-parameter
+common_flags += -Wconversion -Wall -Werror -Wno-error -Wno-sign-conversion
 
 ifeq ($(ARCH_ARM_HAVE_NEON),true)
     common_flags += -D__ARM_HAVE_NEON
 endif
 
-ifneq ($(filter msm8974 msm8x74 msm8610 apq8084,$(TARGET_BOARD_PLATFORM)),)
+ifeq ($(call is-board-platform-in-list, $(MSM_VIDC_TARGET_LIST)), true)
     common_flags += -DVENUS_COLOR_FORMAT
-    common_flags += -DMDSS_TARGET
 endif
 
-ifeq ($(DISPLAY_DEBUG_SWAPINTERVAL),true)
-    common_flags += -DDEBUG_SWAPINTERVAL
+ifeq ($(call is-board-platform-in-list, $(MASTER_SIDE_CP_TARGET_LIST)), true)
+    common_flags += -DMASTER_SIDE_CP
 endif
 
-ifeq ($(TARGET_FORCE_HWC_FOR_VIRTUAL_DISPLAYS), true)
-    common_flags += -DFORCE_HWC_FOR_VIRTUAL_DISPLAYS
-endif
+common_deps  :=
+kernel_includes :=
 
 # Executed only on QCOM BSPs
 ifeq ($(TARGET_USES_QCOM_BSP),true)
-# On jb_mr2- dont enable QCOM Display features
+# Enable QCOM Display features
+    common_flags += -DQTI_BSP
+endif
+
+common_flags += -isystem $(TARGET_OUT_HEADERS)/qcom/display
+common_flags += -Iframeworks/native/opengl/include
+common_flags += -Ihardware/libhardware/include
+common_flags += -Isystem/core/libsystem/include
+common_flags += -Isystem/core/libutils/include
+common_flags += -Isystem/core/libcutils/include
+common_flags += -Isystem/core/libsync/include
+common_flags += -Iframeworks/native/libs/binder/include
+common_flags += -Iframeworks/native/libs/ui/include
+common_flags += -Iframeworks/native/libs/nativewindow/include
+common_flags += -Iframeworks/native/libs/arect/include
+
 ifneq ($(call is-platform-sdk-version-at-least,18),true)
-# This flag is used to compile out any features that depend on framework changes
-    common_flags += -DQCOM_BSP
     common_flags += -DANDROID_JELLYBEAN_MR1=1
 endif
+ifeq ($(call is-vendor-board-platform,QCOM),true)
+# This check is to pick the kernel headers from the right location.
+# If the macro above is defined, we make the assumption that we have the kernel
+# available in the build tree.
+# If the macro is not present, the headers are picked from hardware/qcom/msmXXXX
+# failing which, they are picked from bionic.
+    common_deps += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr
+    kernel_includes += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include
 endif
+

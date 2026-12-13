@@ -154,6 +154,7 @@ TARGET_COPY_OUT_VENDOR := vendor
 #BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci loop.max_part=7 androidboot.selinux=permissive androidboot.force_normal_boot=1 console=tty0
 BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci earlyprintk loop.max_part=7 androidboot.selinux=permissive androidboot.verifiedbootstate=green buildvariant=userdebug console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0
 BOARD_KERNEL_CMDLINE += androidboot.veritymode=disabled
+BOARD_KERNEL_CMDLINE += mdss_dsi_status.dsi_status_disable=1
 BOARD_KERNEL_BASE := 0x80000000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_BOOTIMG_HEADER_VERSION := 0

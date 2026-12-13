@@ -173,13 +173,13 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@2.0-impl-2.1 \
     android.hardware.memtrack@1.0-impl \
     android.hardware.memtrack@1.0-service \
-    copybit.msm8952 \
-    gralloc.msm8952 \
-    memtrack.msm8952 \
-    liboverlay \
-    libqdMetaData \
-    libgenlock \
     libtinyxml
+
+# Display: gralloc/qdutils/qdMetaData/memalloc/qservice are built from source in
+# hardware/qcom-caf/msm8952/display (64-bit safe). Only memtrack is still a
+# prebuilt, because no source module is shipped for it.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/display/hw/memtrack.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/memtrack.msm8952.so
 
 # Doze
 PRODUCT_PACKAGES += \

@@ -1,0 +1,23 @@
+# Legacy Qualcomm display stack (msm8952)
+#
+# The composer falls back to HWC2OnFBAdapter and drives /dev/graphics/fb0
+# directly, and gralloc (running in the allocator process) maps fb0 as well.
+allow hal_graphics_composer graphics_device:chr_file rw_file_perms;
+allow hal_graphics_composer graphics_device:dir r_dir_perms;
+allow hal_graphics_composer ion_device:chr_file rw_file_perms;
+allow hal_graphics_allocator graphics_device:chr_file rw_file_perms;
+allow hal_graphics_allocator graphics_device:dir r_dir_perms;
+
+# Several Qualcomm services (qseecomd, mm-pp-dpps, ...) have no dedicated
+# domain in this legacy tree and therefore keep the init domain. They still
+# need the framebuffer / ION device nodes.
+allow init graphics_device:chr_file rw_file_perms;
+allow init ion_device:chr_file rw_file_perms;
+
+# The Adreno GL driver opens /dev/kgsl-3d0 from app processes (HWUI/SystemUI).
+allow platform_app gpu_device:chr_file rw_file_perms;
+allow priv_app gpu_device:chr_file rw_file_perms;
+
+# Temporary gralloc debug log (see libgralloc/gpu.cpp).
+allow { init hal_graphics_allocator hal_graphics_composer surfaceflinger }
+    shamrock_gralloc_log:file rw_file_perms;
