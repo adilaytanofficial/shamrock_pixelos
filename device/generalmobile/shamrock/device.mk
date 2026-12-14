@@ -184,7 +184,13 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/display/hw/memtrack.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/memtrack.msm8952.so \
     $(LOCAL_PATH)/prebuilt/display/hw/hwcomposer.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/hwcomposer.msm8952.so \
     $(LOCAL_PATH)/prebuilt/bin/shamrock-kmsg.sh:$(TARGET_COPY_OUT_VENDOR)/bin/shamrock-kmsg.sh \
-    $(LOCAL_PATH)/prebuilt/etc/init/shamrock-kmsg.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/shamrock-kmsg.rc
+    $(LOCAL_PATH)/prebuilt/etc/init/shamrock-kmsg.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/shamrock-kmsg.rc \
+    $(LOCAL_PATH)/prebuilt/hal/lib64/libhwbinder.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libhwbinder.so \
+    $(LOCAL_PATH)/prebuilt/hal/lib64/libhidlbase.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libhidlbase.so \
+    $(LOCAL_PATH)/prebuilt/hal/lib64/libminijail.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libminijail.so \
+    $(LOCAL_PATH)/prebuilt/hal/lib/libhwbinder.so:$(TARGET_COPY_OUT_VENDOR)/lib/libhwbinder.so \
+    $(LOCAL_PATH)/prebuilt/hal/lib/libhidlbase.so:$(TARGET_COPY_OUT_VENDOR)/lib/libhidlbase.so \
+    $(LOCAL_PATH)/prebuilt/hal/lib/libminijail.so:$(TARGET_COPY_OUT_VENDOR)/lib/libminijail.so
 
 # Doze
 PRODUCT_PACKAGES += \

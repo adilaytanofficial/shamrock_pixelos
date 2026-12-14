@@ -156,7 +156,7 @@ TARGET_COPY_OUT_VENDOR := vendor
 # printk/init log to a 115200-baud serial port stalls init (vfs_write) and
 # eventually makes SystemProperties.native_set time out -> Android watchdog
 # kills system_server. LOS does not use it either.
-BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci earlyprintk loop.max_part=7 androidboot.selinux=permissive androidboot.verifiedbootstate=green buildvariant=userdebug
+BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci earlyprintk lpm_levels.sleep_disabled=1 loop.max_part=7 androidboot.selinux=permissive androidboot.verifiedbootstate=green buildvariant=userdebug
 BOARD_KERNEL_CMDLINE += androidboot.veritymode=disabled
 # NOTE: mdss_dsi_status.c is linked into the mdss_dsi module, so the kernel
 # command-line prefix must be "mdss_dsi." (the old "mdss_dsi_status." prefix

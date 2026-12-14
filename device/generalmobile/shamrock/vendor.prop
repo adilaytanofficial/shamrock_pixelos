@@ -60,6 +60,7 @@ dalvik.vm.heapmaxfree=8m
 # Display
 debug.hwui.use_buffer_age=true
 debug.sf.hw=1
+debug.composition.type=gpu
 debug.sf.use_phase_offsets_as_durations=1
 persist.demo.hdmirotationlock=false
 ro.hardware.egl=adreno
