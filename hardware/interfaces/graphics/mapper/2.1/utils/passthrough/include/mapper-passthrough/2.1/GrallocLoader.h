@@ -49,8 +49,6 @@ class GrallocLoader : public V2_0::passthrough::GrallocLoader {
     // create a MapperHal instance
     static std::unique_ptr<hal::MapperHal> createHal(const hw_module_t* module) {
         int major = getModuleMajorApiVersion(module);
-        ALOGE("shamrock-mapper: module %s api=0x%x major=%d",
-              module->id, module->module_api_version, major);
         switch (major) {
             case 1: {
                 auto hal = std::make_unique<Gralloc1Hal>();

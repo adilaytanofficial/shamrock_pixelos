@@ -79,11 +79,6 @@ class Gralloc0HalImpl : public Hal {
             return Error::BAD_DESCRIPTOR;
         }
 
-        ALOGE("shamrock-alloc: allocateBuffers w=%u h=%u layer=%u fmt=%d usage=%" PRIx64
-              " count=%u",
-              descriptorInfo.width, descriptorInfo.height, descriptorInfo.layerCount,
-              static_cast<int>(descriptorInfo.format), static_cast<uint64_t>(descriptorInfo.usage),
-              count);
         Error error = Error::NONE;
         uint32_t stride = 0;
         std::vector<const native_handle_t*> buffers;
@@ -94,8 +89,6 @@ class Gralloc0HalImpl : public Hal {
             const native_handle_t* tmpBuffer;
             uint32_t tmpStride;
             error = allocateOneBuffer(descriptorInfo, &tmpBuffer, &tmpStride);
-            ALOGE("shamrock-alloc: buffer[%u] error=%d tmpStride=%u", i,
-                  static_cast<int>(error), tmpStride);
             if (error != Error::NONE) {
                 break;
             }
@@ -106,7 +99,6 @@ class Gralloc0HalImpl : public Hal {
                 stride = tmpStride;
             } else if (stride != tmpStride) {
                 // non-uniform strides
-                ALOGE("shamrock-alloc: non-uniform strides %u != %u", stride, tmpStride);
                 error = Error::UNSUPPORTED;
                 break;
             }

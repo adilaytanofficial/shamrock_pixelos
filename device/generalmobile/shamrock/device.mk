@@ -181,7 +181,6 @@ PRODUCT_PACKAGES += \
 # Display
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-impl \
-    android.hardware.graphics.allocator@2.0-service \
     android.hardware.graphics.composer@2.1-impl \
     android.hardware.graphics.composer@2.1-service \
     android.hardware.graphics.mapper@2.0-impl-2.1 \
@@ -197,6 +196,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/display/hw/memtrack.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/memtrack.msm8952.so \
     $(LOCAL_PATH)/prebuilt/display/hw/hwcomposer.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/hwcomposer.msm8952.so \
+    $(LOCAL_PATH)/prebuilt/hal/bin/android.hardware.graphics.allocator@2.0-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.graphics.allocator@2.0-service \
+    $(LOCAL_PATH)/prebuilt/etc/init/android.hardware.graphics.allocator@2.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.graphics.allocator@2.0-service.rc \
     $(LOCAL_PATH)/prebuilt/bin/shamrock-kmsg.sh:$(TARGET_COPY_OUT_VENDOR)/bin/shamrock-kmsg.sh \
     $(LOCAL_PATH)/prebuilt/etc/init/shamrock-kmsg.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/shamrock-kmsg.rc \
     $(LOCAL_PATH)/prebuilt/hal/lib64/libhwbinder.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libhwbinder.so \
@@ -377,6 +378,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Disable rescue party
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.disable_rescue=true
+
+
 
 # Rootdir
 PRODUCT_PACKAGES += \

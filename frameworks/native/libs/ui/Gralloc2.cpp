@@ -384,9 +384,6 @@ status_t Gralloc2Allocator::allocate(std::string /*requestorName*/, uint32_t wid
                                      PixelFormat format, uint32_t layerCount, uint64_t usage,
                                      uint32_t bufferCount, uint32_t* outStride,
                                      buffer_handle_t* outBufferHandles, bool importBuffers) const {
-    ALOGE("shamrock-libui: allocate %ux%u layer=%u fmt=%d usage=%" PRIx64 " count=%u import=%d",
-          width, height, layerCount, static_cast<int>(format), static_cast<uint64_t>(usage),
-          bufferCount, importBuffers);
     IMapper::BufferDescriptorInfo descriptorInfo = {};
     descriptorInfo.width = width;
     descriptorInfo.height = height;
@@ -397,7 +394,6 @@ status_t Gralloc2Allocator::allocate(std::string /*requestorName*/, uint32_t wid
     BufferDescriptor descriptor;
     status_t error = mMapper.createDescriptor(static_cast<void*>(&descriptorInfo),
                                               static_cast<void*>(&descriptor));
-    ALOGE("shamrock-libui: createDescriptor ret=%d", error);
     if (error != NO_ERROR) {
         return error;
     }
@@ -405,9 +401,6 @@ status_t Gralloc2Allocator::allocate(std::string /*requestorName*/, uint32_t wid
     auto ret = mAllocator->allocate(descriptor, bufferCount,
                                     [&](const auto& tmpError, const auto& tmpStride,
                                         const auto& tmpBuffers) {
-                                        ALOGE("shamrock-libui: cb tmpError=%d stride=%u bufs=%zu",
-                                              static_cast<int>(tmpError), tmpStride,
-                                              tmpBuffers.size());
                                         error = static_cast<status_t>(tmpError);
                                         if (tmpError != Error::NONE) {
                                             return;
@@ -443,7 +436,6 @@ status_t Gralloc2Allocator::allocate(std::string /*requestorName*/, uint32_t wid
                                         *outStride = tmpStride;
                                     });
 
-    ALOGE("shamrock-libui: allocate returning %d", error);
     // make sure the kernel driver sees BC_FREE_BUFFER and closes the fds now
     hardware::IPCThreadState::self()->flushCommands();
 

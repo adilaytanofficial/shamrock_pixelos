@@ -50,10 +50,6 @@ class Gralloc0HalImpl : public Hal {
 
     Error createDescriptor(const IMapper::BufferDescriptorInfo& descriptorInfo,
                            BufferDescriptor* outDescriptor) override {
-        ALOGE("shamrock-mapper: createDescriptor w=%u h=%u layer=%u fmt=%d usage=%" PRIx64,
-              descriptorInfo.width, descriptorInfo.height, descriptorInfo.layerCount,
-              static_cast<int>(descriptorInfo.format),
-              static_cast<uint64_t>(descriptorInfo.usage));
         if (!descriptorInfo.width || !descriptorInfo.height || !descriptorInfo.layerCount) {
             return Error::BAD_VALUE;
         }
@@ -79,15 +75,12 @@ class Gralloc0HalImpl : public Hal {
 
     Error importBuffer(const native_handle_t* rawHandle,
                        native_handle_t** outBufferHandle) override {
-        ALOGE("shamrock-mapper: importBuffer enter handle=%p", rawHandle);
         native_handle_t* bufferHandle = native_handle_clone(rawHandle);
         if (!bufferHandle) {
             return Error::NO_RESOURCES;
         }
 
         int reg = mModule->registerBuffer(mModule, bufferHandle);
-        ALOGE("shamrock-mapper: importBuffer registerBuffer=%d numFds=%d numInts=%d",
-              reg, bufferHandle->numFds, bufferHandle->numInts);
         if (reg) {
             native_handle_close(bufferHandle);
             native_handle_delete(bufferHandle);

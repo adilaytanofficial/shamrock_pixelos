@@ -33,27 +33,6 @@
 #endif
 using namespace gralloc;
 
-// Debug logging to an easily readable file (the allocator runs before logd
-// may be ready, and adb root drops USB on this device).
-#include <cstdarg>
-static void shlog(const char* fmt, ...) {
-    char buf[256];
-    va_list ap; va_start(ap, fmt); vsnprintf(buf, sizeof(buf), fmt, ap); va_end(ap);
-
-    int fd = open("/data/misc/shamrock_gralloc.log", O_WRONLY | O_CREAT | O_APPEND, 0644);
-    if (fd >= 0) {
-        dprintf(fd, "%s\n", buf);
-        close(fd);
-    }
-    fd = open("/dev/kmsg", O_WRONLY | O_CLOEXEC);
-    if (fd >= 0) {
-        dprintf(fd, "shamrock-gralloc: %s\n", buf);
-        close(fd);
-    }
-}
-__attribute__((constructor)) static void shamrock_gralloc_loaded() {
-    shlog("=== gralloc.msm8952 loaded ===");
-}
 
 
 gpu_context_t::gpu_context_t(const private_module_t* module,
@@ -242,8 +221,6 @@ int gpu_context_t::gralloc_alloc_framebuffer_locked(int usage,
                                                     buffer_handle_t* pHandle)
 {
     private_module_t* m = reinterpret_cast<private_module_t*>(common.module);
-    shlog("alloc_fb usage=%x framebuffer=%p numBuffers=%u", usage,
-          m->framebuffer, m->numBuffers);
 
     // This allocation will only happen when gralloc is in fb mode
 
@@ -263,7 +240,6 @@ int gpu_context_t::gralloc_alloc_framebuffer_locked(int usage,
         int mapErr = mapFrameBufferLocked(fakeDev);
         ALOGI("%s: lazy framebuffer map err=%d framebuffer=%p", __FUNCTION__,
               mapErr, m->framebuffer);
-        shlog("lazy map err=%d framebuffer=%p", mapErr, m->framebuffer);
         ::free(storage);
         if (mapErr != 0 || m->framebuffer == NULL) {
             ALOGE("%s: Invalid framebuffer (map err %d)", __FUNCTION__, mapErr);
@@ -291,7 +267,6 @@ int gpu_context_t::gralloc_alloc_framebuffer_locked(int usage,
 
     if (bufferMask >= ((1LU<<numBuffers)-1)) {
         // We ran out of buffers.
-        shlog("alloc_fb: out of buffers mask=%x num=%u", bufferMask, numBuffers);
         return -ENOMEM;
     }
 
@@ -308,8 +283,6 @@ int gpu_context_t::gralloc_alloc_framebuffer_locked(int usage,
     // Give both fds a valid value.
     int fbFd = dup(m->framebuffer->fd);
     int fbMetaFd = dup(m->framebuffer->fd);
-    shlog("alloc_fb: fds fd=%d meta=%d framebuffer_fd=%d", fbFd, fbMetaFd,
-          m->framebuffer->fd);
     private_handle_t* hnd = new private_handle_t(
         fbFd, bufferSize,
         private_handle_t::PRIV_FLAGS_USES_ION |
@@ -327,8 +300,6 @@ int gpu_context_t::gralloc_alloc_framebuffer_locked(int usage,
     hnd->offset = 0;
     m->bufferMask = 1;
     *pHandle = hnd;
-    shlog("alloc_fb: ok idx=%u mask=%x base=%llx", idx, m->bufferMask,
-          (unsigned long long)vaddr);
     return 0;
 }
 
@@ -346,7 +317,6 @@ int gpu_context_t::gralloc_alloc_framebuffer(int usage,
 int gpu_context_t::alloc_impl(int w, int h, int format, int usage,
                               buffer_handle_t* pHandle, int* pStride,
                               unsigned int bufferSize) {
-    shlog("alloc_impl w=%d h=%d fmt=%d usage=%x", w, h, format, usage);
     if (!pHandle || !pStride)
         return -EINVAL;
 
@@ -417,8 +387,6 @@ int gpu_context_t::alloc_impl(int w, int h, int format, int usage,
         return -EINVAL;
     size = (bufferSize >= size)? bufferSize : size;
 
-    shlog("alloc_impl: useFbMem=%d size=%u alignedw=%d alignedh=%d fmt=%d usage=%x",
-          (int)useFbMem, size, alignedw, alignedh, grallocFormat, usage);
     int err = 0;
     if(useFbMem) {
         err = gralloc_alloc_framebuffer(usage, pHandle);
@@ -426,7 +394,6 @@ int gpu_context_t::alloc_impl(int w, int h, int format, int usage,
         err = gralloc_alloc_buffer(size, usage, pHandle, bufferType,
                                    grallocFormat, w, h);
     }
-    shlog("alloc_impl: err=%d handle=%p stride=%d", err, *pHandle, alignedw);
 
     if (err < 0) {
         return err;

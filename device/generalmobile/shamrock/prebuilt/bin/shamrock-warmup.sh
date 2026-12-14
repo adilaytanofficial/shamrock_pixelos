@@ -57,7 +57,7 @@ INSERT INTO favorites (_id,title,intent,container,screen,cellX,cellY,spanX,spanY
 COMMIT;
 SQL
         then
-            # LineageOS-style 88px white-circle app icons
+            # Original PixelOS app icons scaled to LOS 88px size
             [ -f /vendor/etc/shamrock-icons.sql ] && /system/bin/sqlite3 "$LDB" < /vendor/etc/shamrock-icons.sql 2>/dev/null
             [ -n "$LUID" ] && chown "$LUID" "$LDB" "$LDB-journal" 2>/dev/null
             DB_OK=1
@@ -88,6 +88,12 @@ XML
         touch "$MARKER"
     fi
 fi
+
+# Ensure recents persistence directory exists (avoids TaskPersister errors)
+mkdir -p /data/system_ce/0/recent_tasks
+chown system system /data/system_ce/0/recent_tasks
+chmod 700 /data/system_ce/0/recent_tasks
+restorecon /data/system_ce/0/recent_tasks 2>/dev/null
 
 for d in /sys/devices/system/cpu/cpu0/core_ctl /sys/devices/system/cpu/cpu4/core_ctl; do
     [ -d "$d" ] && echo 1 > "$d/disable" 2>/dev/null

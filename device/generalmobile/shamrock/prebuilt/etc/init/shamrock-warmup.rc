@@ -5,5 +5,9 @@ service shamrock-warmup /system/bin/sh /vendor/bin/shamrock-warmup.sh
     disabled
     oneshot
 
+on early-boot
+    setprop iorapd.perfetto.enable false
+    setprop iorapd.readahead.enable true
+
 on property:sys.boot_completed=1
     start shamrock-warmup
