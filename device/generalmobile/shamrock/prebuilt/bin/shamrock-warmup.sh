@@ -25,6 +25,13 @@ if [ ! -f "$MARKER" ]; then
     /system/bin/cmd overlay enable --user 0 com.android.internal.systemui.navbar.gestural 2>/dev/null
     settings put secure navigation_mode 2 2>/dev/null
 
+    # Hide the Assistant corner handles (the L-shaped lines at the screen corners)
+    /system/bin/device_config put systemui assist_handles_behavior_mode OFF 2>/dev/null
+    settings put secure assist_gesture_enabled 0 2>/dev/null
+    sui=$(/system/bin/pidof com.android.systemui 2>/dev/null)
+    [ -n "$sui" ] && kill "$sui" 2>/dev/null
+    sleep 2
+
     DB_OK=0
     ASI_OK=0
     LDB=/data/data/com.google.android.apps.nexuslauncher/databases/launcher.db

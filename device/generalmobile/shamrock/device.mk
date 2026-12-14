@@ -26,7 +26,7 @@ PRODUCT_PACKAGES -= NotoColorEmoji.ttf
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/fonts/NotoColorEmoji.ttf:$(TARGET_COPY_OUT_SYSTEM)/fonts/NotoColorEmoji.ttf
 
-# LineageOS-style app icons for Pixel Launcher (88px white-circle icons)
+# Keep original PixelOS app icons, scaled to the LOS 88px icon size
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/etc/shamrock-icons.sql:$(TARGET_COPY_OUT_VENDOR)/etc/shamrock-icons.sql
 
