@@ -4,9 +4,9 @@ PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 PRODUCT_AAPT_CONFIG := normal
 
 # Boot animation
-TARGET_SCREEN_HEIGHT := 1920
-TARGET_SCREEN_WIDTH := 1080
-TARGET_BOOT_ANIMATION_RES := 1080
+TARGET_SCREEN_HEIGHT := 1280
+TARGET_SCREEN_WIDTH := 720
+TARGET_BOOT_ANIMATION_RES := 720
 TARGET_BOOTANIMATION_HALF_RES := true
 TARGET_BOOTANIMATION_MULTITHREAD_DECODE := true
 TARGET_BOOTANIMATION_PRELOAD := true
@@ -15,6 +15,20 @@ TARGET_BOOTANIMATION_TEXTURE_CACHE := true
 # disable traced by default
 PRODUCT_PROPERTY_OVERRIDES += \
      persist.traced.enable=false
+
+# Panel resolution/density override: 720x1280 @ 280 dpi (LineageOS parity)
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.config.size_override=720,1280 \
+    ro.config.density_override=280
+
+# Use LineageOS NotoColorEmoji instead of AOSP emoji font
+PRODUCT_PACKAGES -= NotoColorEmoji.ttf
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/fonts/NotoColorEmoji.ttf:$(TARGET_COPY_OUT_SYSTEM)/fonts/NotoColorEmoji.ttf
+
+# LineageOS-style app icons for Pixel Launcher (88px white-circle icons)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/etc/shamrock-icons.sql:$(TARGET_COPY_OUT_VENDOR)/etc/shamrock-icons.sql
 
 # Debug: allow adb without RSA authorization (LOS parity)
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.adb.secure=0

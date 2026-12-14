@@ -3,6 +3,7 @@ service shamrock-warmup /system/bin/sh /vendor/bin/shamrock-warmup.sh
     user root
     group root system
     disabled
+    oneshot
 
 on property:sys.boot_completed=1
     start shamrock-warmup

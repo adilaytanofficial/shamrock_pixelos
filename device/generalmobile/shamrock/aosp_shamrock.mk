@@ -31,9 +31,9 @@ CUSTOM_BUILD_TYPE := release
 PRODUCT_CUSTOM_MODEL := GM5P
 TARGET_GAPPS_ARCH=arm64
 
-# Gallery2
+# Google Gallery (Gallery Go)
 PRODUCT_PACKAGES += \
-    Gallery2
+    GalleryGo
 
 ## Android One Experience Required Flags end
 

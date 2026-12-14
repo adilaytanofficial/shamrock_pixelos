@@ -46,6 +46,7 @@ PRODUCT_PACKAGES += \
     Chrome-Stub \
     DevicePolicyPrebuilt \
     DiagnosticsToolPrebuilt \
+    GalleryGo \
     GoogleCamera \
     GoogleContacts \
     GoogleContactsSyncAdapter \
