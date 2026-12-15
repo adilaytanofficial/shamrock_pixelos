@@ -10,6 +10,9 @@ MARKER=/data/misc/shamrock_firstboot_done
 if [ ! -f "$MARKER" ]; then
     # Keep native 1080x1920 resolution (no display size/density override)
 
+    # Disable the rotate-suggestion button globally (0 = off, 1 = on)
+    settings put secure show_rotation_suggestions 0 2>/dev/null
+
     # Match LineageOS default theme: Roboto font, circle icon shape, default color/icon pack
     for p in $(/system/bin/cmd overlay list 2>/dev/null | /system/bin/grep '^\[x\] com.android.theme\.' | /system/bin/cut -d' ' -f2); do
         /system/bin/cmd overlay disable --user 0 "$p" 2>/dev/null
