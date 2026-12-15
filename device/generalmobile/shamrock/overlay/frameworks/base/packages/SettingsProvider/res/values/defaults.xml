@@ -19,4 +19,6 @@
 <resources>
     <!-- Disable bluetooth by default -->
     <bool name="def_bluetooth_on">false</bool>
+    <!-- Keep the default GMT+3 timezone instead of auto timezone -->
+    <bool name="def_auto_time_zone">false</bool>
 </resources>

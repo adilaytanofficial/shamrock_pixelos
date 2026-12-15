@@ -191,7 +191,10 @@ ro.config.density_override=420
 # Force fastcharging enable 
 persist.usb.hvdcp.detect=true
 
-# USB / ADB (LOS 17.1 parity)
-persist.sys.usb.config=mtp,adb
+# USB / ADB: default to adb only
+persist.sys.usb.config=adb
 persist.service.adb.enable=1
 sys.usb.configfs=0
+
+# Default timezone: GMT+3 (Europe/Istanbul)
+persist.sys.timezone=Europe/Istanbul

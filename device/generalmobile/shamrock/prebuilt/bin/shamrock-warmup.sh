@@ -6,6 +6,142 @@
 # - Keeps all CPU cores online and makes animations instant.
 
 MARKER=/data/misc/shamrock_firstboot_done
+GBOARD_TR_MARKER=/data/misc/shamrock_gboard_tr_done
+GBOARD_PKG=com.google.android.inputmethod.latin
+
+# Set Gboard's initial language/layout to Turkish Q (tr:turkish_q).
+# Runs once per data partition so the user's later keyboard choices are kept.
+setup_gboard_turkish_q() {
+    [ -f "$GBOARD_TR_MARKER" ] && return 0
+    [ -f /data/system/packages.list ] || return 0
+    GB_UID=$(/system/bin/awk -v p="$GBOARD_PKG" '$1 == p { print $2; exit }' /data/system/packages.list 2>/dev/null)
+    [ -n "$GB_UID" ] || return 0
+    GB_CTX="u:object_r:app_data_file:s0:c$((GB_UID - 10000)),c256,c512,c768"
+
+    # Stop Gboard first so a running process cannot write its old prefs back.
+    /system/bin/am force-stop "$GBOARD_PKG" >/dev/null 2>&1
+    sleep 1
+
+    for base in /data/user_de/0 /data/user/0; do
+        appdir="$base/$GBOARD_PKG"
+        prefsdir="$appdir/shared_prefs"
+        if [ ! -d "$appdir" ]; then
+            mkdir -p "$appdir"
+            chown "$GB_UID:$GB_UID" "$appdir"
+            chmod 700 "$appdir"
+            chcon "$GB_CTX" "$appdir" 2>/dev/null
+        fi
+        mkdir -p "$prefsdir"
+        chown "$GB_UID:$GB_UID" "$prefsdir"
+        chmod 771 "$prefsdir"
+        chcon "$GB_CTX" "$prefsdir" 2>/dev/null
+    done
+
+    de_prefs=/data/user_de/0/$GBOARD_PKG/shared_prefs/com.google.android.inputmethod.latin_preferences.xml
+    ce_prefs=/data/user/0/$GBOARD_PKG/shared_prefs/com.google.android.inputmethod.latin_preferences.xml
+    de_tmp="$de_prefs.new.$$"
+    ce_tmp="$ce_prefs.new.$$"
+    gb_ok=1
+
+    if [ -f "$de_prefs" ]; then
+        if /system/bin/awk '
+            /name="current_input_method_entry"/ { print "    <string name=\"current_input_method_entry\">tr:turkish_q</string>"; cur=1; next }
+            /name="enabled_input_method_entries"/ { print "    <string name=\"enabled_input_method_entries\">tr:turkish_q</string>"; en=1; next }
+            /name="enabled_ime_language_tags"/ { print "    <string name=\"enabled_ime_language_tags\">tr</string>"; lang=1; next }
+            /name="enable_reason_tr_turkish_q"/ { print "    <int name=\"enable_reason_tr_turkish_q\" value=\"2\" />"; reason=1; next }
+            /<boolean name="tr" / { print "    <boolean name=\"tr\" value=\"true\" />"; trb=1; next }
+            /<set name="previously_enabled_entries">/ {
+                in_prev=1; prev=1
+                print "    <set name=\"previously_enabled_entries\">"
+                print "        <string>tr</string>"
+                print "    </set>"
+                next
+            }
+            in_prev && /<\/set>/ { in_prev=0; next }
+            in_prev { next }
+            /<\/map>/ {
+                if (!cur) print "    <string name=\"current_input_method_entry\">tr:turkish_q</string>"
+                if (!en) print "    <string name=\"enabled_input_method_entries\">tr:turkish_q</string>"
+                if (!lang) print "    <string name=\"enabled_ime_language_tags\">tr</string>"
+                if (!reason) print "    <int name=\"enable_reason_tr_turkish_q\" value=\"2\" />"
+                if (!trb) print "    <boolean name=\"tr\" value=\"true\" />"
+                if (!prev) {
+                    print "    <set name=\"previously_enabled_entries\">"
+                    print "        <string>tr</string>"
+                    print "    </set>"
+                }
+                print
+                next
+            }
+            { print }
+        ' "$de_prefs" > "$de_tmp"; then
+            chown "$GB_UID:$GB_UID" "$de_tmp"
+            chmod 660 "$de_tmp"
+            chcon "$GB_CTX" "$de_tmp" 2>/dev/null
+            mv -f "$de_tmp" "$de_prefs"
+        else
+            rm -f "$de_tmp"
+            gb_ok=0
+        fi
+    else
+        cat > "$de_tmp" <<'XML'
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="additional_keyboard_theme">system_auto:dark</string>
+    <string name="current_input_method_entry">tr:turkish_q</string>
+    <string name="enabled_input_method_entries">tr:turkish_q</string>
+    <string name="enabled_ime_language_tags">tr</string>
+    <int name="enable_reason_tr_turkish_q" value="2" />
+    <set name="previously_enabled_entries">
+        <string>tr</string>
+    </set>
+    <boolean name="tr" value="true" />
+</map>
+XML
+        chown "$GB_UID:$GB_UID" "$de_tmp"
+        chmod 660 "$de_tmp"
+        chcon "$GB_CTX" "$de_tmp" 2>/dev/null
+        mv -f "$de_tmp" "$de_prefs"
+    fi
+
+    if [ -f "$ce_prefs" ]; then
+        if /system/bin/awk '
+            /name="current_input_method_entry"/ { print "    <string name=\"current_input_method_entry\">tr:turkish_q</string>"; cur=1; next }
+            /<\/map>/ {
+                if (!cur) print "    <string name=\"current_input_method_entry\">tr:turkish_q</string>"
+                print
+                next
+            }
+            { print }
+        ' "$ce_prefs" > "$ce_tmp"; then
+            chown "$GB_UID:$GB_UID" "$ce_tmp"
+            chmod 660 "$ce_tmp"
+            chcon "$GB_CTX" "$ce_tmp" 2>/dev/null
+            mv -f "$ce_tmp" "$ce_prefs"
+        else
+            rm -f "$ce_tmp"
+            gb_ok=0
+        fi
+    else
+        cat > "$ce_tmp" <<'XML'
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="current_input_method_entry">tr:turkish_q</string>
+</map>
+XML
+        chown "$GB_UID:$GB_UID" "$ce_tmp"
+        chmod 660 "$ce_tmp"
+        chcon "$GB_CTX" "$ce_tmp" 2>/dev/null
+        mv -f "$ce_tmp" "$ce_prefs"
+    fi
+
+    if [ "$gb_ok" = 1 ]; then
+        touch "$GBOARD_TR_MARKER"
+        chmod 600 "$GBOARD_TR_MARKER"
+    fi
+}
+
+setup_gboard_turkish_q
 
 if [ ! -f "$MARKER" ]; then
     # Keep native 1080x1920 resolution (no display size/density override)
