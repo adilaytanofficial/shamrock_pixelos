@@ -4,9 +4,9 @@ PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 PRODUCT_AAPT_CONFIG := normal
 
 # Boot animation
-TARGET_SCREEN_HEIGHT := 1280
-TARGET_SCREEN_WIDTH := 720
-TARGET_BOOT_ANIMATION_RES := 720
+TARGET_SCREEN_HEIGHT := 1920
+TARGET_SCREEN_WIDTH := 1080
+TARGET_BOOT_ANIMATION_RES := 1080
 TARGET_BOOTANIMATION_HALF_RES := true
 TARGET_BOOTANIMATION_MULTITHREAD_DECODE := true
 TARGET_BOOTANIMATION_PRELOAD := true
@@ -16,10 +16,8 @@ TARGET_BOOTANIMATION_TEXTURE_CACHE := true
 PRODUCT_PROPERTY_OVERRIDES += \
      persist.traced.enable=false
 
-# Panel resolution/density override: 720x1280 @ 280 dpi (LineageOS parity)
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.config.size_override=720,1280 \
-    ro.config.density_override=280
+# Keep native panel resolution 1080x1920 @ 320 dpi so splash and
+# boot animation render 1:1 without being cropped/scaled.
 
 # Use LineageOS NotoColorEmoji instead of AOSP emoji font
 PRODUCT_PACKAGES -= NotoColorEmoji.ttf
@@ -61,8 +59,7 @@ PRODUCT_COPY_FILES += \
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay \
-    $(LOCAL_PATH)/overlay-lineage
+    $(LOCAL_PATH)/overlay
 
 # RRO (Runtime Resource Overlay)
 PRODUCT_ENFORCE_RRO_TARGETS := \
@@ -186,16 +183,35 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@2.0-impl-2.1 \
     android.hardware.memtrack@1.0-impl \
     android.hardware.memtrack@1.0-service \
+    libbfqio \
     libtinyxml
 
-# Display: gralloc/qdutils/qdMetaData/memalloc/qservice are built from source in
-# hardware/qcom-caf/msm8952/display (64-bit safe). memtrack and the HWC are
-# prebuilt: the validated combo is the LOS hwcomposer.msm8952.so (64-bit) with
-# the source-built gralloc. The prebuilt also guarantees the HWC lands on the
-# 64-bit path the composer service actually loads.
+# Display: validated 64-bit/32-bit QCOM display stack (LOS HWC + fixed gralloc,
+# allocator/mapper impls and qdutils/memalloc/qdMetaData/qservice).
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/display/hw/memtrack.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/memtrack.msm8952.so \
-    $(LOCAL_PATH)/prebuilt/display/hw/hwcomposer.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/hwcomposer.msm8952.so \
+    $(LOCAL_PATH)/prebuilt/display/lib64/hw/gralloc.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/gralloc.msm8952.so \
+    $(LOCAL_PATH)/prebuilt/display/lib64/hw/hwcomposer.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/hwcomposer.msm8952.so \
+    $(LOCAL_PATH)/prebuilt/display/lib64/hw/memtrack.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/memtrack.msm8952.so \
+    $(LOCAL_PATH)/prebuilt/display/lib64/hw/android.hardware.graphics.allocator@2.0-impl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/android.hardware.graphics.allocator@2.0-impl.so \
+    $(LOCAL_PATH)/prebuilt/display/lib64/hw/android.hardware.graphics.mapper@2.0-impl-2.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/android.hardware.graphics.mapper@2.0-impl-2.1.so \
+    $(LOCAL_PATH)/prebuilt/display/lib64/libdisplayconfig.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdisplayconfig.so \
+    $(LOCAL_PATH)/prebuilt/display/lib64/libhdmi.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libhdmi.so \
+    $(LOCAL_PATH)/prebuilt/display/lib64/libmemalloc.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libmemalloc.so \
+    $(LOCAL_PATH)/prebuilt/display/lib64/liboverlay.so:$(TARGET_COPY_OUT_VENDOR)/lib64/liboverlay.so \
+    $(LOCAL_PATH)/prebuilt/display/lib64/libqdMetaData.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqdMetaData.so \
+    $(LOCAL_PATH)/prebuilt/display/lib64/libqdutils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqdutils.so \
+    $(LOCAL_PATH)/prebuilt/display/lib64/libqservice.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqservice.so \
+    $(LOCAL_PATH)/prebuilt/display/lib/hw/gralloc.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/gralloc.msm8952.so \
+    $(LOCAL_PATH)/prebuilt/display/lib/hw/hwcomposer.msm8952.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/hwcomposer.msm8952.so \
+    $(LOCAL_PATH)/prebuilt/display/lib/hw/android.hardware.graphics.allocator@2.0-impl.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/android.hardware.graphics.allocator@2.0-impl.so \
+    $(LOCAL_PATH)/prebuilt/display/lib/hw/android.hardware.graphics.mapper@2.0-impl-2.1.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/android.hardware.graphics.mapper@2.0-impl-2.1.so \
+    $(LOCAL_PATH)/prebuilt/display/lib/libdisplayconfig.so:$(TARGET_COPY_OUT_VENDOR)/lib/libdisplayconfig.so \
+    $(LOCAL_PATH)/prebuilt/display/lib/libhdmi.so:$(TARGET_COPY_OUT_VENDOR)/lib/libhdmi.so \
+    $(LOCAL_PATH)/prebuilt/display/lib/libmemalloc.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmemalloc.so \
+    $(LOCAL_PATH)/prebuilt/display/lib/liboverlay.so:$(TARGET_COPY_OUT_VENDOR)/lib/liboverlay.so \
+    $(LOCAL_PATH)/prebuilt/display/lib/libqdMetaData.so:$(TARGET_COPY_OUT_VENDOR)/lib/libqdMetaData.so \
+    $(LOCAL_PATH)/prebuilt/display/lib/libqdutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libqdutils.so \
+    $(LOCAL_PATH)/prebuilt/display/lib/libqservice.so:$(TARGET_COPY_OUT_VENDOR)/lib/libqservice.so \
     $(LOCAL_PATH)/prebuilt/hal/bin/android.hardware.graphics.allocator@2.0-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.graphics.allocator@2.0-service \
     $(LOCAL_PATH)/prebuilt/etc/init/android.hardware.graphics.allocator@2.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.graphics.allocator@2.0-service.rc \
     $(LOCAL_PATH)/prebuilt/bin/shamrock-kmsg.sh:$(TARGET_COPY_OUT_VENDOR)/bin/shamrock-kmsg.sh \
@@ -208,11 +224,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/hal/lib/libminijail.so:$(TARGET_COPY_OUT_VENDOR)/lib/libminijail.so \
     $(LOCAL_PATH)/prebuilt/bin/fix_vendor_hal_libs.sh:$(TARGET_COPY_OUT_VENDOR)/bin/fix_vendor_hal_libs.sh \
     $(LOCAL_PATH)/prebuilt/bin/shamrock-warmup.sh:$(TARGET_COPY_OUT_VENDOR)/bin/shamrock-warmup.sh \
-    $(LOCAL_PATH)/prebuilt/etc/init/shamrock-warmup.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/shamrock-warmup.rc
-
-# Doze
-PRODUCT_PACKAGES += \
-    Doze
+    $(LOCAL_PATH)/prebuilt/etc/init/shamrock-warmup.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/shamrock-warmup.rc \
+    $(LOCAL_PATH)/prebuilt/hal/bin/wpa_supplicant:$(TARGET_COPY_OUT_VENDOR)/bin/hw/wpa_supplicant
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -357,6 +370,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/permissions/privapp-permissions-qti.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-qti.xml \
     $(LOCAL_PATH)/permissions/privapp-permissions-gms-location.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-gms-location.xml \
+    $(LOCAL_PATH)/permissions/privapp-permissions-google-settings.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-google-settings.xml \
     $(LOCAL_PATH)/configs/qti_whitelist.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/qti_whitelist.xml
 
 # TextClassifier smart selection model files
@@ -439,7 +453,6 @@ PRODUCT_PACKAGES += \
     hostapd \
     dhcpcd.conf \
     wificond \
-    wpa_supplicant \
     wpa_supplicant.conf
 
 # Wifi Configs

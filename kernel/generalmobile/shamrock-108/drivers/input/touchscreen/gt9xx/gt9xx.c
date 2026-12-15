@@ -48,6 +48,7 @@
 
 #include <linux/of_gpio.h>
 #include <linux/irq.h>
+#include <linux/interrupt.h>
 #include <linux/module.h>
 #include <linux/input/mt.h>
 #include <linux/debugfs.h>

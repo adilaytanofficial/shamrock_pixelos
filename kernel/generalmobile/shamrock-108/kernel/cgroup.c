@@ -1912,6 +1912,35 @@ int cgroup_taskset_size(struct cgroup_taskset *tset)
 }
 EXPORT_SYMBOL_GPL(cgroup_taskset_size);
 
+/**
+ * subsys_cgroup_allow_attach - check whether a task can be attached to a cgroup
+ * @cgrp: the cgroup to attach to
+ * @tset: the taskset containing the tasks to attach
+ *
+ * Helper for subsystems that check whether the caller is allowed to move a
+ * task into a cgroup. Root (CAP_SYS_ADMIN) and the task's own uid are allowed.
+ */
+int subsys_cgroup_allow_attach(struct cgroup *cgrp,
+				struct cgroup_taskset *tset)
+{
+	const struct cred *cred = current_cred(), *tcred;
+	struct task_struct *task;
+
+	if (capable(CAP_SYS_ADMIN))
+		return 0;
+
+	cgroup_taskset_for_each(task, cgrp, tset) {
+		tcred = __task_cred(task);
+		if (cred->euid != tcred->uid && cred->euid != tcred->suid &&
+		    cred->uid != tcred->euid && cred->uid != tcred->suid &&
+		    cred->uid != tcred->uid && cred->euid != tcred->euid &&
+		    !ns_capable(tcred->user_ns, CAP_SYS_ADMIN))
+			return -EACCES;
+	}
+	return 0;
+}
+EXPORT_SYMBOL(subsys_cgroup_allow_attach);
+
 
 /*
  * cgroup_task_migrate - move a task from one cgroup to another.

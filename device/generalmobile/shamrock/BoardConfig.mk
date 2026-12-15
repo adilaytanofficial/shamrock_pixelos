@@ -171,18 +171,15 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_ARCH := arm64
 
-# The in-tree source (kernel/generalmobile/shamrock-108) is now the LOS
-# 3.10.108 tree, branch lineage-18.1, commit
-# 2e348833f33ea1902b3986d8b77836588bc665d7 (see its SOURCE.txt).
-# The validated prebuilt Image.gz-dtb is forced so a ROM build never compiles
-# the kernel and never hits the old 3.10.84 MDP5 hard-hang (QHSUSB 05c6:900e
-# at ~70-90 s). To build from source instead, clear
-# TARGET_FORCE_PREBUILT_KERNEL.
-TARGET_PREBUILT_KERNEL := device/generalmobile/shamrock/prebuilt/kernel
-TARGET_FORCE_PREBUILT_KERNEL := true
+# Kernel: use the known-good prebuilt kernel. Building the source tree is
+# deferred (slow and the source-built images did not boot on this device).
 TARGET_KERNEL_SOURCE := kernel/generalmobile/shamrock-108
 TARGET_KERNEL_CONFIG := shamrock_defconfig
 TARGET_KERNEL_VERSION := 3.10
+TARGET_KERNEL_ADDITIONAL_FLAGS := dtb-y=MSM8952_Shamrock.dtb
+TARGET_FORCE_PREBUILT_KERNEL := true
+TARGET_PREBUILT_KERNEL := device/generalmobile/shamrock/prebuilt/kernel
+KERNEL_CC := CC="$(shell pwd)/device/generalmobile/shamrock/prebuilt/bin/kernel-gcc.sh"
 
 # Security patch level
 VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
@@ -206,6 +203,9 @@ BOARD_POWER_CUSTOM_BOARD_LIB := libpower_shamrock
 
 # Qualcomm Hardware
 BOARD_USES_QCOM_HARDWARE := true
+# The display HAL is shipped as prebuilt binaries from the device tree, so do
+# not include the legacy hardware/qcom-caf/msm8952 display Android.mk files.
+QCOM_SOONG_NAMESPACE :=
 
 # RIL
 TARGET_PROVIDES_QTI_TELEPHONY_JAR := true

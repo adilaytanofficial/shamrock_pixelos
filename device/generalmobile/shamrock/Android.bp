@@ -1,3 +1,8 @@
 subdirs = [
     "light",
 ]
+
+cc_defaults {
+    name: "inputdispatcher_skip_event_key_defaults",
+    cflags: ["-DINPUTDISPATCHER_SKIP_EVENT_KEY=0"],
+}

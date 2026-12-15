@@ -310,6 +310,8 @@ compat_sys_set_robust_list(struct compat_robust_list_head __user *head,
 asmlinkage long
 compat_sys_get_robust_list(int pid, compat_uptr_t __user *head_ptr,
 			   compat_size_t __user *len_ptr);
+asmlinkage long compat_sys_getrandom(char __user *buf, compat_size_t count,
+		unsigned int flags);
 
 asmlinkage long compat_sys_ipc(u32, int, int, u32, compat_uptr_t, u32);
 asmlinkage long compat_sys_shmat(int shmid, compat_uptr_t shmaddr, int shmflg);

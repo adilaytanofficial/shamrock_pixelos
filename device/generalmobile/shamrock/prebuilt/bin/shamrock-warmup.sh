@@ -8,9 +8,7 @@
 MARKER=/data/misc/shamrock_firstboot_done
 
 if [ ! -f "$MARKER" ]; then
-    # Enforce 720x1280 @ 280 dpi (LineageOS parity)
-    settings put global display_size_forced 720,1280 2>/dev/null
-    settings put secure display_density_forced 280 2>/dev/null
+    # Keep native 1080x1920 resolution (no display size/density override)
 
     # Match LineageOS default theme: Roboto font, circle icon shape, default color/icon pack
     for p in $(/system/bin/cmd overlay list 2>/dev/null | /system/bin/grep '^\[x\] com.android.theme\.' | /system/bin/cut -d' ' -f2); do

@@ -258,6 +258,7 @@
 #include <linux/kmemcheck.h>
 #include <linux/irq.h>
 #include <linux/syscalls.h>
+#include <linux/compat.h>
 #include <linux/completion.h>
 
 #include <asm/processor.h>
@@ -1382,6 +1383,14 @@ SYSCALL_DEFINE3(getrandom, char __user *, buf, size_t, count,
 	}
 	return urandom_read(NULL, buf, count, NULL);
 }
+
+#ifdef CONFIG_COMPAT
+COMPAT_SYSCALL_DEFINE3(getrandom, char __user *, buf, compat_size_t, count,
+		unsigned int, flags)
+{
+	return sys_getrandom(buf, count, flags);
+}
+#endif
 
 /***************************************************************
  * Random UUID interface
