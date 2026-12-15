@@ -14,11 +14,15 @@
 # limitations under the License.
 #
 
-LOCAL_PATH := $(call my-dir)
+DEVICE_LOCAL_PATH := $(call my-dir)
+LOCAL_PATH := $(DEVICE_LOCAL_PATH)
 
 ifneq ($(filter shamrock,$(TARGET_DEVICE)),)
 
+include $(LOCAL_PATH)/prebuilt/updated_apps/Android.mk
+LOCAL_PATH := $(DEVICE_LOCAL_PATH)
 include $(call all-makefiles-under,$(LOCAL_PATH))
+LOCAL_PATH := $(DEVICE_LOCAL_PATH)
 
 include $(CLEAR_VARS)
 

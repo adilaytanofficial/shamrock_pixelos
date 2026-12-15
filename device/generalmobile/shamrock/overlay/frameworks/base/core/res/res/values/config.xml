@@ -17,6 +17,9 @@
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
+    <!-- Enable smooth screen on/off fade animations (item 20) -->
+    <bool name="config_animateScreenLights">true</bool>
+
     <!-- Default to dark theme on first boot (MODE_NIGHT_YES) -->
     <integer name="config_defaultNightMode">2</integer>
 

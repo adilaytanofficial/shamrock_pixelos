@@ -17,10 +17,6 @@
 #
 
 # Recorder
-ifeq ($(TARGET_SUPPORTS_GOOGLE_RECORDER), true)
-PRODUCT_PACKAGES += \
-    RecorderPrebuilt
-endif
 
 # arcore
 ifeq ($(TARGET_INCLUDE_STOCK_ARCORE),true)
@@ -31,8 +27,6 @@ endif
 # Live Wallpapers
 ifeq ($(TARGET_INCLUDE_LIVE_WALLPAPERS),true)
 PRODUCT_PACKAGES += \
-    MicropaperPrebuilt \
-    WallpapersBReel2020 \
     PixelLiveWallpaperPrebuilt \
     PixelWallpapers2020
 endif
@@ -42,11 +36,8 @@ PRODUCT_PACKAGES += \
     CalculatorGooglePrebuilt \
     CalendarGooglePrebuilt \
     CarrierMetrics \
-    Chrome \
     Chrome-Stub \
     DevicePolicyPrebuilt \
-    DiagnosticsToolPrebuilt \
-    GalleryGo \
     GoogleCamera \
     GoogleContacts \
     GoogleContactsSyncAdapter \
@@ -61,11 +52,8 @@ PRODUCT_PACKAGES += \
     PrebuiltGoogleTelemetryTvp \
     SoundAmplifierPrebuilt \
     SoundPickerPrebuilt \
-    TrichromeLibrary \
-    TrichromeLibrary-Stub \
     Tycho \
     VZWAPNLib \
-    WebViewGoogle \
     WebViewGoogle-Stub \
     talkback
 
@@ -88,7 +76,6 @@ PRODUCT_PACKAGES += \
     GoogleOneTimeInitializer \
     MaestroPrebuilt \
     DevicePersonalizationPrebuiltPixel2020 \
-    MyVerizonServices \
     NovaBugreportWrapper \
     OBDM_Permissions \
     PartnerSetupPrebuilt \
@@ -141,16 +128,7 @@ PRODUCT_PACKAGES += \
 
 # PrebuiltGmsCore
 PRODUCT_PACKAGES += \
-    PrebuiltGmsCoreRvc \
-    PrebuiltGmsCoreRvc_AdsDynamite \
-    PrebuiltGmsCoreRvc_CronetDynamite \
-    PrebuiltGmsCoreRvc_DynamiteLoader \
-    PrebuiltGmsCoreRvc_DynamiteModulesA \
-    PrebuiltGmsCoreRvc_DynamiteModulesC \
-    PrebuiltGmsCoreRvc_GoogleCertificates \
-    PrebuiltGmsCoreRvc_MapsDynamite \
-    PrebuiltGmsCoreRvc_MeasurementDynamite \
-    AndroidPlatformServices
+    PrebuiltGmsCoreRvc
 
 PRODUCT_PACKAGES += \
     libprotobuf-cpp-full \

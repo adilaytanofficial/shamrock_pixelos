@@ -14,4 +14,5 @@ for d in frameworks device kernel vendor hardware; do
 done
 cp -f "$HERE/build_shamrock.sh" "$HERE/ATTEMPTS_LOG.md" "$PIXELOS_DIR/" 2>/dev/null || true
 chmod +x "$PIXELOS_DIR/build_shamrock.sh" 2>/dev/null || true
+[ -x "$PIXELOS_DIR/device/generalmobile/shamrock/prebuilt/updated_apps/prepare.sh" ] && /bin/bash "$PIXELOS_DIR/device/generalmobile/shamrock/prebuilt/updated_apps/prepare.sh" || true
 echo "Overlay applied to $PIXELOS_DIR"

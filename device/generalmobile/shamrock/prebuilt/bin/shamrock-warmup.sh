@@ -143,6 +143,15 @@ XML
 
 setup_gboard_turkish_q
 
+# Default timezone GMT+3, applied after boot to avoid AlarmManager onStart NPE (item 15)
+TZ_MARKER=/data/misc/shamrock_timezone_done
+if [ ! -f "$TZ_MARKER" ]; then
+    settings put global auto_time_zone 0 2>/dev/null
+    /system/bin/cmd alarm set-timezone Europe/Istanbul >/dev/null 2>&1
+    touch "$TZ_MARKER"
+    chmod 600 "$TZ_MARKER"
+fi
+
 if [ ! -f "$MARKER" ]; then
     # Keep native 1080x1920 resolution (no display size/density override)
 
@@ -246,7 +255,9 @@ settings put global window_animation_scale 0
 settings put global transition_animation_scale 0
 settings put global animator_duration_scale 0
 
-sleep 3
-/system/bin/am start -a android.settings.SETTINGS >/dev/null 2>&1
-sleep 8
-/system/bin/am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null 2>&1
+if [ "$(settings get secure user_setup_complete 2>/dev/null)" = "1" ]; then
+    sleep 3
+    /system/bin/am start -a android.settings.SETTINGS >/dev/null 2>&1
+    sleep 8
+    /system/bin/am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null 2>&1
+fi

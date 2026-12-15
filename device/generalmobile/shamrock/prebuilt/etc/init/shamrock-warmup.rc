@@ -6,7 +6,6 @@ service shamrock-warmup /system/bin/sh /vendor/bin/shamrock-warmup.sh
     oneshot
 
 on early-boot
-    exec u:r:init:s0 root root -- /system/bin/sh /vendor/bin/fix_vendor_hal_libs.sh
     setprop iorapd.perfetto.enable false
     setprop iorapd.readahead.enable true
 

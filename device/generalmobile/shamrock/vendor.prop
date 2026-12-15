@@ -195,6 +195,3 @@ persist.usb.hvdcp.detect=true
 persist.sys.usb.config=adb
 persist.service.adb.enable=1
 sys.usb.configfs=0
-
-# Default timezone: GMT+3 (Europe/Istanbul)
-persist.sys.timezone=Europe/Istanbul
