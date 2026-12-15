@@ -182,11 +182,11 @@ ro.surface_flinger.set_idle_timer_ms=58
 ro.surface_flinger.set_touch_timer_ms=100
 ro.surface_flinger.set_display_power_timer_ms=1000
 ro.surface_flinger.support_kernel_idle_timer=true
-ro.sf.lcd_density=280
+ro.sf.lcd_density=420
 debug.gralloc.map_fb_memory=0
 
-# Force 810p override
-ro.config.density_override=320
+# Logical density: 420 dpi (411dp wide at native 1080x1920, same as LOS 720x1280@280)
+ro.config.density_override=420
 
 # Force fastcharging enable 
 persist.usb.hvdcp.detect=true
