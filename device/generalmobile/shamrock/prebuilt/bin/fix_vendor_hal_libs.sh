@@ -16,5 +16,11 @@ for f in /apex/com.android.vndk.v30/lib/*.so; do
 done
 [ -e /system/lib64/libminijail.so ] && cp -a /system/lib64/libminijail.so /vendor/lib64/ 2>/dev/null
 [ -e /system/lib/libminijail.so ] && cp -a /system/lib/libminijail.so /vendor/lib/ 2>/dev/null
+# Wi-Fi firmware symlinks required by the WCNSS driver
+mkdir -p /vendor/firmware/wlan/prima
+ln -sf /data/vendor/wifi/WCNSS_qcom_cfg.ini /vendor/firmware/wlan/prima/WCNSS_qcom_cfg.ini
+ln -sf /mnt/vendor/persist/WCNSS_wlan_dictionary.dat /vendor/firmware/wlan/prima/WCNSS_wlan_dictionary.dat
+rm -f /vendor/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin
+ln -sf /mnt/vendor/persist/WCNSS_qcom_wlan_nv.bin /vendor/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin
 sync
 echo "vendor HAL libs installed"
