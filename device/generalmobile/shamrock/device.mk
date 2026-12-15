@@ -12,6 +12,13 @@ TARGET_BOOTANIMATION_MULTITHREAD_DECODE := true
 TARGET_BOOTANIMATION_PRELOAD := true
 TARGET_BOOTANIMATION_TEXTURE_CACHE := true
 
+# Override the default vendor/aosp boot animations with the custom 1080x1920 one
+PRODUCT_COPY_FILES := $(filter-out %:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation.zip,$(PRODUCT_COPY_FILES))
+PRODUCT_COPY_FILES := $(filter-out %:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation-dark.zip,$(PRODUCT_COPY_FILES))
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/media/bootanimation.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation.zip \
+    $(LOCAL_PATH)/prebuilt/media/bootanimation.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation-dark.zip
+
 # disable traced by default
 PRODUCT_PROPERTY_OVERRIDES += \
      persist.traced.enable=false
