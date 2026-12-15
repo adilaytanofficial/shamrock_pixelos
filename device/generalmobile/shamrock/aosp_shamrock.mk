@@ -14,6 +14,11 @@
 # limitations under the License.
 #
 
+# Custom boot animation (listed before inherited products so it wins dedup)
+PRODUCT_COPY_FILES += \
+    device/generalmobile/shamrock/prebuilt/media/bootanimation.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation.zip \
+    device/generalmobile/shamrock/prebuilt/media/bootanimation.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation-dark.zip
+
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)

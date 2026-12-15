@@ -12,13 +12,6 @@ TARGET_BOOTANIMATION_MULTITHREAD_DECODE := true
 TARGET_BOOTANIMATION_PRELOAD := true
 TARGET_BOOTANIMATION_TEXTURE_CACHE := true
 
-# Override the default vendor/aosp boot animations with the custom 1080x1920 one
-PRODUCT_COPY_FILES := $(filter-out %:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation.zip,$(PRODUCT_COPY_FILES))
-PRODUCT_COPY_FILES := $(filter-out %:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation-dark.zip,$(PRODUCT_COPY_FILES))
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/media/bootanimation.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation.zip \
-    $(LOCAL_PATH)/prebuilt/media/bootanimation.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation-dark.zip
-
 # disable traced by default
 PRODUCT_PROPERTY_OVERRIDES += \
      persist.traced.enable=false
@@ -232,7 +225,13 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/bin/fix_vendor_hal_libs.sh:$(TARGET_COPY_OUT_VENDOR)/bin/fix_vendor_hal_libs.sh \
     $(LOCAL_PATH)/prebuilt/bin/shamrock-warmup.sh:$(TARGET_COPY_OUT_VENDOR)/bin/shamrock-warmup.sh \
     $(LOCAL_PATH)/prebuilt/etc/init/shamrock-warmup.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/shamrock-warmup.rc \
-    $(LOCAL_PATH)/prebuilt/hal/bin/wpa_supplicant:$(TARGET_COPY_OUT_VENDOR)/bin/hw/wpa_supplicant
+    $(LOCAL_PATH)/prebuilt/hal/bin/wpa_supplicant:$(TARGET_COPY_OUT_VENDOR)/bin/hw/wpa_supplicant \
+    $(LOCAL_PATH)/prebuilt/vendor/lib64/libbfqio.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libbfqio.so \
+    $(LOCAL_PATH)/prebuilt/vendor/lib64/libscale.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libscale.so \
+    $(LOCAL_PATH)/prebuilt/vendor/lib64/libsdmcore.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsdmcore.so \
+    $(LOCAL_PATH)/prebuilt/vendor/lib64/libgpustats.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libgpustats.so \
+    $(LOCAL_PATH)/prebuilt/vendor/lib64/libsdm-disp-vndapis.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsdm-disp-vndapis.so \
+    $(LOCAL_PATH)/prebuilt/vendor/lib/libbfqio.so:$(TARGET_COPY_OUT_VENDOR)/lib/libbfqio.so
 
 # DRM
 PRODUCT_PACKAGES += \
