@@ -58,7 +58,7 @@ dalvik.vm.heapminfree=512k
 dalvik.vm.heapmaxfree=8m
 
 # Display
-debug.hwui.use_buffer_age=true
+debug.hwui.use_buffer_age=false
 debug.sf.hw=1
 # Let the HWC choose composition (device composition when possible) instead
 # of forcing GPU composition. Codec2 stays enabled: its software H.264
@@ -137,7 +137,7 @@ ro.qualcomm.bt.hci_transport=smd
 wifi.interface=wlan0
 
 # Camera
-persist.camera.HAL3.enabled=1
+persist.camera.HAL3.enabled=0
 camera.display.lmax=1280x720
 camera.display.umax=1920x1080
 camera.hal1.packagelist=com.skype.raider,com.google.android.talk

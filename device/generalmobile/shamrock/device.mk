@@ -200,10 +200,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     DolbyAtmos
 
-# Google Weather (web-backed system app; Pixel Weather APK requires Android 13+)
-PRODUCT_PACKAGES += \
-    GoogleWeather
-
 # Pixel Buds removed from ROM
 PRODUCT_PACKAGES -= \
     MaestroPrebuilt

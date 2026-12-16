@@ -1,7 +1,6 @@
 subdirs = [
     "light",
     "packages/DolbyAtmos",
-    "packages/GoogleWeather",
 ]
 
 cc_defaults {
