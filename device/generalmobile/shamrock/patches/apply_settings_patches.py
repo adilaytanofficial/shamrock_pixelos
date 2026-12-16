@@ -87,7 +87,7 @@ PREF_LAYOUT = """<?xml version="1.0" encoding="utf-8"?>
             android:layout_height="wrap_content"
             android:singleLine="true"
             android:textSize="18sp"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="sans-serif"
             android:textColor="@color/shamrock_card_title_color"
             android:ellipsize="end" />
 
@@ -180,6 +180,162 @@ def card_bg_xml(tl, tr, bl, br):
 """
 
 
+
+BASE_LAYOUT = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    android:id="@+id/content_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/shamrock_settings_background"
+    android:orientation="vertical">
+    <FrameLayout
+        android:id="@+id/shamrock_appbar"
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:background="@color/shamrock_settings_background">
+        <Toolbar
+            android:id="@+id/action_bar"
+            style="?android:attr/actionBarStyle"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_gravity="top"
+            android:background="@color/shamrock_settings_background"
+            android:elevation="0dp"
+            android:theme="?android:attr/actionBarTheme" />
+        <TextView
+            android:id="@+id/shamrock_toolbar_title"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="100dp"
+            android:gravity="center_vertical"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:textSize="26sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/shamrock_toolbar_title_color" />
+    </FrameLayout>
+    <FrameLayout
+        android:id="@+id/content_frame"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+</LinearLayout>
+"""
+
+VOLUME_LAYOUT = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="4dp"
+    android:clickable="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@android:id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:singleLine="true"
+            android:textSize="18sp"
+            android:fontFamily="sans-serif"
+            android:textColor="@color/shamrock_card_title_color"
+            android:ellipsize="end" />
+
+        <LinearLayout
+            android:id="@android:id/widget_frame"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end|center_vertical"
+            android:orientation="vertical" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <SeekBar
+            android:id="@*android:id/seekbar"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp" />
+
+        <LinearLayout
+            android:id="@+id/icon_frame"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp">
+            <com.android.internal.widget.PreferenceImageView
+                android:id="@android:id/icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/suppression_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="0dp"
+        android:textSize="14sp"
+        android:textColor="?android:attr/textColorSecondary"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:visibility="gone" />
+</LinearLayout>
+"""
+
+TOOLBAR_UP = """<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="44dp"
+    android:viewportWidth="44"
+    android:viewportHeight="44">
+    <path
+        android:fillColor="@color/shamrock_toolbar_circle_color"
+        android:pathData="M22,0A22,22 0 1,0 22,44A22,22 0 1,0 22,0Z"/>
+    <group
+        android:translateX="10"
+        android:translateY="10">
+        <path
+            android:fillColor="@color/shamrock_toolbar_title_color"
+            android:pathData="M20,11H7.83l5.59,-5.59L12,4l-8,8 8,8 1.41,-1.41L7.83,13H20v-2z"/>
+    </group>
+</vector>
+"""
+
+TOOLBAR_TITLE_STYLES = """    <style name="ShamrockToolbarTitleExpanded"
+           parent="@android:style/TextAppearance.Material.Widget.Toolbar.Title">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textColor">@color/shamrock_toolbar_title_color</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="ShamrockToolbarTitleCollapsed"
+           parent="@android:style/TextAppearance.Material.Widget.Toolbar.Title">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/shamrock_toolbar_title_color</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+"""
 ICON_BG_COLORS = {
     "homepage_network_background": "#FF67D4FF",
     "homepage_connected_device_background": "#FF67D4FF",
@@ -229,6 +385,8 @@ DARK_COLORS = {
     "shamrock_search_bar_stroke": "#FF474747",
     "shamrock_search_bar_text_color": "#FFC6C6C6",
     "shamrock_category_title_color": "#FF9CC7FF",
+    "shamrock_toolbar_title_color": "#FFE2E2E2",
+    "shamrock_toolbar_circle_color": "#FF2C2C2C",
 }
 LIGHT_COLORS = {
     "shamrock_settings_background": "#FFF7F7F7",
@@ -239,6 +397,8 @@ LIGHT_COLORS = {
     "shamrock_search_bar_stroke": "#FFDADADA",
     "shamrock_search_bar_text_color": "#FF5F6368",
     "shamrock_category_title_color": "#FF1A73E8",
+    "shamrock_toolbar_title_color": "#FF1F1F1F",
+    "shamrock_toolbar_circle_color": "#FFE8E8E8",
 }
 
 
@@ -301,6 +461,25 @@ def patch_style_block(path, style_name, new_block, label):
         with open(full, "w", encoding="utf-8") as f:
             f.write(new_data)
         print(f"[shamrock-settings] updated {label}", file=sys.stderr)
+
+
+
+def patch_toolbar_styles():
+    path = "packages/apps/Settings/res/values/styles.xml"
+    full = os.path.join(ROOT, path)
+    if not os.path.isfile(full):
+        print(f"[shamrock-settings] WARN: missing {path}", file=sys.stderr)
+        return
+    with open(full, "r", encoding="utf-8") as f:
+        data = f.read()
+    changed = False
+    if "<style name=\"ShamrockToolbarTitleExpanded\"" not in data:
+        data = data.replace("</resources>", TOOLBAR_TITLE_STYLES + "</resources>", 1)
+        changed = True
+    if changed:
+        with open(full, "w", encoding="utf-8") as f:
+            f.write(data)
+        print("[shamrock-settings] installed Android 16 toolbar title styles", file=sys.stderr)
 
 
 def patch_overlay_dimens():
@@ -381,6 +560,17 @@ def install_files(base):
     p = os.path.join(drawable_dir, "shamrock_search_icon.xml")
     if not os.path.isfile(p) or open(p, encoding="utf-8").read() != SEARCH_ICON:
         open(p, "w", encoding="utf-8").write(SEARCH_ICON)
+    p = os.path.join(drawable_dir, "ic_arrow_back.xml")
+    if not os.path.isfile(p) or open(p, encoding="utf-8").read() != TOOLBAR_UP:
+        open(p, "w", encoding="utf-8").write(TOOLBAR_UP)
+    base_layout = os.path.join(base, "layout/settings_base_layout.xml")
+    if not os.path.isfile(base_layout) or open(base_layout, encoding="utf-8").read() != BASE_LAYOUT:
+        open(base_layout, "w", encoding="utf-8").write(BASE_LAYOUT)
+        print("[shamrock-settings] installed Android 16 collapsible toolbar base layout", file=sys.stderr)
+    volume_layout = os.path.join(base, "layout/preference_volume_slider.xml")
+    if not os.path.isfile(volume_layout) or open(volume_layout, encoding="utf-8").read() != VOLUME_LAYOUT:
+        open(volume_layout, "w", encoding="utf-8").write(VOLUME_LAYOUT)
+        print("[shamrock-settings] installed Poco-style volume slider layout", file=sys.stderr)
 
 
 def patch_homepage_icons(base):
@@ -433,9 +623,9 @@ def patch_adapter():
     with open(full, "r", encoding="utf-8") as f:
         data = f.read()
     if "// Shamrock card grouping" in data:
+        changed = False
         old_cond = """        if (p instanceof com.android.settingslib.widget.LayoutPreference) return false;
-        if (p.getClass().getName().contains("AppHeaderPreference")) return false;
-        return true;
+        return p.getLayoutResource() == R.layout.preference_material;
 """
         new_cond = """        if (p instanceof com.android.settingslib.widget.LayoutPreference) return false;
         if (p.getClass().getName().contains("AppHeaderPreference")) return false;
@@ -443,9 +633,56 @@ def patch_adapter():
 """
         if old_cond in data:
             data = data.replace(old_cond, new_cond, 1)
+            changed = True
+        if "// Shamrock hide empty icon space" not in data:
+            a = """        if (!isShamrockCardItem(position)) return;
+        final View v = holder.itemView;
+        final Context context = v.getContext();
+"""
+            b = """        if (!isShamrockCardItem(position)) return;
+        final View v = holder.itemView;
+        final Context context = v.getContext();
+        // Shamrock hide empty icon space
+        final View iconView = v.findViewById(android.R.id.icon);
+        if (iconView instanceof android.widget.ImageView
+                && ((android.widget.ImageView) iconView).getDrawable() == null) {
+            iconView.setVisibility(View.GONE);
+            final int frameId = context.getResources().getIdentifier(
+                    "icon_frame", "id", context.getPackageName());
+            if (frameId != 0) {
+                final View frame = v.findViewById(frameId);
+                if (frame != null && frame != iconView) frame.setVisibility(View.GONE);
+            }
+        }
+"""
+            if a in data:
+                data = data.replace(a, b, 1)
+                changed = True
+        if "// Shamrock normalize row fonts" not in data:
+            font_code = """        // Shamrock normalize row fonts
+        final android.widget.TextView shamTitle = v.findViewById(android.R.id.title);
+        if (shamTitle != null) {
+            shamTitle.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 18f);
+            shamTitle.setTypeface(android.graphics.Typeface.create(
+                    "sans-serif", android.graphics.Typeface.NORMAL));
+            shamTitle.setTextColor(context.getColor(R.color.shamrock_card_title_color));
+        }
+        final android.widget.TextView shamSummary = v.findViewById(android.R.id.summary);
+        if (shamSummary != null) {
+            shamSummary.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14f);
+            shamSummary.setTypeface(android.graphics.Typeface.create(
+                    "sans-serif", android.graphics.Typeface.NORMAL));
+            shamSummary.setTextColor(context.getColor(R.color.shamrock_card_summary_color));
+        }
+"""
+            anchor = "        v.setBackgroundResource(bgRes);"
+            if anchor in data:
+                data = data.replace(anchor, font_code + anchor, 1)
+                changed = True
+        if changed:
             with open(full, "w", encoding="utf-8") as f:
                 f.write(data)
-            print("[shamrock-settings] updated card grouping for custom preference layouts", file=sys.stderr)
+            print("[shamrock-settings] updated adapter card/icon handling", file=sys.stderr)
         return
     data = data.replace(
         "import android.view.View;\n",
@@ -488,6 +725,18 @@ def patch_adapter():
         if (!isShamrockCardItem(position)) return;
         final View v = holder.itemView;
         final Context context = v.getContext();
+        // Shamrock hide empty icon space
+        final View iconView = v.findViewById(android.R.id.icon);
+        if (iconView instanceof android.widget.ImageView
+                && ((android.widget.ImageView) iconView).getDrawable() == null) {
+            iconView.setVisibility(View.GONE);
+            final int frameId = context.getResources().getIdentifier(
+                    "icon_frame", "id", context.getPackageName());
+            if (frameId != 0) {
+                final View frame = v.findViewById(frameId);
+                if (frame != null && frame != iconView) frame.setVisibility(View.GONE);
+            }
+        }
         final boolean start = !isShamrockCardItem(position - 1)
                 || isShamrockGroupEnd(position - 1);
         final boolean end = !isShamrockCardItem(position + 1)
@@ -501,6 +750,21 @@ def patch_adapter():
             bgRes = R.drawable.shamrock_card_bottom_bg;
         } else {
             bgRes = R.drawable.shamrock_card_middle_bg;
+        }
+        // Shamrock normalize row fonts
+        final android.widget.TextView shamTitle = v.findViewById(android.R.id.title);
+        if (shamTitle != null) {
+            shamTitle.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 18f);
+            shamTitle.setTypeface(android.graphics.Typeface.create(
+                    "sans-serif", android.graphics.Typeface.NORMAL));
+            shamTitle.setTextColor(context.getColor(R.color.shamrock_card_title_color));
+        }
+        final android.widget.TextView shamSummary = v.findViewById(android.R.id.summary);
+        if (shamSummary != null) {
+            shamSummary.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14f);
+            shamSummary.setTypeface(android.graphics.Typeface.create(
+                    "sans-serif", android.graphics.Typeface.NORMAL));
+            shamSummary.setTextColor(context.getColor(R.color.shamrock_card_summary_color));
         }
         v.setBackgroundResource(bgRes);
         ViewGroup.LayoutParams rawLp = v.getLayoutParams();
@@ -535,6 +799,141 @@ def patch_adapter():
     print("[shamrock-settings] patched HighlightablePreferenceGroupAdapter for grouped cards", file=sys.stderr)
 
 
+
+def patch_base_activity():
+    path = "packages/apps/Settings/src/com/android/settings/core/SettingsBaseActivity.java"
+    full = os.path.join(ROOT, path)
+    if not os.path.isfile(full):
+        print(f"[shamrock-settings] WARN: missing {path}", file=sys.stderr)
+        return
+    with open(full, "r", encoding="utf-8") as f:
+        data = f.read()
+    if "private void applyShamrockCollapse(" in data:
+        return
+    data = data.replace(
+        "import android.app.ActivityManager;\n",
+        "import android.app.ActionBar;\nimport android.app.ActivityManager;\n", 1)
+    data = data.replace(
+        "import androidx.fragment.app.FragmentActivity;\n",
+        "import androidx.fragment.app.FragmentActivity;\nimport androidx.recyclerview.widget.RecyclerView;\n", 1)
+    fields = """    private int mCategoriesUpdateTaskCount;
+    // Shamrock collapsible toolbar (Android 16 / Poco style)
+    private Toolbar mShamrockToolbar;
+    private View mShamrockAppBar;
+    private android.widget.TextView mShamrockTitle;
+    private RecyclerView mShamrockRecyclerView;
+    private int mShamrockToolbarExpandedHeight;
+    private int mShamrockToolbarCollapsedHeight;
+    private int mShamrockCollapseRange;
+    private int mShamrockTitleExpandedTop;
+    private int mShamrockTitleExpandedStart;
+    private float mShamrockCollapseFraction;
+"""
+    data = data.replace("    private int mCategoriesUpdateTaskCount;\n", fields, 1)
+    data = data.replace(
+        "        setActionBar(toolbar);\n",
+        "        setActionBar(toolbar);\n        setupShamrockCollapsibleToolbar(toolbar);\n", 1)
+    methods = """    // Shamrock collapsible toolbar (Android 16 / Poco style)
+    private void setupShamrockCollapsibleToolbar(final Toolbar toolbar) {
+        mShamrockToolbar = toolbar;
+        mShamrockAppBar = findViewById(R.id.shamrock_appbar);
+        mShamrockTitle = findViewById(R.id.shamrock_toolbar_title);
+        final float d = getResources().getDisplayMetrics().density;
+        mShamrockToolbarExpandedHeight = Math.round(160f * d);
+        mShamrockToolbarCollapsedHeight = Math.round(56f * d);
+        mShamrockCollapseRange = Math.max(1, Math.round(72f * d));
+        mShamrockTitleExpandedTop = Math.round(100f * d);
+        mShamrockTitleExpandedStart = Math.round(24f * d);
+        toolbar.setPadding(Math.round(16f * d), 0, Math.round(16f * d), 0);
+        final ViewGroup parent = findViewById(R.id.content_parent);
+        if (parent != null) {
+            parent.setClipChildren(true);
+            parent.setClipToPadding(true);
+        }
+        if (mShamrockAppBar instanceof ViewGroup) {
+            ((ViewGroup) mShamrockAppBar).setClipChildren(true);
+            ((ViewGroup) mShamrockAppBar).setClipToPadding(true);
+        }
+        final ViewGroup contentFrame = findViewById(R.id.content_frame);
+        if (contentFrame != null) {
+            contentFrame.setClipChildren(true);
+            contentFrame.setClipToPadding(true);
+        }
+        final ActionBar actionBar = getActionBar();
+        if (actionBar != null) {
+            actionBar.setDisplayShowTitleEnabled(false);
+        }
+        if (mShamrockTitle != null) {
+            mShamrockTitle.setPivotX(0f);
+            mShamrockTitle.setPivotY(0f);
+            final CharSequence title = getTitle();
+            if (!TextUtils.isEmpty(title)) {
+                mShamrockTitle.setText(title);
+            }
+        }
+        applyShamrockCollapse(0f);
+    }
+
+    @Override
+    protected void onTitleChanged(CharSequence title, int color) {
+        super.onTitleChanged(title, color);
+        if (mShamrockTitle != null) {
+            mShamrockTitle.setText(title);
+        }
+    }
+
+    public void bindShamrockRecyclerView(final RecyclerView recyclerView) {
+        if (recyclerView == null || mShamrockRecyclerView == recyclerView) return;
+        mShamrockRecyclerView = recyclerView;
+        recyclerView.setClipChildren(true);
+        recyclerView.setClipToPadding(true);
+        applyShamrockCollapse(0f);
+        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(RecyclerView rv, int dx, int dy) {
+                final float f = Math.min(1f,
+                        Math.max(0f, rv.computeVerticalScrollOffset() / (float) mShamrockCollapseRange));
+                if (Math.abs(f - mShamrockCollapseFraction) > 0.004f) {
+                    applyShamrockCollapse(f);
+                }
+            }
+        });
+    }
+
+    private void applyShamrockCollapse(float fraction) {
+        if (mShamrockToolbar == null || mShamrockAppBar == null || mShamrockTitle == null) return;
+        mShamrockCollapseFraction = fraction;
+        final float d = getResources().getDisplayMetrics().density;
+        final ViewGroup.LayoutParams lp = mShamrockAppBar.getLayoutParams();
+        if (lp != null) {
+            lp.height = Math.round(mShamrockToolbarExpandedHeight
+                    - (mShamrockToolbarExpandedHeight - mShamrockToolbarCollapsedHeight) * fraction);
+            mShamrockAppBar.setLayoutParams(lp);
+        }
+        final float scale = 20f / 26f;
+        final float titleScale = 1f - (1f - scale) * fraction;
+        mShamrockTitle.setScaleX(titleScale);
+        mShamrockTitle.setScaleY(titleScale);
+        final int titleHeight = mShamrockTitle.getHeight() > 0
+                ? mShamrockTitle.getHeight() : Math.round(34f * d);
+        final float collapsedTop = (mShamrockToolbarCollapsedHeight - titleHeight * scale) / 2f;
+        final float targetX = Math.round(84f * d) - mShamrockTitleExpandedStart;
+        final float targetY = collapsedTop - mShamrockTitleExpandedTop;
+        mShamrockTitle.setTranslationX(targetX * fraction);
+        mShamrockTitle.setTranslationY(targetY * fraction);
+    }
+
+"""
+    anchor = "    @Override\n    public boolean onNavigateUp() {\n"
+    if anchor not in data:
+        print("[shamrock-settings] WARN: unexpected SettingsBaseActivity source", file=sys.stderr)
+        return
+    data = data.replace(anchor, methods + anchor, 1)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(data)
+    print("[shamrock-settings] patched SettingsBaseActivity with Poco-style collapsible toolbar", file=sys.stderr)
+
+
 def patch_fragment_divider():
     path = "packages/apps/Settings/src/com/android/settings/SettingsPreferenceFragment.java"
     full = os.path.join(ROOT, path)
@@ -543,17 +942,36 @@ def patch_fragment_divider():
         return
     with open(full, "r", encoding="utf-8") as f:
         data = f.read()
-    if "Shamrock: grouped cards" in data:
-        return
-    anchor = "    @Override\n    public void addPreferencesFromResource(@XmlRes int preferencesResId) {\n"
-    addition = """    @Override
+    if "import com.android.settings.core.SettingsBaseActivity;" not in data:
+        data = data.replace(
+            "import com.android.settings.core.InstrumentedPreferenceFragment;\n",
+            "import com.android.settings.core.InstrumentedPreferenceFragment;\nimport com.android.settings.core.SettingsBaseActivity;\n", 1)
+    old_method = """    @Override
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         // Shamrock: grouped cards draw their own spacing; hide framework dividers.
         setDivider(null);
     }
-
 """
+    new_method = """    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        // Shamrock: grouped cards draw their own spacing; hide framework dividers.
+        setDivider(null);
+        if (getActivity() instanceof SettingsBaseActivity) {
+            ((SettingsBaseActivity) getActivity()).bindShamrockRecyclerView(getListView());
+        }
+    }
+"""
+    if "Shamrock: grouped cards" in data:
+        if old_method in data:
+            data = data.replace(old_method, new_method, 1)
+            with open(full, "w", encoding="utf-8") as f:
+                f.write(data)
+            print("[shamrock-settings] bound SettingsRecyclerView to collapsible toolbar", file=sys.stderr)
+        return
+    anchor = "    @Override\n    public void addPreferencesFromResource(@XmlRes int preferencesResId) {\n"
+    addition = new_method + "\n"
     if anchor not in data:
         print("[shamrock-settings] WARN: unexpected SettingsPreferenceFragment source", file=sys.stderr)
         return
@@ -621,6 +1039,16 @@ def apply_expressive_ui():
              """    <style name="Theme.Settings" parent="Theme.SettingsBase">
         <item name="android:windowBackground">@color/shamrock_settings_background</item>
         <item name="android:colorBackground">@color/shamrock_settings_background</item>
+        <item name="android:statusBarColor">@color/shamrock_settings_background</item>
+        <item name="preferenceTheme">@style/PreferenceTheme</item>"""),
+            ("""    <style name="Theme.Settings" parent="Theme.SettingsBase">
+        <item name="android:windowBackground">@color/shamrock_settings_background</item>
+        <item name="android:colorBackground">@color/shamrock_settings_background</item>
+        <item name="preferenceTheme">@style/PreferenceTheme</item>""",
+             """    <style name="Theme.Settings" parent="Theme.SettingsBase">
+        <item name="android:windowBackground">@color/shamrock_settings_background</item>
+        <item name="android:colorBackground">@color/shamrock_settings_background</item>
+        <item name="android:statusBarColor">@color/shamrock_settings_background</item>
         <item name="preferenceTheme">@style/PreferenceTheme</item>"""),
             ("""        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowBackground">@android:color/white</item>""",
@@ -653,7 +1081,21 @@ def apply_expressive_ui():
     )
     patch_overlay_ui()
     patch_adapter()
+    patch_toolbar_styles()
+    patch_base_activity()
     patch_fragment_divider()
+    patch_text(
+        "packages/apps/Settings/res/values/themes.xml",
+        [('<item name="android:homeAsUpIndicator">@drawable/shamrock_toolbar_up</item>',
+          '<item name="android:homeAsUpIndicator">@drawable/ic_arrow_back</item>')],
+        "Android 16 circular toolbar back button",
+    )
+    patch_text(
+        "packages/apps/Settings/src/com/android/settings/SettingsActivity.java",
+        [("            actionBar.setDisplayShowTitleEnabled(true);",
+          "            actionBar.setDisplayShowTitleEnabled(false); // Shamrock: large title in collapsible toolbar")],
+        "SettingsActivity native actionbar title",
+    )
     return True
 
 
