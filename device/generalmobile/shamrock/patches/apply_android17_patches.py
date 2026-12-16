@@ -176,11 +176,69 @@ def patch_signal_drawable():
         open(p, "w").write(data)
         print("[shamrock-a17] patched SignalDrawable rounded bars", file=sys.stderr)
 
+
+def patch_qs_tiles():
+    base = os.path.join(SYS, "src/com/android/systemui/qs/tiles")
+    repls = {
+        "AirplaneModeTile.java": [("com.android.internal.R.drawable.ic_qs_airplane", "R.drawable.stat_sys_airplane_mode")],
+        "BatterySaverTile.java": [("com.android.internal.R.drawable.ic_qs_battery_saver", "R.drawable.ic_power_saver")],
+        "BluetoothTile.java": [("com.android.internal.R.drawable.ic_qs_bluetooth", "R.drawable.ic_qs_bluetooth_on")],
+        "DndTile.java": [("com.android.internal.R.drawable.ic_qs_dnd", "R.drawable.ic_qs_dnd_on")],
+        "FlashlightTile.java": [("com.android.internal.R.drawable.ic_qs_flashlight", "R.drawable.ic_cancel_24")],
+        "NightDisplayTile.java": [("com.android.internal.R.drawable.ic_qs_night_display_on", "R.drawable.ic_add_to_home")],
+        "RotationLockTile.java": [("com.android.internal.R.drawable.ic_qs_auto_rotate", "R.drawable.stat_sys_rotate_portrait")],
+        "UiModeNightTile.java": [("com.android.internal.R.drawable.ic_qs_ui_mode_night", "R.drawable.ic_important")],
+    }
+    for fn, pairs in repls.items():
+        fp = os.path.join(base, fn)
+        if not os.path.isfile(fp):
+            print(f"[shamrock-a17] WARN missing {fn}", file=sys.stderr)
+            continue
+        data = open(fp).read()
+        changed = False
+        for old, new in pairs:
+            if old in data:
+                data = data.replace(old, new)
+                changed = True
+        if changed:
+            open(fp, "w").write(data)
+            print(f"[shamrock-a17] patched {fn}", file=sys.stderr)
+
+
+FM = os.path.join(ROOT, "packages/apps/FMRadio")
+FM_ASSETS = os.path.join(ROOT, "device/generalmobile/shamrock/patches/android17_assets/fmradio")
+
+
+def patch_fmradio_icon():
+    for rel in (
+        "res/drawable/ic_launcher_background.xml",
+        "res/drawable/ic_launcher_foreground.xml",
+        "res/mipmap-anydpi-v26/ic_launcher.xml",
+    ):
+        src = os.path.join(FM_ASSETS, rel)
+        dst = os.path.join(FM, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        data = open(src, "rb").read()
+        if not os.path.isfile(dst) or open(dst, "rb").read() != data:
+            open(dst, "wb").write(data)
+            print(f"[shamrock-a17] copied FMRadio asset {rel}", file=sys.stderr)
+    manifest = os.path.join(FM, "AndroidManifest.xml")
+    data = open(manifest).read()
+    if 'android:icon="@drawable/ic_launcher"' in data:
+        data = data.replace('android:icon="@drawable/ic_launcher"',
+                            'android:icon="@mipmap/ic_launcher"', 1)
+        open(manifest, "w").write(data)
+        print("[shamrock-a17] patched FMRadio manifest icon", file=sys.stderr)
+    elif 'android:icon="@mipmap/ic_launcher"' not in data:
+        print("[shamrock-a17] WARN FMRadio manifest icon patch failed", file=sys.stderr)
+
 def main():
     copy_assets()
     patch_wifi_icons()
     patch_battery()
     patch_signal_drawable()
+    patch_qs_tiles()
+    patch_fmradio_icon()
     return 0
 
 if __name__ == "__main__":

@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="18dp"
-    android:height="18dp"
+    android:width="24dp"
+    android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-  <path android:fillColor="#FFFFFFFF" android:pathData="M11,8v3L8,11v2h3v3h2v-3h3v-2h-3L13,8zM13,2.05v3.03c3.39,0.49 6,3.39 6,6.92 0,0.9 -0.18,1.75 -0.48,2.54l2.6,1.53c0.56,-1.24 0.88,-2.62 0.88,-4.07 0,-5.18 -3.95,-9.45 -9,-9.95zM12,19c-3.87,0 -7,-3.13 -7,-7 0,-3.53 2.61,-6.43 6,-6.92L11,2.05c-5.06,0.5 -9,4.76 -9,9.95 0,5.52 4.47,10 9.99,10 3.31,0 6.24,-1.61 8.06,-4.09l-2.6,-1.53C16.17,17.98 14.21,19 12,19z" />
+  <group android:pivotX="12" android:pivotY="12" android:scaleX="1.5" android:scaleY="1.5">
+    <group android:pivotX="24" android:pivotY="24" android:scaleX="1" android:scaleY="1" android:translateX="-12" android:translateY="-12">
+      <path android:fillColor="#FFFFFFFF" android:pathData="M23.325 24.675H21.525C21.135 24.675 20.845 24.395 20.845 23.995C20.845 23.595 21.175 23.325 21.525 23.325H23.325V21.525C23.325 21.125 23.645 20.845 24.005 20.845C24.365 20.845 24.685 21.155 24.685 21.525V23.325H26.485C26.845 23.325 27.155 23.635 27.155 23.995C27.155 24.355 26.885 24.675 26.485 24.675H24.685V26.475C24.685 26.825 24.415 27.155 24.005 27.155C23.595 27.155 23.325 26.875 23.325 26.475V24.675Z" />
+    </group>
+    <group android:pivotX="24" android:pivotY="24" android:scaleX="1" android:scaleY="1" android:translateX="-12" android:translateY="-12">
+      <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.000" android:pathData="M23.325 24.675H21.525C21.135 24.675 20.845 24.395 20.845 23.995C20.845 23.595 21.175 23.325 21.525 23.325H23.325V21.525C23.325 21.125 23.645 20.845 24.005 20.845C24.365 20.845 24.685 21.155 24.685 21.525V23.325H26.485C26.845 23.325 27.155 23.635 27.155 23.995C27.155 24.355 26.885 24.675 26.485 24.675H24.685V26.475C24.685 26.825 24.415 27.155 24.005 27.155C23.595 27.155 23.325 26.875 23.325 26.475V24.675Z" />
+    </group>
+    <group android:rotation="-180" android:pivotX="0" android:pivotY="0" android:scaleX="1" android:scaleY="1" android:translateX="12" android:translateY="12">
+      <group android:rotation="130">
+        <path android:fillColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeColor="#FFFFFFFF" android:pathData="M-6.3,0 A6.3,6.3 0 1,1 6.3,0 A6.3,6.3 0 1,1 -6.3,0 Z" />
+      </group>
+      <group android:rotation="90">
+        <path android:fillColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeColor="#FFFFFFFF" android:pathData="M-6.3,0 A6.3,6.3 0 1,1 6.3,0 A6.3,6.3 0 1,1 -6.3,0 Z" />
+      </group>
+    </group>
+  </group>
 </vector>
