@@ -1049,6 +1049,1091 @@ def patch_fragment_divider():
     print("[shamrock-settings] patched SettingsPreferenceFragment to hide list dividers", file=sys.stderr)
 
 
+
+ROUND2_FILES = {}
+
+ROUND2_FILES["packages/apps/Settings/res/layout/search_bar.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/search_bar"
+    style="@style/SearchBarStyle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:layout_scrollFlags="scroll|enterAlways">
+    <Toolbar
+        android:id="@+id/search_action_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/search_bar_height"
+        android:background="@android:color/transparent"
+        android:contentInsetStart="0dp"
+        android:contentInsetEnd="0dp"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="start|center_vertical"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageView
+                android:id="@+id/shamrock_search_icon_view"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/shamrock_search_icon"
+                android:importantForAccessibility="no" />
+            <TextView
+                android:id="@+id/search_action_bar_title"
+                style="@style/TextAppearance.SearchBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:includeFontPadding="false"
+                android:text="@string/search_menu" />
+        </LinearLayout>
+    </Toolbar>
+    <ImageView
+        android:id="@+id/account_avatar"
+        android:visibility="gone"
+        android:paddingEnd="@dimen/search_bar_avatar_end_padding"
+        android:paddingTop="@dimen/search_bar_avatar_top_bottom_padding"
+        android:paddingBottom="@dimen/search_bar_avatar_top_bottom_padding"
+        android:layout_width="@dimen/search_bar_avatar_width"
+        android:layout_height="@dimen/search_bar_height"
+        android:layout_gravity="end"
+        android:contentDescription="@string/search_bar_account_avatar_content_description"/>
+</com.google.android.material.card.MaterialCardView>
+"""
+
+ROUND2_FILES["packages/apps/Settings/res/layout/preference_material.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="72dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="0dp"
+    android:paddingBottom="0dp"
+    android:clipToPadding="false"
+    android:focusable="true">
+
+    <ImageView
+        android:id="@android:id/icon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="12dp"
+        android:scaleType="centerInside"
+        android:importantForAccessibility="no" />
+
+    <RelativeLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:id="@android:id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:textSize="17sp"
+            android:fontFamily="google-sans"
+            android:textColor="@color/shamrock_card_title_color"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@android:id/summary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@android:id/title"
+            android:layout_alignStart="@android:id/title"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:textColor="@color/shamrock_card_summary_color"
+            android:maxLines="4"
+            android:ellipsize="end" />
+    </RelativeLayout>
+
+    <LinearLayout
+        android:id="@android:id/widget_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="end|center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="12dp" />
+</LinearLayout>
+"""
+
+ROUND2_FILES["packages/apps/Settings/res/layout/preference_category_material.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:paddingStart="24dp"
+    android:paddingEnd="16dp"
+    android:background="?android:attr/selectableItemBackground"
+    android:baselineAligned="false"
+    android:gravity="center_vertical">
+    <RelativeLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+        <TextView
+            android:id="@android:id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:textAlignment="viewStart"
+            style="@style/PreferenceCategoryTitleTextStyle"/>
+        <TextView
+            android:id="@android:id/summary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@android:id/title"
+            android:layout_alignStart="@android:id/title"
+            android:layout_gravity="start"
+            android:textAlignment="viewStart"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:textColor="?android:attr/textColorSecondary"
+            android:maxLines="10"
+            style="@style/PreferenceSummaryTextStyle" />
+    </RelativeLayout>
+</LinearLayout>
+"""
+
+ROUND2_FILES["packages/apps/Settings/res/layout/expand_button.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="72dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:background="?android:attr/selectableItemBackground"
+    android:clipToPadding="false"
+    android:baselineAligned="false">
+    <RelativeLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+        <TextView
+            android:id="@android:id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:textSize="17sp"
+            android:fontFamily="google-sans"
+            android:textColor="@color/shamrock_card_title_color"
+            android:ellipsize="end" />
+        <TextView
+            android:id="@android:id/summary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@android:id/title"
+            android:layout_alignStart="@android:id/title"
+            android:singleLine="true"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:textColor="@color/shamrock_card_summary_color"
+            android:ellipsize="end" />
+    </RelativeLayout>
+    <ImageView
+        android:id="@android:id/icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="12dp"
+        android:scaleType="centerInside"
+        android:importantForAccessibility="no" />
+</LinearLayout>
+"""
+
+ROUND2_FILES["packages/apps/Settings/res/layout/preference_footer.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="?android:attr/listPreferredItemHeight"
+    android:orientation="horizontal"
+    android:gravity="top"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:clipToPadding="false">
+    <ImageView
+        android:id="@android:id/icon"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="12dp"
+        android:scaleType="centerInside"
+        android:importantForAccessibility="no" />
+    <com.android.settingslib.widget.LinkTextView
+        android:id="@android:id/title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp"
+        android:maxLines="10"
+        android:textSize="14sp"
+        android:fontFamily="google-sans-text"
+        android:textColor="@color/shamrock_card_summary_color"
+        android:ellipsize="marquee" />
+</LinearLayout>
+"""
+
+ROUND2_FILES["packages/apps/Settings/res/layout/app_entities_header.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+    <LinearLayout
+        android:id="@+id/app_entities_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/shamrock_card_single_bg"
+        android:orientation="vertical"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
+        <TextView
+            android:id="@+id/header_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="8dp"
+            android:gravity="start"
+            android:textAlignment="viewStart"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text-medium"
+            android:textColor="@color/shamrock_category_title_color" />
+        <LinearLayout
+            android:id="@+id/app_views_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="start">
+            <include android:id="@+id/app1_view" layout="@layout/app_view" />
+            <include android:id="@+id/app2_view" layout="@layout/app_view" />
+            <include android:id="@+id/app3_view" layout="@layout/app_view" />
+        </LinearLayout>
+        <Button
+            android:id="@+id/header_details"
+            style="@*android:style/Widget.DeviceDefault.Button.Borderless.Colored"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:gravity="start|center_vertical"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:fontFamily="google-sans-text-medium" />
+        <TextView
+            android:id="@+id/empty_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="72dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:gravity="start|center_vertical"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:textColor="@color/shamrock_card_summary_color"
+            android:visibility="gone" />
+    </LinearLayout>
+</FrameLayout>
+"""
+
+ROUND2_FILES["packages/apps/Settings/res/layout/app_view.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="72dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:clickable="true"
+    android:background="?android:attr/selectableItemBackground"
+    android:baselineAligned="false">
+    <ImageView
+        android:id="@+id/app_icon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="16dp"
+        android:scaleType="fitCenter" />
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+        <TextView
+            android:id="@+id/app_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:textSize="17sp"
+            android:fontFamily="google-sans"
+            android:textColor="@color/shamrock_card_title_color" />
+        <TextView
+            android:id="@+id/app_summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:textColor="@color/shamrock_card_summary_color" />
+    </LinearLayout>
+</LinearLayout>
+"""
+
+ROUND2_FILES["packages/apps/Settings/res/layout/battery_header.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/battery_entity_header"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="@android:color/transparent"
+    android:paddingTop="24dp"
+    android:paddingBottom="16dp">
+    <LinearLayout
+        android:id="@+id/battery_info_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+        <FrameLayout
+            android:layout_width="200dp"
+            android:layout_height="80dp"
+            android:layout_gravity="center_horizontal">
+            <com.android.settings.fuelgauge.BatteryMeterView
+                android:id="@+id/battery_header_icon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:scaleType="fitXY" />
+            <TextView
+                android:id="@+id/battery_percent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:textSize="24sp"
+                android:fontFamily="google-sans-medium"
+                android:textColor="#FFFFFFFF"
+                android:shadowColor="#99000000"
+                android:shadowDy="1"
+                android:shadowRadius="2" />
+        </FrameLayout>
+        <TextView
+            android:id="@+id/summary1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:textColor="@color/shamrock_card_summary_color" />
+    </LinearLayout>
+</LinearLayout>
+"""
+
+ROUND2_FILES["packages/apps/Settings/res/layout/preference_widget_seekbar_settings.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="4dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@android:id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:textSize="16sp"
+            android:fontFamily="google-sans-text-medium"
+            android:textColor="@color/shamrock_card_title_color" />
+    </LinearLayout>
+    <TextView
+        android:id="@android:id/summary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="4"
+        android:ellipsize="end"
+        android:textSize="14sp"
+        android:fontFamily="google-sans-text"
+        android:textColor="@color/shamrock_card_summary_color" />
+    <com.android.settings.widget.DefaultIndicatorSeekBar
+        android:id="@*android:id/seekbar"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="4dp"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp" />
+</LinearLayout>
+"""
+
+ROUND2_FILES["packages/apps/Settings/res/xml/rom_info.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="rom_info_screen"
+    android:title="@string/shamrock_rom_title">
+    <Preference
+        android:key="rom_version"
+        android:title="@string/shamrock_rom_version_title"
+        android:summary="@string/shamrock_rom_version_value"
+        android:selectable="false"
+        settings:enableCopying="true" />
+    <Preference
+        android:key="rom_device"
+        android:title="@string/shamrock_rom_device_title"
+        android:summary="@string/shamrock_rom_device_value"
+        android:selectable="false"
+        settings:enableCopying="true" />
+    <Preference
+        android:key="rom_developer"
+        android:title="@string/shamrock_rom_developer_title"
+        android:summary="@string/shamrock_rom_developer_value"
+        android:selectable="false"
+        settings:enableCopying="true" />
+    <Preference
+        android:key="rom_design"
+        android:title="@string/shamrock_rom_design_title"
+        android:summary="@string/shamrock_rom_design_value"
+        android:selectable="false" />
+    <Preference
+        android:key="rom_source"
+        android:title="@string/shamrock_rom_source_title"
+        android:summary="@string/shamrock_rom_source_value"
+        android:selectable="false"
+        settings:enableCopying="true" />
+    <Preference
+        android:key="rom_build"
+        android:title="@string/shamrock_rom_build_title"
+        android:summary="@string/shamrock_rom_build_value"
+        android:selectable="false"
+        settings:enableCopying="true" />
+    <Preference
+        android:key="rom_kernel"
+        android:title="@string/shamrock_rom_kernel_title"
+        android:summary="@string/shamrock_rom_kernel_value"
+        android:selectable="false"
+        settings:enableCopying="true" />
+    <Preference
+        android:key="rom_note"
+        android:title="@string/shamrock_rom_note"
+        android:selectable="false" />
+</PreferenceScreen>
+"""
+
+ROUND2_JAVA = """
+    public static class RomInfoFragment extends DashboardFragment {
+
+        private static final String ROM_TAG = "RomInfoFragment";
+
+        @Override
+        public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+            super.onCreatePreferences(savedInstanceState, rootKey);
+            Preference version = findPreference("rom_version");
+            if (version != null) {
+                version.setSummary(getString(R.string.shamrock_rom_version_value)
+                        + "  \\u2022  Android " + android.os.Build.VERSION.RELEASE);
+            }
+            Preference build = findPreference("rom_build");
+            if (build != null) {
+                build.setSummary(android.os.Build.DISPLAY);
+            }
+            Preference kernel = findPreference("rom_kernel");
+            if (kernel != null) {
+                kernel.setSummary(System.getProperty("os.version",
+                        getString(R.string.shamrock_rom_kernel_value)));
+            }
+        }
+
+        @Override
+        protected int getPreferenceScreenResId() {
+            return R.xml.rom_info;
+        }
+
+        @Override
+        protected String getLogTag() {
+            return ROM_TAG;
+        }
+
+        @Override
+        public int getMetricsCategory() {
+            return android.app.settings.SettingsEnums.DEVICEINFO;
+        }
+    }
+"""
+
+ROM_STRINGS_EN = {
+    "shamrock_rom_title": "About PixelOS",
+    "shamrock_rom_summary": "Version, developer and build information",
+    "shamrock_rom_version_title": "PixelOS version",
+    "shamrock_rom_version_value": "PixelOS 11",
+    "shamrock_rom_device_title": "Device",
+    "shamrock_rom_device_value": "GM 5 Plus (shamrock)",
+    "shamrock_rom_developer_title": "Developer",
+    "shamrock_rom_developer_value": "Adil AYTAN (@adilaytanofficial)",
+    "shamrock_rom_design_title": "Interface",
+    "shamrock_rom_design_value": "Android 17 / Poco X3 inspired design",
+    "shamrock_rom_source_title": "Source code",
+    "shamrock_rom_source_value": "github.com/adilaytanofficial/pixelos_shamrock",
+    "shamrock_rom_build_title": "Build number",
+    "shamrock_rom_build_value": "Unknown",
+    "shamrock_rom_kernel_title": "Kernel",
+    "shamrock_rom_kernel_value": "Unknown",
+    "shamrock_rom_note": "Developed and maintained for GM 5 Plus (shamrock).",
+}
+
+ROM_STRINGS_TR = {
+    "shamrock_rom_title": "PixelOS Hakkında",
+    "shamrock_rom_summary": "Sürüm, geliştirici ve derleme bilgileri",
+    "shamrock_rom_version_title": "PixelOS sürümü",
+    "shamrock_rom_version_value": "PixelOS 11",
+    "shamrock_rom_device_title": "Cihaz",
+    "shamrock_rom_device_value": "GM 5 Plus (shamrock)",
+    "shamrock_rom_developer_title": "Geliştirici",
+    "shamrock_rom_developer_value": "Adil AYTAN (@adilaytanofficial)",
+    "shamrock_rom_design_title": "Arayüz",
+    "shamrock_rom_design_value": "Android 17 / Poco X3 ilhamlı tasarım",
+    "shamrock_rom_source_title": "Kaynak kodu",
+    "shamrock_rom_source_value": "github.com/adilaytanofficial/pixelos_shamrock",
+    "shamrock_rom_build_title": "Derleme numarası",
+    "shamrock_rom_build_value": "Bilinmiyor",
+    "shamrock_rom_kernel_title": "Çekirdek",
+    "shamrock_rom_kernel_value": "Bilinmiyor",
+    "shamrock_rom_note": "GM 5 Plus (shamrock) için geliştirildi ve bakımı yapılmaktadır.",
+}
+
+
+def write_round2_file(path, content):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    if not os.path.isfile(full) or open(full, encoding="utf-8").read() != content:
+        with open(full, "w", encoding="utf-8") as f:
+            f.write(content)
+        print(f"[shamrock-settings] installed {path}", file=sys.stderr)
+
+
+def replace_source(path, old, new, label, allow_missing=False):
+    full = os.path.join(ROOT, path)
+    if not os.path.isfile(full):
+        print(f"[shamrock-settings] WARN: missing {path} for {label}", file=sys.stderr)
+        return False
+    data = open(full, encoding="utf-8").read()
+    if new and new in data:
+        return False
+    if old not in data:
+        if not allow_missing:
+            print(f"[shamrock-settings] WARN: pattern missing in {path} for {label}", file=sys.stderr)
+        return False
+    data = data.replace(old, new, 1)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(data)
+    print(f"[shamrock-settings] updated {label}", file=sys.stderr)
+    return True
+
+
+def add_rom_strings(locale_path, strings):
+    full = os.path.join(ROOT, locale_path)
+    if not os.path.isfile(full):
+        print(f"[shamrock-settings] WARN: missing {locale_path}", file=sys.stderr)
+        return
+    data = open(full, encoding="utf-8").read()
+    additions = []
+    for name, value in strings.items():
+        if f'name="{name}"' not in data:
+            additions.append(f'    <string name="{name}">{value}</string>\n')
+    if additions:
+        data = data.replace("</resources>", "".join(additions) + "</resources>", 1)
+        with open(full, "w", encoding="utf-8") as f:
+            f.write(data)
+        print(f"[shamrock-settings] added ROM about strings to {locale_path}", file=sys.stderr)
+
+
+def apply_poco_round2():
+    for path, content in ROUND2_FILES.items():
+        write_round2_file(path, content)
+    # Add nested RomInfoFragment to existing MyDeviceInfoFragment (no new source file needed).
+    mydev_path = "packages/apps/Settings/src/com/android/settings/deviceinfo/aboutphone/MyDeviceInfoFragment.java"
+    full_mydev = os.path.join(ROOT, mydev_path)
+    if os.path.isfile(full_mydev):
+        data = open(full_mydev, encoding="utf-8").read()
+        if "import androidx.preference.Preference;" not in data:
+            data = data.replace("import android.view.View;\n",
+                    "import android.view.View;\n\nimport androidx.preference.Preference;\n", 1)
+            open(full_mydev, "w", encoding="utf-8").write(data)
+        if "class RomInfoFragment extends DashboardFragment" not in data:
+            idx = data.rfind("}")
+            if idx != -1:
+                data = data[:idx] + ROUND2_JAVA + "\n" + data[idx:]
+                open(full_mydev, "w", encoding="utf-8").write(data)
+                print("[shamrock-settings] added nested RomInfoFragment", file=sys.stderr)
+    add_rom_strings("packages/apps/Settings/res/values/strings.xml", ROM_STRINGS_EN)
+    add_rom_strings("packages/apps/Settings/res/values-tr/strings.xml", ROM_STRINGS_TR)
+
+    # Hide transparent placeholder icons in addition to null icons.
+    full_adapter = os.path.join(ROOT, ADAPTER_JAVA)
+    if os.path.isfile(full_adapter):
+        ad = open(full_adapter, encoding="utf-8").read()
+        old_icon_block = """        // Shamrock hide empty icon space
+        final View iconView = v.findViewById(android.R.id.icon);
+        if (iconView instanceof android.widget.ImageView
+                && ((android.widget.ImageView) iconView).getDrawable() == null) {
+            iconView.setVisibility(View.GONE);
+            final int frameId = context.getResources().getIdentifier(
+                    "icon_frame", "id", context.getPackageName());
+            if (frameId != 0) {
+                final View frame = v.findViewById(frameId);
+                if (frame != null && frame != iconView) frame.setVisibility(View.GONE);
+            }
+        }
+"""
+        if "// Shamrock hide empty/transparent icon space" in ad and old_icon_block in ad:
+            ad = ad.replace(old_icon_block, "", 1)
+            open(full_adapter, "w", encoding="utf-8").write(ad)
+            print("[shamrock-settings] cleaned duplicate adapter icon block", file=sys.stderr)
+    replace_source(ADAPTER_JAVA,
+        """        // Shamrock hide empty icon space
+        final View iconView = v.findViewById(android.R.id.icon);
+        if (iconView instanceof android.widget.ImageView
+                && ((android.widget.ImageView) iconView).getDrawable() == null) {
+            iconView.setVisibility(View.GONE);""",
+        """        // Shamrock hide empty/transparent icon space
+        final View iconView = v.findViewById(android.R.id.icon);
+        boolean shamHideIcon = false;
+        if (iconView instanceof android.widget.ImageView) {
+            final android.graphics.drawable.Drawable shamIcon =
+                    ((android.widget.ImageView) iconView).getDrawable();
+            if (shamIcon == null
+                    || shamIcon.getIntrinsicWidth() <= 1
+                    || shamIcon.getIntrinsicHeight() <= 1
+                    || shamIcon.getOpacity() == android.graphics.PixelFormat.TRANSPARENT
+                    || shamIcon.getAlpha() == 0) {
+                shamHideIcon = true;
+            }
+        }
+        if (shamHideIcon) {
+            iconView.setVisibility(View.GONE);""",
+        "adapter hide transparent icons")
+
+    # Search toolbar has no android navigation icon anymore.
+    replace_source("packages/apps/Settings/src/com/android/settings/search/SearchFeatureProvider.java",
+        """        final View navView = toolbar.getNavigationView();
+        navView.setClickable(false);
+        navView.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        navView.setBackground(null);""",
+        """        final View navView = toolbar.getNavigationView();
+        if (navView != null) {
+            navView.setClickable(false);
+            navView.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            navView.setBackground(null);
+        }""",
+        "search toolbar optional navigation view")
+
+    # All apps list (App info) help icon removed.
+    replace_source("packages/apps/Settings/src/com/android/settings/applications/manageapplications/ManageApplications.java",
+        """        HelpUtils.prepareHelpMenuItem(activity, menu, getHelpResource(), getClass().getName());""",
+        """        // Shamrock: Poco app list has no help icon in the toolbar""",
+        "remove app list help icon")
+
+    # Entity headers must not repaint the toolbar black.
+    replace_source("packages/apps/Settings/src/com/android/settings/widget/EntityHeaderController.java",
+        """        actionBar.setBackgroundDrawable(
+                new ColorDrawable(
+                        Utils.getColorAttrDefaultColor(activity, android.R.attr.colorPrimaryDark)));""",
+        """        actionBar.setBackgroundDrawable(
+                new ColorDrawable(
+                        activity.getColor(R.color.shamrock_settings_background)));""",
+        "keep Poco toolbar background in entity headers")
+
+    # Default Settings action bar background and scroll effects across all pages.
+    base = "packages/apps/Settings/src/com/android/settings/core/SettingsBaseActivity.java"
+    replace_source(base,
+        """        final ViewGroup contentFrame = findViewById(R.id.content_frame);
+        if (contentFrame != null) {
+            contentFrame.setClipChildren(true);
+            contentFrame.setClipToPadding(true);
+        }
+        final ActionBar actionBar = getActionBar();""",
+        """        final ViewGroup contentFrame = findViewById(R.id.content_frame);
+        if (contentFrame != null) {
+            contentFrame.setClipChildren(true);
+            contentFrame.setClipToPadding(true);
+        }
+        final int shamrockBg = getColor(R.color.shamrock_settings_background);
+        toolbar.setBackgroundColor(shamrockBg);
+        getWindow().setStatusBarColor(shamrockBg);
+        final View shamrockRoot = findViewById(R.id.content_parent);
+        if (shamrockRoot != null) {
+            shamrockRoot.setBackgroundColor(shamrockBg);
+        }
+        disableShamrockScrollEffects(findViewById(R.id.content_parent));
+        final ActionBar actionBar = getActionBar();""",
+        "default Settings toolbar background")
+    replace_source(base,
+        """    public void bindShamrockRecyclerView(final RecyclerView recyclerView) {
+        mShamrockRecyclerView = recyclerView;
+    }""",
+        """    public void bindShamrockRecyclerView(final RecyclerView recyclerView) {
+        mShamrockRecyclerView = recyclerView;
+        disableShamrockScrollEffects(recyclerView);
+    }
+
+    public static void disableShamrockScrollEffects(View view) {
+        if (view == null) return;
+        view.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        view.setVerticalScrollBarEnabled(false);
+        view.setHorizontalScrollBarEnabled(false);
+        if (view instanceof ViewGroup) {
+            final ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                disableShamrockScrollEffects(group.getChildAt(i));
+            }
+        }
+    }""",
+        "disable scrollbars and overscroll effect")
+    replace_source(base,
+        """    protected void onResume() {
+        super.onResume();
+        final IntentFilter filter = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);""",
+        """    protected void onResume() {
+        super.onResume();
+        disableShamrockScrollEffects(findViewById(R.id.content_parent));
+        final IntentFilter filter = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);""",
+        "disable scroll effects on resume")
+    # Also apply after super.setContentView and injected content views.
+    replace_source(base,
+        """        super.setContentView(R.layout.settings_base_layout);
+
+        final Toolbar toolbar = findViewById(R.id.action_bar);""",
+        """        super.setContentView(R.layout.settings_base_layout);
+
+        final Toolbar toolbar = findViewById(R.id.action_bar);""",
+        "base layout hook", allow_missing=True)
+    replace_source(base,
+        """        LayoutInflater.from(this).inflate(layoutResID, parent);
+    }
+
+    @Override
+    public void setContentView(View view) {
+        ((ViewGroup) findViewById(R.id.content_frame)).addView(view);
+    }
+
+    @Override
+    public void setContentView(View view, ViewGroup.LayoutParams params) {
+        ((ViewGroup) findViewById(R.id.content_frame)).addView(view, params);
+    }""",
+        """        LayoutInflater.from(this).inflate(layoutResID, parent);
+        disableShamrockScrollEffects(parent);
+    }
+
+    @Override
+    public void setContentView(View view) {
+        ((ViewGroup) findViewById(R.id.content_frame)).addView(view);
+        disableShamrockScrollEffects(view);
+    }
+
+    @Override
+    public void setContentView(View view, ViewGroup.LayoutParams params) {
+        ((ViewGroup) findViewById(R.id.content_frame)).addView(view, params);
+        disableShamrockScrollEffects(view);
+    }""",
+        "disable scroll effects on content view")
+
+    # Subpages: disable scrollbars/overscroll and keep toolbar background.
+    replace_source("packages/apps/Settings/src/com/android/settings/SettingsPreferenceFragment.java",
+        """        if (getActivity() instanceof SettingsBaseActivity) {
+            ((SettingsBaseActivity) getActivity()).bindShamrockRecyclerView(getListView());
+        }""",
+        """        SettingsBaseActivity.disableShamrockScrollEffects(view);
+        if (getActivity() instanceof SettingsBaseActivity) {
+            ((SettingsBaseActivity) getActivity()).bindShamrockRecyclerView(getListView());
+        }""",
+        "disable subpage scroll effects")
+
+    homepage = "packages/apps/Settings/src/com/android/settings/homepage/SettingsHomepageActivity.java"
+    replace_source(homepage,
+        """import com.android.settings.core.HideNonSystemOverlayMixin;""",
+        """import com.android.settings.core.HideNonSystemOverlayMixin;
+import com.android.settings.core.SettingsBaseActivity;""",
+        "homepage import SettingsBaseActivity")
+    replace_source(homepage,
+        """        ((FrameLayout) findViewById(R.id.main_content))
+                .getLayoutTransition().enableTransitionType(LayoutTransition.CHANGING);
+    }""",
+        """        ((FrameLayout) findViewById(R.id.main_content))
+                .getLayoutTransition().enableTransitionType(LayoutTransition.CHANGING);
+        SettingsBaseActivity.disableShamrockScrollEffects(root);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        SettingsBaseActivity.disableShamrockScrollEffects(findViewById(android.R.id.content));
+    }""",
+        "disable homepage scroll effects")
+
+    # EntityHeader style background override in Settings resources.
+    styles_path = "packages/apps/Settings/res/values/styles.xml"
+    full_styles = os.path.join(ROOT, styles_path)
+    if os.path.isfile(full_styles):
+        data = open(full_styles, encoding="utf-8").read()
+        if '<style name="EntityHeader">' not in data:
+            data = data.replace("</resources>",
+                """    <style name="EntityHeader">
+        <item name="android:background">@color/shamrock_settings_background</item>
+        <item name="android:paddingTop">24dp</item>
+        <item name="android:paddingBottom">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+</resources>""", 1)
+            open(full_styles, "w", encoding="utf-8").write(data)
+            print("[shamrock-settings] overrode EntityHeader background", file=sys.stderr)
+
+    # Connected devices: See all under Connection preferences, smaller icon via layout scale.
+    connected_xml = "packages/apps/Settings/res/xml/connected_devices.xml"
+    replace_source(connected_xml,
+        """    <PreferenceCategory
+        android:key="previously_connected_devices"
+        android:title="@string/connected_device_previously_connected_title"
+        settings:controller="com.android.settings.connecteddevice.PreviouslyConnectedDevicePreferenceController">
+
+        <Preference
+            android:key="previously_connected_devices_see_all"
+            android:title="@string/previous_connected_see_all"
+            android:icon="@drawable/ic_chevron_right_24dp"
+            android:order="10"
+            settings:searchable="false"
+            android:fragment="com.android.settings.connecteddevice.PreviouslyConnectedDeviceDashboardFragment"/>
+    </PreferenceCategory>
+
+    <Preference
+        android:key="connection_preferences"
+        android:title="@string/connected_device_connections_title"
+        android:summary="@string/summary_placeholder"
+        android:fragment="com.android.settings.connecteddevice.AdvancedConnectedDeviceDashboardFragment"
+        settings:allowDividerAbove="true"
+        settings:controller="com.android.settings.connecteddevice.AdvancedConnectedDeviceController"/>""",
+        """    <PreferenceCategory
+        android:key="previously_connected_devices"
+        android:title="@string/connected_device_previously_connected_title"
+        settings:controller="com.android.settings.connecteddevice.PreviouslyConnectedDevicePreferenceController" />
+
+    <Preference
+        android:key="connection_preferences"
+        android:title="@string/connected_device_connections_title"
+        android:summary="@string/summary_placeholder"
+        android:order="10"
+        android:fragment="com.android.settings.connecteddevice.AdvancedConnectedDeviceDashboardFragment"
+        settings:allowDividerAbove="true"
+        settings:controller="com.android.settings.connecteddevice.AdvancedConnectedDeviceController"/>
+
+    <Preference
+        android:key="previously_connected_devices_see_all"
+        android:title="@string/previous_connected_see_all"
+        android:icon="@drawable/ic_chevron_right_24dp"
+        android:order="11"
+        settings:searchable="false"
+        android:fragment="com.android.settings.connecteddevice.PreviouslyConnectedDeviceDashboardFragment"/>""",
+        "move connected See all below Connection preferences")
+
+    prev_ctrl = "packages/apps/Settings/src/com/android/settings/connecteddevice/PreviouslyConnectedDevicePreferenceController.java"
+    replace_source(prev_ctrl,
+        """        mPreferenceGroup = screen.findPreference(getPreferenceKey());
+        mSeeAllPreference = mPreferenceGroup.findPreference(KEY_SEE_ALL);
+        updatePreferenceVisibility();""",
+        """        mPreferenceGroup = screen.findPreference(getPreferenceKey());
+        mSeeAllPreference = screen.findPreference(KEY_SEE_ALL);
+        if (mPreferenceGroup != null) {
+            mPreferenceGroup.setVisible(mPreferenceGroup.getPreferenceCount() > 0);
+        }
+        updatePreferenceVisibility();""",
+        "find connected See all from screen root")
+    replace_source(prev_ctrl,
+        """        mPreferenceGroup.removeAll();
+        mPreferenceGroup.addPreference(mSeeAllPreference);
+        final int size = getDeviceListSize();""",
+        """        mPreferenceGroup.removeAll();
+        final int size = getDeviceListSize();""",
+        "do not re-add See all into device category")
+    replace_source(prev_ctrl,
+        """                mPreferenceGroup.addPreference(mDockDevicesList.get(i));
+            }
+        }
+    }""",
+        """                mPreferenceGroup.addPreference(mDockDevicesList.get(i));
+            }
+        }
+        if (mPreferenceGroup != null) {
+            mPreferenceGroup.setVisible(mPreferenceGroup.getPreferenceCount() > 0);
+        }
+    }""",
+        "hide empty previously connected category")
+    replace_source(prev_ctrl,
+        """    void updatePreferenceVisibility() {
+        if (mBluetoothAdapter != null && mBluetoothAdapter.isEnabled()) {""",
+        """    void updatePreferenceVisibility() {
+        if (mSeeAllPreference == null) {
+            return;
+        }
+        if (mBluetoothAdapter != null && mBluetoothAdapter.isEnabled()) {""",
+        "guard connected See all summary update")
+
+    # Apps & notifications: move Conversations under Special app access.
+    app_xml = "packages/apps/Settings/res/xml/app_and_notification.xml"
+    replace_source(app_xml,
+        """    <Preference
+        android:key="conversations"
+        android:title="@string/conversations_category_title"
+        android:order="-550"
+        settings:controller="com.android.settings.notification.ConversationListSummaryPreferenceController"
+        android:fragment="com.android.settings.notification.app.ConversationListSettings"
+    />
+
+""",
+        "", "remove old Conversations position")
+    replace_source(app_xml,
+        """    <Preference
+        android:key="special_access"
+        android:fragment="com.android.settings.applications.specialaccess.SpecialAccessSettings"
+        android:title="@string/special_access"
+        android:order="20"
+        settings:controller="com.android.settings.applications.SpecialAppAccessPreferenceController"/>""",
+        """    <Preference
+        android:key="special_access"
+        android:fragment="com.android.settings.applications.specialaccess.SpecialAccessSettings"
+        android:title="@string/special_access"
+        android:order="20"
+        settings:controller="com.android.settings.applications.SpecialAppAccessPreferenceController"/>
+
+    <Preference
+        android:key="conversations"
+        android:title="@string/conversations_category_title"
+        android:order="21"
+        settings:controller="com.android.settings.notification.ConversationListSummaryPreferenceController"
+        android:fragment="com.android.settings.notification.app.ConversationListSettings" />""",
+        "move Conversations under Special app access")
+
+    # About phone: add PixelOS / ROM about entry and top-level row.
+    about_xml = "packages/apps/Settings/res/xml/my_device_info.xml"
+    replace_source(about_xml,
+        """    <!--IP address -->
+    <Preference
+        android:key="wifi_ip_address\"""",
+        """    <Preference
+        android:key="rom_info"
+        android:order="43"
+        android:title="@string/shamrock_rom_title"
+        android:summary="@string/shamrock_rom_summary">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="com.android.settings"
+            android:targetClass="com.android.settings.Settings$RomInfoActivity" />
+    </Preference>
+
+    <!--IP address -->
+    <Preference
+        android:key="wifi_ip_address\"""",
+        "add ROM info to About phone")
+    top_xml = "packages/apps/Settings/res/xml/top_level_settings.xml"
+    replace_source(top_xml,
+        """    <Preference
+        android:key="top_level_about_device"
+        android:title="@string/about_settings"
+        android:summary="@string/summary_placeholder"
+        android:icon="@drawable/ic_homepage_about"
+        android:order="20"
+        android:fragment="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment"
+        settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController"/>""",
+        """    <Preference
+        android:key="top_level_about_device"
+        android:title="@string/about_settings"
+        android:summary="@string/summary_placeholder"
+        android:icon="@drawable/ic_homepage_about"
+        android:order="20"
+        android:fragment="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment"
+        settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController"/>
+
+    <Preference
+        android:key="top_level_rom_about"
+        android:title="@string/shamrock_rom_title"
+        android:summary="@string/shamrock_rom_summary"
+        android:icon="@drawable/ic_homepage_about"
+        android:order="25">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="com.android.settings"
+            android:targetClass="com.android.settings.Settings$RomInfoActivity" />
+    </Preference>""",
+        "add top-level ROM about row")
+
+    # Activity class, manifest entry and fragment gateway registration.
+    replace_source("packages/apps/Settings/src/com/android/settings/Settings.java",
+        """    public static class MyDeviceInfoActivity extends SettingsActivity { /* empty */ }""",
+        """    public static class MyDeviceInfoActivity extends SettingsActivity { /* empty */ }
+    public static class RomInfoActivity extends SettingsActivity { /* empty */ }""",
+        "Settings.RomInfoActivity")
+    replace_source("packages/apps/Settings/AndroidManifest.xml",
+        """        <activity
+            android:name="SettingsLicenseActivity\"""",
+        """        <activity
+            android:name="Settings$RomInfoActivity"
+            android:label="@string/shamrock_rom_title"
+            android:icon="@drawable/ic_homepage_about">
+            <meta-data
+                android:name="com.android.settings.FRAGMENT_CLASS"
+                android:value="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$RomInfoFragment" />
+            <meta-data
+                android:name="com.android.settings.PRIMARY_PROFILE_CONTROLLED"
+                android:value="true" />
+        </activity>
+
+        <activity
+            android:name="SettingsLicenseActivity\"""",
+        "manifest RomInfoActivity")
+    gw = "packages/apps/Settings/src/com/android/settings/core/gateway/SettingsGateway.java"
+    replace_source(gw,
+        """import com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment;""",
+        """import com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment;""",
+        "SettingsGateway RomInfo import")
+    replace_source(gw,
+        """            MyDeviceInfoFragment.class.getName(),""",
+        """            MyDeviceInfoFragment.class.getName(),
+            MyDeviceInfoFragment.RomInfoFragment.class.getName(),""",
+        "SettingsGateway RomInfo entry")
+
 def apply_expressive_ui():
     base = os.path.join(ROOT, "packages/apps/Settings/res")
     if not os.path.isdir(base):
@@ -1226,6 +2311,7 @@ def main():
         return 1
     if not apply_expressive_ui():
         return 1
+    apply_poco_round2()
     return 0
 
 
