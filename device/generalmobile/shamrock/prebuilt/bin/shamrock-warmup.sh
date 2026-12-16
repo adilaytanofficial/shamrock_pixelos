@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # First-boot launcher/display setup + Settings warm-up.
-# - Locks the Pixel Launcher hotseat to Phone, Messages, Clock, Chrome, Camera.
+# - Locks the Pixel Launcher hotseat to Phone, Messages, Clock, Chrome, Camera Go.
 # - Disables Android System Intelligence app suggestions (all-apps row + hotseat).
 # - Warms up Settings behind the keyguard so the first user open is fast.
 # - Keeps all CPU cores online and makes animations instant.
@@ -228,7 +228,7 @@ INSERT INTO favorites (_id,title,intent,container,screen,cellX,cellY,spanX,spanY
 (2,'Messages','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.apps.messaging/.ui.ConversationListActivity;end',-101,1,1,0,1,1,0,-1,0,1,0),
 (3,'Clock','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.deskclock/com.android.deskclock.DeskClock;end',-101,2,2,0,1,1,0,-1,0,2,0),
 (4,'Chrome','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.android.chrome/com.google.android.apps.chrome.Main;end',-101,3,3,0,1,1,0,-1,0,3,0),
-(5,'Camera','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.android.camera2/com.android.camera.CameraLauncher;end',-101,4,4,0,1,1,0,-1,0,4,0);
+(5,'Camera Go','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.apps.cameralite/.capture.CaptureActivity;end',-101,4,4,0,1,1,0,-1,0,4,0);
 COMMIT;
 SQL
             then
@@ -261,6 +261,29 @@ XML
 
         if [ "$DB_OK" = 1 ] && [ "$ASI_OK" = 1 ] && [ -f "$GBOARD_TR_MARKER" ]; then
             touch "$MARKER"
+        fi
+    fi
+fi
+
+# Keep Camera Go pinned at the far-right slot of the Pixel Launcher dock.
+# Runs on every boot (idempotent) so upgraded data partitions and accidental
+# removal restore the same fixed dock layout.
+CAM_LDB=/data/data/com.google.android.apps.nexuslauncher/databases/launcher.db
+if [ -f "$CAM_LDB" ] && [ -x /system/bin/sqlite3 ]; then
+    CAM_HAS=$(/system/bin/sqlite3 "$CAM_LDB" "SELECT COUNT(*) FROM favorites WHERE container=-101 AND intent LIKE '%com.google.android.apps.cameralite%';" 2>/dev/null)
+    if [ "$CAM_HAS" != "1" ]; then
+        CAM_LUID=$(stat -c %u:%g "$CAM_LDB" 2>/dev/null)
+        /system/bin/am force-stop com.google.android.apps.nexuslauncher 2>/dev/null
+        sleep 1
+        if /system/bin/sqlite3 "$CAM_LDB" <<'SQL'
+BEGIN;
+DELETE FROM favorites WHERE container=-101 AND (intent LIKE '%com.android.camera2%' OR intent LIKE '%com.google.android.apps.cameralite%');
+INSERT INTO favorites (title,intent,container,screen,cellX,cellY,spanX,spanY,itemType,appWidgetId,profileId,rank,options) VALUES
+('Camera Go','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.apps.cameralite/.capture.CaptureActivity;end',-101,4,4,0,1,1,0,-1,0,4,0);
+COMMIT;
+SQL
+        then
+            [ -n "$CAM_LUID" ] && chown "$CAM_LUID" "$CAM_LDB" "$CAM_LDB-journal" 2>/dev/null
         fi
     fi
 fi
