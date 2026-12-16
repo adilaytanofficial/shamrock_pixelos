@@ -31,7 +31,7 @@ def patch_file(rel_path, replacements, required, label):
     if changed:
         with open(path, "w", encoding="utf-8") as f:
             f.write(data)
-        print(f"[shamrock-fw] patched {label}")
+        print(f"[shamrock-fw] patched {label}", file=sys.stderr)
     for marker in required:
         if marker not in data:
             print(f"[shamrock-fw] ERROR: {label} missing expected marker: {marker}",

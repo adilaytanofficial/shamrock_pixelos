@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dolby Atmos</string>
+    <string name="subtitle">Immersive sound enhancement for speaker and headphones</string>
+    <string name="enabled_title">Dolby Atmos</string>
+    <string name="enabled_summary">Enable Dolby Atmos sound processing</string>
+    <string name="profile_title">Sound profile</string>
+    <string name="profile_dynamic">Dynamic</string>
+    <string name="profile_movie">Movie</string>
+    <string name="profile_music">Music</string>
+    <string name="bass_title">Bass enhancement</string>
+    <string name="surround_title">Surround virtualizer</string>
+    <string name="state_on">On</string>
+    <string name="state_off">Off</string>
+    <string name="effect_unavailable">Audio effect engine is not available on this device</string>
+</resources>

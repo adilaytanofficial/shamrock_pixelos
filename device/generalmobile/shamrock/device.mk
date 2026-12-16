@@ -3,6 +3,8 @@
 $(shell /bin/bash $(LOCAL_PATH)/prebuilt/updated_apps/prepare.sh)
 # Keep the split-classloader linker namespace fix in the local framework tree
 $(shell python3 $(LOCAL_PATH)/patches/apply_framework_patches.py)
+# Remove the Settings homepage suggestion/contextual card area (item 12)
+$(shell python3 $(LOCAL_PATH)/patches/apply_settings_patches.py)
 
 # Do not pull the old GApps GalleryGo APPS module via its Gallery2 override;
 # the updated GalleryGo base is installed as a prebuilt ETC module instead.
@@ -187,6 +189,15 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     libbt-vendor \
     libbthost_if
+
+# FM Radio (QCOM Iris /dev/radio0 V4L2)
+PRODUCT_PACKAGES += \
+    FMRadio \
+    libfmjni
+
+# Dolby Atmos control app/service
+PRODUCT_PACKAGES += \
+    DolbyAtmos
 
 # Camera
 PRODUCT_PACKAGES += \
