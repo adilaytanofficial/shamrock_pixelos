@@ -141,8 +141,6 @@ XML
     fi
 }
 
-setup_gboard_turkish_q
-
 # Default timezone GMT+3, applied after boot to avoid AlarmManager onStart NPE (item 15)
 TZ_MARKER=/data/misc/shamrock_timezone_done
 if [ ! -f "$TZ_MARKER" ]; then
@@ -152,46 +150,77 @@ if [ ! -f "$TZ_MARKER" ]; then
     chmod 600 "$TZ_MARKER"
 fi
 
+wait_for_setup_wizard_done() {
+    # Changing theme/nav overlays while Setup Wizard's illustration video is
+    # active relaunches its activity and blocks in MediaPlayer.release() on the
+    # still-busy mediaserver (ANR). Wait until Setup Wizard is no longer the
+    # resumed activity before applying those config-changing settings.
+    i=0
+    while [ "$i" -lt 900 ]; do
+        resumed=$(/system/bin/dumpsys activity activities 2>/dev/null | /system/bin/grep -m1 'ResumedActivity')
+        case "$resumed" in
+            *com.google.android.pixel.setupwizard*)
+                sleep 2
+                i=$((i + 2))
+                ;;
+            *ResumedActivity*)
+                return 0
+                ;;
+            *)
+                sleep 2
+                i=$((i + 2))
+                ;;
+        esac
+    done
+    return 1
+}
+
 if [ ! -f "$MARKER" ]; then
     # Keep native 1080x1920 resolution (no display size/density override)
 
     # Disable the rotate-suggestion button globally (0 = off, 1 = on)
     settings put secure show_rotation_suggestions 0 2>/dev/null
 
-    # Match LineageOS default theme: Roboto font, circle icon shape, default color/icon pack
-    for p in $(/system/bin/cmd overlay list 2>/dev/null | /system/bin/grep '^\[x\] com.android.theme\.' | /system/bin/cut -d' ' -f2); do
-        /system/bin/cmd overlay disable --user 0 "$p" 2>/dev/null
-    done
-    settings delete secure theme_customization_overlay_packages >/dev/null 2>&1
+    # Config-changing first-boot work must wait until SetupWizard exits:
+    # force-stopping Gboard or changing overlays while its illustration video
+    # is active triggers an activity relaunch and blocks MediaPlayer.release().
+    if wait_for_setup_wizard_done; then
+        setup_gboard_turkish_q
 
-    # Keep Pixel gesture navigation (do not switch to 3-button)
-    for p in threebutton twobutton; do
-        /system/bin/cmd overlay disable --user 0 "com.android.internal.systemui.navbar.$p" 2>/dev/null
-    done
-    /system/bin/cmd overlay enable --user 0 com.android.internal.systemui.navbar.gestural 2>/dev/null
-    settings put secure navigation_mode 2 2>/dev/null
+        # Match LineageOS default theme: Roboto font, circle icon shape, default color/icon pack
+        for p in $(/system/bin/cmd overlay list 2>/dev/null | /system/bin/grep '^\[x\] com.android.theme\.' | /system/bin/cut -d' ' -f2); do
+            /system/bin/cmd overlay disable --user 0 "$p" 2>/dev/null
+        done
+        settings delete secure theme_customization_overlay_packages >/dev/null 2>&1
 
-    # Hide the Assistant corner handles (the L-shaped lines at the screen corners)
-    /system/bin/device_config put systemui assist_handles_behavior_mode OFF 2>/dev/null
-    settings put secure assist_gesture_enabled 0 2>/dev/null
-    sui=$(/system/bin/pidof com.android.systemui 2>/dev/null)
-    [ -n "$sui" ] && kill "$sui" 2>/dev/null
-    sleep 2
+        # Keep Pixel gesture navigation (do not switch to 3-button)
+        for p in threebutton twobutton; do
+            /system/bin/cmd overlay disable --user 0 "com.android.internal.systemui.navbar.$p" 2>/dev/null
+        done
+        /system/bin/cmd overlay enable --user 0 com.android.internal.systemui.navbar.gestural 2>/dev/null
+        settings put secure navigation_mode 2 2>/dev/null
 
-    DB_OK=0
-    ASI_OK=0
-    LDB=/data/data/com.google.android.apps.nexuslauncher/databases/launcher.db
-    i=0
-    while [ ! -f "$LDB" ] && [ "$i" -lt 90 ]; do
-        sleep 1
-        i=$((i + 1))
-    done
+        # Hide the Assistant corner handles (the L-shaped lines at the screen corners)
+        /system/bin/device_config put systemui assist_handles_behavior_mode OFF 2>/dev/null
+        settings put secure assist_gesture_enabled 0 2>/dev/null
+        sui=$(/system/bin/pidof com.android.systemui 2>/dev/null)
+        [ -n "$sui" ] && kill "$sui" 2>/dev/null
+        sleep 2
 
-    if [ -f "$LDB" ] && [ -x /system/bin/sqlite3 ]; then
-        LUID=$(stat -c %u:%g "$LDB" 2>/dev/null)
-        /system/bin/am force-stop com.google.android.apps.nexuslauncher 2>/dev/null
-        sleep 1
-        if /system/bin/sqlite3 "$LDB" <<'SQL'
+        DB_OK=0
+        ASI_OK=0
+        LDB=/data/data/com.google.android.apps.nexuslauncher/databases/launcher.db
+        i=0
+        while [ ! -f "$LDB" ] && [ "$i" -lt 90 ]; do
+            sleep 1
+            i=$((i + 1))
+        done
+
+        if [ -f "$LDB" ] && [ -x /system/bin/sqlite3 ]; then
+            LUID=$(stat -c %u:%g "$LDB" 2>/dev/null)
+            /system/bin/am force-stop com.google.android.apps.nexuslauncher 2>/dev/null
+            sleep 1
+            if /system/bin/sqlite3 "$LDB" <<'SQL'
 BEGIN;
 DELETE FROM favorites WHERE container=-101;
 INSERT INTO favorites (_id,title,intent,container,screen,cellX,cellY,spanX,spanY,itemType,appWidgetId,profileId,rank,options) VALUES
@@ -202,39 +231,39 @@ INSERT INTO favorites (_id,title,intent,container,screen,cellX,cellY,spanX,spanY
 (5,'Camera','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.android.camera2/com.android.camera.CameraLauncher;end',-101,4,4,0,1,1,0,-1,0,4,0);
 COMMIT;
 SQL
-        then
-            # Original PixelOS app icons scaled to LOS 88px size
-            [ -f /vendor/etc/shamrock-icons.sql ] && /system/bin/sqlite3 "$LDB" < /vendor/etc/shamrock-icons.sql 2>/dev/null
-            [ -n "$LUID" ] && chown "$LUID" "$LDB" "$LDB-journal" 2>/dev/null
-            DB_OK=1
+            then
+                # Original PixelOS app icons scaled to LOS 88px size
+                [ -f /vendor/etc/shamrock-icons.sql ] && /system/bin/sqlite3 "$LDB" < /vendor/etc/shamrock-icons.sql 2>/dev/null
+                [ -n "$LUID" ] && chown "$LUID" "$LDB" "$LDB-journal" 2>/dev/null
+                DB_OK=1
+            fi
         fi
-    fi
 
-    # Disable "Suggestions in all apps list" and "Suggestions on Home screen"
-    ASI=/data/data/com.google.android.as
-    if [ -d "$ASI" ]; then
-        ASP="$ASI/shared_prefs"
-        mkdir -p "$ASP"
-        cat > "$ASP/echo_shared_prefs.xml" <<'XML'
+        # Disable "Suggestions in all apps list" and "Suggestions on Home screen"
+        ASI=/data/data/com.google.android.as
+        if [ -d "$ASI" ]; then
+            ASP="$ASI/shared_prefs"
+            mkdir -p "$ASP"
+            cat > "$ASP/echo_shared_prefs.xml" <<'XML'
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <boolean name="echo_pref_key_all_apps_suggestions_enabled" value="false" />
     <boolean name="echo_pref_key_hotseat_suggestions_enabled" value="false" />
 </map>
 XML
-        AUID=$(stat -c %u:%g "$ASI" 2>/dev/null)
-        [ -n "$AUID" ] && chown "$AUID" "$ASP/echo_shared_prefs.xml" 2>/dev/null
-        chmod 660 "$ASP/echo_shared_prefs.xml" 2>/dev/null
-        restorecon "$ASP/echo_shared_prefs.xml" 2>/dev/null
-        /system/bin/am force-stop com.google.android.as 2>/dev/null
-        ASI_OK=1
-    fi
+            AUID=$(stat -c %u:%g "$ASI" 2>/dev/null)
+            [ -n "$AUID" ] && chown "$AUID" "$ASP/echo_shared_prefs.xml" 2>/dev/null
+            chmod 660 "$ASP/echo_shared_prefs.xml" 2>/dev/null
+            restorecon "$ASP/echo_shared_prefs.xml" 2>/dev/null
+            /system/bin/am force-stop com.google.android.as 2>/dev/null
+            ASI_OK=1
+        fi
 
-    if [ "$DB_OK" = 1 ] && [ "$ASI_OK" = 1 ]; then
-        touch "$MARKER"
+        if [ "$DB_OK" = 1 ] && [ "$ASI_OK" = 1 ] && [ -f "$GBOARD_TR_MARKER" ]; then
+            touch "$MARKER"
+        fi
     fi
 fi
-
 # Ensure recents persistence directory exists (avoids TaskPersister errors)
 mkdir -p /data/system_ce/0/recent_tasks
 chown system system /data/system_ce/0/recent_tasks

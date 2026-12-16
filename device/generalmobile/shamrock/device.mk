@@ -1,10 +1,17 @@
 
 # Sync updated prebuilt base APKs into vendor/gapps sources (item 12)
 $(shell /bin/bash $(LOCAL_PATH)/prebuilt/updated_apps/prepare.sh)
+# Keep the split-classloader linker namespace fix in the local framework tree
+$(shell python3 $(LOCAL_PATH)/patches/apply_framework_patches.py)
 
 # Do not pull the old GApps GalleryGo APPS module via its Gallery2 override;
 # the updated GalleryGo base is installed as a prebuilt ETC module instead.
 PRODUCT_PACKAGES -= Gallery2
+
+# Widevine (VNDK 27 protobuf lite) and DPM (strdup8to16/strndup16to8) compat shims
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/protobuf27/lib64/libwvprotobuf-lite.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libwvprotobuf-lite.so \
+    $(LOCAL_PATH)/prebuilt/dpm/libdpmcompat.so:$(TARGET_COPY_OUT_PRODUCT)/lib64/libdpmcompat.so
 
 # Native libraries for extractNativeLibs=true updated app prebuilts (GalleryGo / Recorder)
 PRODUCT_COPY_FILES += \
