@@ -9,6 +9,7 @@ $(shell python3 $(LOCAL_PATH)/patches/apply_settings_patches.py)
 # Do not pull the old GApps GalleryGo APPS module via its Gallery2 override;
 # the updated GalleryGo base is installed as a prebuilt ETC module instead.
 PRODUCT_PACKAGES -= Gallery2
+PRODUCT_PACKAGES -= Camera2
 
 # Widevine (VNDK 27 protobuf lite) and DPM (strdup8to16/strndup16to8) compat shims
 PRODUCT_COPY_FILES += \
@@ -199,8 +200,17 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     DolbyAtmos
 
+# Google Weather (web-backed system app; Pixel Weather APK requires Android 13+)
+PRODUCT_PACKAGES += \
+    GoogleWeather
+
+# Pixel Buds removed from ROM
+PRODUCT_PACKAGES -= \
+    MaestroPrebuilt
+
 # Camera
 PRODUCT_PACKAGES += \
+    CameraGo \
     android.hardware.camera.common@1.0 \
     android.hardware.camera.provider@2.4-impl \
     android.hardware.camera.provider@2.4-service \

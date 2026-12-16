@@ -61,8 +61,6 @@ PRODUCT_PACKAGES += \
     shamrock_Messages_com_google_android_apps_messaging_split_config_en \
     shamrock_Messages_com_google_android_apps_messaging_split_config_tr \
     shamrock_Messages_com_google_android_apps_messaging_split_config_xxhdpi \
-    shamrock_Pixel_Buds_com_google_android_apps_wearables_maestro_companion_split_config_arm64_v8a \
-    shamrock_Pixel_Buds_com_google_android_apps_wearables_maestro_companion_split_config_xxhdpi \
     shamrock_Recorder_com_google_android_apps_recorder_split_config_en \
     shamrock_Recorder_com_google_android_apps_recorder_split_config_tr \
     shamrock_Recorder_com_google_android_apps_recorder_split_config_xxhdpi \

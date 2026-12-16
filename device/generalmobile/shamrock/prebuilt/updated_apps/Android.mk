@@ -611,25 +611,7 @@ LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/app/PrebuiltBugle
 LOCAL_MODULE_SUFFIX := .apk
 include $(BUILD_PREBUILT)
 
-include $(CLEAR_VARS)
-LOCAL_MODULE := shamrock_Pixel_Buds_com_google_android_apps_wearables_maestro_companion_split_config_arm64_v8a
-LOCAL_MODULE_TAGS := optional
-LOCAL_SRC_FILES := Pixel_Buds_com.google.android.apps.wearables.maestro.companion/split_config.arm64_v8a.apk
-LOCAL_MODULE_STEM := split_config.arm64_v8a
-LOCAL_MODULE_CLASS := ETC
-LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/priv-app/MaestroPrebuilt
-LOCAL_MODULE_SUFFIX := .apk
-include $(BUILD_PREBUILT)
 
-include $(CLEAR_VARS)
-LOCAL_MODULE := shamrock_Pixel_Buds_com_google_android_apps_wearables_maestro_companion_split_config_xxhdpi
-LOCAL_MODULE_TAGS := optional
-LOCAL_SRC_FILES := Pixel_Buds_com.google.android.apps.wearables.maestro.companion/split_config.xxhdpi.apk
-LOCAL_MODULE_STEM := split_config.xxhdpi
-LOCAL_MODULE_CLASS := ETC
-LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/priv-app/MaestroPrebuilt
-LOCAL_MODULE_SUFFIX := .apk
-include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
 LOCAL_MODULE := shamrock_Recorder_com_google_android_apps_recorder_split_config_en

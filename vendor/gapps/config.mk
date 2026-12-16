@@ -74,7 +74,6 @@ PRODUCT_PACKAGES += \
     FilesPrebuilt \
     GoogleDialer \
     GoogleOneTimeInitializer \
-    MaestroPrebuilt \
     DevicePersonalizationPrebuiltPixel2020 \
     NovaBugreportWrapper \
     OBDM_Permissions \

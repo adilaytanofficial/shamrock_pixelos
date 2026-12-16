@@ -8,11 +8,6 @@
         <permission name="android.permission.WIFI_SET_DEVICE_MOBILITY_STATE"/>
         <permission name="android.permission.WIFI_UPDATE_USABILITY_STATS_SCORE"/>
     </privapp-permissions>
-    <privapp-permissions package="com.google.android.apps.wearables.maestro.companion">
-        <permission name="android.permission.MANAGE_USB"/>
-        <permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
-        <permission name="android.permission.MODIFY_DEFAULT_AUDIO_EFFECTS"/>
-    </privapp-permissions>
     <privapp-permissions package="com.google.android.apps.wellbeing">
         <permission name="android.permission.MODIFY_DAY_NIGHT_MODE"/>
         <permission name="android.permission.REAL_GET_TASKS"/>
