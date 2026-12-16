@@ -303,9 +303,9 @@ done
 [ -e /sys/class/kgsl/kgsl-3d0/devfreq/governor ] && echo performance > /sys/class/kgsl/kgsl-3d0/devfreq/governor 2>/dev/null
 [ -e /sys/class/kgsl/kgsl-3d0/devfreq/min_freq ] && echo 650000000 > /sys/class/kgsl/kgsl-3d0/devfreq/min_freq 2>/dev/null
 
-settings put global window_animation_scale 0
-settings put global transition_animation_scale 0
-settings put global animator_duration_scale 0
+settings put global window_animation_scale 1
+settings put global transition_animation_scale 1
+settings put global animator_duration_scale 1
 
 if [ "$(settings get secure user_setup_complete 2>/dev/null)" = "1" ]; then
     sleep 3
