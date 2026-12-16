@@ -35,80 +35,134 @@ def patch_wifi_icons():
     };"""
     if old in data:
         data = data.replace(old, new, 1)
+    old2 = """    public static final int QS_WIFI_DISABLED = com.android.internal.R.drawable.ic_wifi_signal_0;
+    public static final int QS_WIFI_NO_NETWORK = com.android.internal.R.drawable.ic_wifi_signal_0;"""
+    new2 = """    public static final int QS_WIFI_DISABLED = R.drawable.ic_qs_wifi_disconnected;
+    public static final int QS_WIFI_NO_NETWORK = R.drawable.ic_qs_wifi_disconnected;"""
+    changed = False
+    if old2 in data:
+        data = data.replace(old2, new2, 1)
+        changed = True
+    if old in data or changed:
         open(p, "w").write(data)
         print("[shamrock-a17] patched WifiIcons", file=sys.stderr)
-    if "R.drawable.ic_qs_wifi_0" not in data:
+    if "R.drawable.ic_qs_wifi_0" not in data or "R.drawable.ic_qs_wifi_disconnected" not in data:
         print("[shamrock-a17] WARN WifiIcons patch failed", file=sys.stderr)
 
 def patch_battery():
     p = os.path.join(ROOT, "frameworks/base/packages/SettingsLib/src/com/android/settingslib/graph/ThemedBatteryDrawable.kt")
     data = open(p).read()
-    if "// Shamrock Android 17 pill battery" in data:
-        pass
+    start = data.find("    override fun draw(c: Canvas) {")
+    end = data.find("    private fun batteryColorForLevel(level: Int): Int {")
+    if start == -1 or end == -1:
+        print("[shamrock-a17] WARN ThemedBatteryDrawable markers missing", file=sys.stderr)
     else:
-        start = data.find("    override fun draw(c: Canvas) {")
-        end = data.find("    private fun batteryColorForLevel(level: Int): Int {")
-        if start == -1 or end == -1:
-            print("[shamrock-a17] WARN ThemedBatteryDrawable markers missing", file=sys.stderr)
-        else:
-            new_draw = '''    override fun draw(c: Canvas) {
-        // Shamrock Android 17 pill battery
+        new_draw = '''    override fun draw(c: Canvas) {
+        // Shamrock Android 17 Poco-style battery chip
         val b = bounds
         if (b.isEmpty) return
         val w = b.width().toFloat()
         val h = b.height().toFloat()
-        val radius = h / 2f
-        val remainder = Paint(Paint.ANTI_ALIAS_FLAG).also {
-            it.color = Color.parseColor("#FF8E8E93")
-        }
-        c.drawRoundRect(0f, 0f, w, h, radius, radius, remainder)
-        val clip = Path().also {
-            it.addRoundRect(RectF(0f, 0f, w, h), radius, radius, Path.Direction.CW)
-        }
-        c.save()
-        c.clipPath(clip)
-        val fill = Paint(Paint.ANTI_ALIAS_FLAG)
-        fill.color = when {
-            charging -> Color.parseColor("#FF34C759")
-            powerSaveEnabled -> Color.parseColor("#FFFFC107")
-            batteryLevel <= CRITICAL_LEVEL -> Color.parseColor("#FFFF3B30")
-            else -> fillColor
-        }
+        val margin = h * (1f / 35f)
+        val bodyH = h - margin * 2f
+        val radius = bodyH / 2f
+        val bodyW = bodyH * (61f / 33f)
         val fraction = batteryLevel.coerceIn(0, 100) / 100f
-        c.drawRect(0f, 0f, w * fraction, h, fill)
-        c.restore()
-        if (charging) {
-            val bolt = Path()
-            val bx = w * 0.60f
-            val by = h * 0.14f
-            val bw = w * 0.28f
-            val bh = h * 0.78f
-            bolt.moveTo(bx + bw * 0.55f, by)
-            bolt.lineTo(bx, by + bh * 0.58f)
-            bolt.lineTo(bx + bw * 0.42f, by + bh * 0.58f)
-            bolt.lineTo(bx + bw * 0.28f, by + bh)
-            bolt.lineTo(bx + bw, by + bh * 0.40f)
-            bolt.lineTo(bx + bw * 0.56f, by + bh * 0.40f)
-            bolt.close()
-            val bp = Paint(Paint.ANTI_ALIAS_FLAG).also { it.color = Color.WHITE }
-            c.drawPath(bolt, bp)
+        val top = margin
+        val bottom = top + bodyH
+        val remainderPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
+            it.color = Color.parseColor("#FF7B7F86")
+        }
+        val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
+            it.color = when {
+                charging -> Color.parseColor("#FF18CC47")
+                powerSaveEnabled -> Color.parseColor("#FFFFC917")
+                else -> fillColor
+            }
+        }
+
+        if (charging || powerSaveEnabled) {
+            val extension = bodyH * (18f / 33f)
+            val left = w - bodyW - extension
+            val bodyRight = left + bodyW
+            val bodyPath = Path().also {
+                it.addRoundRect(RectF(left, top, bodyRight, bottom), radius, radius, Path.Direction.CW)
+            }
+            val symbol = Path()
+            if (charging) {
+                val bw = bodyH * (18f / 33f)
+                val bh = bodyH * (23f / 33f)
+                val bx = bodyRight - bodyH * (2f / 33f)
+                val by = top + bodyH * (4f / 33f)
+                symbol.moveTo(bx + bw * 0.58f, by)
+                symbol.lineTo(bx, by + bh * 0.58f)
+                symbol.lineTo(bx + bw * 0.42f, by + bh * 0.58f)
+                symbol.lineTo(bx + bw * 0.30f, by + bh)
+                symbol.lineTo(bx + bw, by + bh * 0.42f)
+                symbol.lineTo(bx + bw * 0.58f, by + bh * 0.42f)
+                symbol.close()
+            } else {
+                val size = bodyH * (20f / 33f)
+                val sw = bodyH * (6f / 33f)
+                val cx = bodyRight + bodyH * (7f / 33f)
+                val cy = top + bodyH / 2f
+                val hbar = Path().also {
+                    it.addRoundRect(RectF(cx - size / 2f, cy - sw / 2f, cx + size / 2f, cy + sw / 2f), sw / 2f, sw / 2f, Path.Direction.CW)
+                }
+                val vbar = Path().also {
+                    it.addRoundRect(RectF(cx - sw / 2f, cy - size / 2f, cx + sw / 2f, cy + size / 2f), sw / 2f, sw / 2f, Path.Direction.CW)
+                }
+                symbol.op(hbar, vbar, Path.Op.UNION)
+            }
+            val expanded = Path(symbol)
+            val stroke = Path()
+            val gapPaint = Paint().also {
+                it.style = Paint.Style.STROKE
+                it.strokeWidth = bodyH * (6f / 33f)
+                it.strokeJoin = Paint.Join.ROUND
+                it.strokeCap = Paint.Cap.ROUND
+            }
+            gapPaint.getFillPath(symbol, stroke)
+            expanded.op(stroke, Path.Op.UNION)
+            val visibleBody = Path().also { it.op(bodyPath, expanded, Path.Op.DIFFERENCE) }
+            c.drawPath(visibleBody, remainderPaint)
+            c.save()
+            c.clipPath(visibleBody)
+            c.drawRect(left, top, left + bodyW * fraction, bottom, fillPaint)
+            c.restore()
+            val symbolPaint = Paint(Paint.ANTI_ALIAS_FLAG).also { it.color = Color.WHITE }
+            c.drawPath(symbol, symbolPaint)
+        } else {
+            val nubW = bodyH * (4f / 33f)
+            val nubGap = bodyH * (3f / 33f)
+            val nubH = bodyH * (13f / 33f)
+            val bodyRight = w - nubGap - nubW
+            val left = bodyRight - bodyW
+            val bodyRect = RectF(left, top, bodyRight, bottom)
+            c.drawRoundRect(bodyRect, radius, radius, remainderPaint)
+            val clip = Path().also {
+                it.addRoundRect(bodyRect, radius, radius, Path.Direction.CW)
+            }
+            c.save()
+            c.clipPath(clip)
+            c.drawRect(left, top, left + bodyW * fraction, bottom, fillPaint)
+            c.restore()
+            val nubTop = top + (bodyH - nubH) / 2f
+            val nubPaint = if (fraction >= 0.999f) fillPaint else remainderPaint
+            c.drawRoundRect(RectF(w - nubW, nubTop, w, nubTop + nubH), nubW / 2f, nubW / 2f, nubPaint)
         }
     }
 
 '''
-            data = data[:start] + new_draw + data[end:]
-            open(p, "w").write(data)
-            print("[shamrock-a17] patched ThemedBatteryDrawable pill battery", file=sys.stderr)
-    p = os.path.join(ROOT, "frameworks/base/packages/SettingsLib/src/com/android/settingslib/graph/ThemedBatteryDrawable.kt")
-    data = open(p).read()
-    data = data.replace("private const val WIDTH = 12f", "private const val WIDTH = 24f")
-    data = data.replace("private const val HEIGHT = 20f", "private const val HEIGHT = 14f")
+        data = data[:start] + new_draw + data[end:]
+    data = re.sub(r'private const val WIDTH = [0-9.]+f', 'private const val WIDTH = 31.5f', data)
+    data = re.sub(r'private const val HEIGHT = [0-9.]+f', 'private const val HEIGHT = 14f', data)
     open(p, "w").write(data)
-    # battery icon dimens
+    print("[shamrock-a17] patched ThemedBatteryDrawable Poco battery chip", file=sys.stderr)
     p = os.path.join(SYS, "res/values/dimens.xml")
     data = open(p).read()
     data = re.sub(r'<dimen name="status_bar_battery_icon_width">[^<]*</dimen>',
-                  '<dimen name="status_bar_battery_icon_width">24.0dp</dimen>', data)
+                  '<dimen name="status_bar_battery_icon_width">31.5dp</dimen>', data)
     data = re.sub(r'<dimen name="status_bar_battery_icon_height">[^<]*</dimen>',
                   '<dimen name="status_bar_battery_icon_height">14.0dp</dimen>', data)
     open(p, "w").write(data)
@@ -188,6 +242,20 @@ def patch_qs_tiles():
         "NightDisplayTile.java": [("com.android.internal.R.drawable.ic_qs_night_display_on", "R.drawable.ic_add_to_home")],
         "RotationLockTile.java": [("com.android.internal.R.drawable.ic_qs_auto_rotate", "R.drawable.stat_sys_rotate_portrait")],
         "UiModeNightTile.java": [("com.android.internal.R.drawable.ic_qs_ui_mode_night", "R.drawable.ic_important")],
+        "CellularTile.java": [(
+            """        if (cb.noSim) {
+            state.icon = ResourceIcon.get(R.drawable.ic_qs_no_sim);
+        } else {
+            state.icon = ResourceIcon.get(R.drawable.ic_swap_vert);
+        }""",
+            """        if (cb.noSim) {
+            state.icon = ResourceIcon.get(R.drawable.ic_qs_no_sim);
+        } else if (mobileDataEnabled) {
+            state.icon = ResourceIcon.get(R.drawable.ic_swap_vert);
+        } else {
+            state.icon = ResourceIcon.get(R.drawable.ic_qs_no_sim);
+        }""",
+        )],
     }
     for fn, pairs in repls.items():
         fp = os.path.join(base, fn)
