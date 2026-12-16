@@ -705,7 +705,7 @@ include $(CLEAR_VARS)
 LOCAL_MODULE := shamrock_Gallery_com_google_android_apps_photosgo_base
 LOCAL_MODULE_TAGS := optional
 LOCAL_SRC_FILES := Gallery_com.google.android.apps.photosgo/base.apk
-LOCAL_MODULE_STEM := GalleryGo
+LOCAL_MODULE_STEM := GalleryGoBase
 LOCAL_MODULE_CLASS := ETC
 LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/app/GalleryGo
 LOCAL_MODULE_SUFFIX := .apk
@@ -715,7 +715,7 @@ include $(CLEAR_VARS)
 LOCAL_MODULE := shamrock_Recorder_com_google_android_apps_recorder_base
 LOCAL_MODULE_TAGS := optional
 LOCAL_SRC_FILES := Recorder_com.google.android.apps.recorder/base.apk
-LOCAL_MODULE_STEM := RecorderPrebuilt
+LOCAL_MODULE_STEM := RecorderPrebuiltBase
 LOCAL_MODULE_CLASS := ETC
 LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/priv-app/RecorderPrebuilt
 LOCAL_MODULE_SUFFIX := .apk

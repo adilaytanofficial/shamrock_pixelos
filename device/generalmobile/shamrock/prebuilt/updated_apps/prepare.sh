@@ -27,6 +27,22 @@ sync_base() {
     fi
 }
 
+# Apps whose manifest uses extractNativeLibs=true need their JNI libraries
+# installed as system app libs under lib/arm64 (not loaded from the APK).
+extract_arm64_libs() {
+    local folder="$1" apk="$APPS/$1/base.apk" outdir
+    [ -f "$apk" ] || return 0
+    outdir="$APPS/$folder/extracted/lib/arm64"
+    if [ ! -d "$outdir" ] || [ -z "$(ls -A "$outdir" 2>/dev/null)" ]; then
+        rm -rf "$outdir"
+        mkdir -p "$outdir"
+        unzip -j -q -o "$apk" 'lib/arm64-v8a/*.so' -d "$outdir"
+    fi
+}
+
+extract_arm64_libs Gallery_com.google.android.apps.photosgo
+extract_arm64_libs Recorder_com.google.android.apps.recorder
+
 G=vendor/gapps/product/packages
 sync_base Android_Accessibility_Suite_com.google.android.marvin.talkback "$G/apps/talkback/talkback.apk"
 sync_base Android_Auto_com.google.android.projection.gearhead "$G/privileged_apps/AndroidAutoStubPrebuilt/AndroidAutoStubPrebuilt.apk"
