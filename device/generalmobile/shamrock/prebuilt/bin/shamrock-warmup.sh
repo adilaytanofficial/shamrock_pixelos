@@ -287,6 +287,22 @@ SQL
         fi
     fi
 fi
+# Invalidate stale Pixel Launcher icon cache for Camera Go once after ROM update
+# so the Google Camera icon overlay shows in hotseat and app drawer.
+CAM_ICON_MARKER=/data/misc/shamrock_camgo_icon_v1
+CAM_ICON_DB=/data/data/com.google.android.apps.nexuslauncher/databases/app_icons.db
+if [ ! -f "$CAM_ICON_MARKER" ] && [ -f "$CAM_ICON_DB" ] && [ -x /system/bin/sqlite3 ]; then
+    CI_LUID=$(stat -c %u:%g "$CAM_ICON_DB" 2>/dev/null)
+    CAM_ICON_HAS=$(/system/bin/sqlite3 "$CAM_ICON_DB" "SELECT COUNT(*) FROM icons WHERE componentName LIKE '%com.google.android.apps.cameralite%';" 2>/dev/null)
+    if [ -n "$CAM_ICON_HAS" ] && [ "$CAM_ICON_HAS" != "0" ]; then
+        /system/bin/am force-stop com.google.android.apps.nexuslauncher 2>/dev/null
+        sleep 1
+        /system/bin/sqlite3 "$CAM_ICON_DB" "DELETE FROM icons WHERE componentName LIKE '%com.google.android.apps.cameralite%';" 2>/dev/null
+        [ -n "$CI_LUID" ] && chown "$CI_LUID" "$CAM_ICON_DB" "$CAM_ICON_DB-journal" 2>/dev/null
+    fi
+    touch "$CAM_ICON_MARKER"
+    chmod 600 "$CAM_ICON_MARKER"
+fi
 # Ensure recents persistence directory exists (avoids TaskPersister errors)
 mkdir -p /data/system_ce/0/recent_tasks
 chown system system /data/system_ce/0/recent_tasks
