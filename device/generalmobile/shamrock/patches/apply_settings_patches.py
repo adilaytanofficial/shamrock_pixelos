@@ -336,6 +336,9 @@ TOOLBAR_TITLE_STYLES = """    <style name="ShamrockToolbarTitleExpanded"
     </style>
 
 """
+SETTINGS_ICON_VECTOR = '<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android"\n    xmlns:aapt="http://schemas.android.com/aapt"\n    android:width="108dp"\n    android:height="108dp"\n    android:viewportWidth="108"\n    android:viewportHeight="108">\n    <path android:pathData="M54,28c1.33,0,2.63.1,3.91.29,1.49.22,2.69,1.29,3.26,2.68l.99,2.4c.92,2.24,3.23,3.57,5.63,3.25l2.57-.35c1.49-.2,3.01.3,3.95,1.48,1.63,2.03,2.95,4.31,3.92,6.77.55,1.4.22,2.97-.7,4.16l-1.59,2.06c-1.48,1.91-1.48,4.59,0,6.5l1.59,2.06c.92,1.19,1.24,2.76.7,4.16-.96,2.46-2.29,4.74-3.92,6.77-.94,1.17-2.46,1.68-3.95,1.48l-2.57-.35c-2.4-.32-4.71,1.01-5.63,3.25l-.99,2.4c-.57,1.39-1.77,2.46-3.26,2.68-1.27.19-2.58.29-3.91.29s-2.63-.1-3.91-.29c-1.49-.22-2.69-1.29-3.26-2.68l-.99-2.4c-.92-2.24-3.23-3.57-5.63-3.25l-2.57.35c-1.49.2-3.01-.3-3.95-1.48-1.63-2.03-2.95-4.31-3.92-6.77-.55-1.4-.22-2.97.7-4.16l1.59-2.06c1.48-1.91,1.48-4.59,0-6.5l-1.59-2.06c-.92-1.19-1.24-2.76-.7-4.16.96-2.46,2.29-4.74,3.92-6.77.94-1.17,2.46-1.68,3.95-1.48l2.57.35c2.4.32,4.71-1.01,5.63-3.25l.99-2.4c.57-1.39,1.77-2.46,3.26-2.68,1.27-.19,2.58-.29,3.91-.29Z">\n        <aapt:attr name="android:fillColor">\n            <gradient\n                android:type="linear"\n                android:startX="54"\n                android:startY="-11.71"\n                android:endX="54"\n                android:endY="82.44">\n                <item android:color="#FF3A4BDF" android:offset="0.5" />\n                <item android:color="#FF7473FE" android:offset="1.0" />\n            </gradient>\n        </aapt:attr>\n    </path>\n    <path android:fillColor="#FF9DD2FF" android:fillAlpha="0.35" android:pathData="M 54 54 m -14.18, 0 a 14.18,14.18 0 1,1 28.36,0 a 14.18,14.18 0 1,1 -28.36,0" />\n    <path android:fillColor="#FF2C3796" android:pathData="M 54 54 m -7.09, 0 a 7.09,7.09 0 1,1 14.18,0 a 7.09,7.09 0 1,1 -14.18,0" />\n</vector>\n'
+SETTINGS_ICON_ADAPTIVE = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@color/icon_launcher_setting_color" />\n    <foreground android:drawable="@drawable/ic_settings_24dp" />\n</adaptive-icon>\n'
+
 ICON_BG_COLORS = {
     "homepage_network_background": "#FF67D4FF",
     "homepage_connected_device_background": "#FF67D4FF",
@@ -399,6 +402,7 @@ LIGHT_COLORS = {
     "shamrock_category_title_color": "#FF1A73E8",
     "shamrock_toolbar_title_color": "#FF1F1F1F",
     "shamrock_toolbar_circle_color": "#FFE8E8E8",
+    "icon_launcher_setting_color": "#FFE8F0FE",
 }
 
 
@@ -571,6 +575,14 @@ def install_files(base):
     if not os.path.isfile(volume_layout) or open(volume_layout, encoding="utf-8").read() != VOLUME_LAYOUT:
         open(volume_layout, "w", encoding="utf-8").write(VOLUME_LAYOUT)
         print("[shamrock-settings] installed Poco-style volume slider layout", file=sys.stderr)
+    icon_adaptive = os.path.join(base, "drawable/ic_launcher_settings.xml")
+    if not os.path.isfile(icon_adaptive) or open(icon_adaptive, encoding="utf-8").read() != SETTINGS_ICON_ADAPTIVE:
+        open(icon_adaptive, "w", encoding="utf-8").write(SETTINGS_ICON_ADAPTIVE)
+        print("[shamrock-settings] installed Android 17 Settings adaptive icon", file=sys.stderr)
+    icon_vector = os.path.join(base, "drawable/ic_settings_24dp.xml")
+    if not os.path.isfile(icon_vector) or open(icon_vector, encoding="utf-8").read() != SETTINGS_ICON_VECTOR:
+        open(icon_vector, "w", encoding="utf-8").write(SETTINGS_ICON_VECTOR)
+        print("[shamrock-settings] installed Android 17 Settings icon vector", file=sys.stderr)
 
 
 def patch_homepage_icons(base):
