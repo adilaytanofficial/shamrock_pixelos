@@ -216,7 +216,8 @@ BASE_LAYOUT = """<?xml version="1.0" encoding="utf-8"?>
             android:ellipsize="end"
             android:textSize="22sp"
             android:fontFamily="google-sans-medium"
-            android:textColor="@color/shamrock_toolbar_title_color" />
+            android:textColor="@color/shamrock_toolbar_title_color"
+            android:elevation="100dp" />
     </FrameLayout>
     <FrameLayout
         android:id="@+id/content_frame"
@@ -954,6 +955,8 @@ def patch_base_activity():
             actionBar.setDisplayShowTitleEnabled(false);
         }
         if (mShamrockTitle != null) {
+            mShamrockTitle.setElevation(100f);
+            mShamrockTitle.bringToFront();
             final CharSequence title = getTitle();
             if (!TextUtils.isEmpty(title)) {
                 mShamrockTitle.setText(title);
@@ -1747,6 +1750,135 @@ def apply_poco_round2():
         if (shamHideIcon) {
             iconView.setVisibility(View.GONE);""",
         "adapter hide transparent icons")
+
+    # Accessibility Live Caption has no visible icon but keeps the icon column;
+    # hide the empty icon slot so it left-aligns like other iconless rows.
+    replace_source(ADAPTER_JAVA,
+        """        if (shamHideIcon) {
+            iconView.setVisibility(View.GONE);""",
+        """        final Preference shamItem = getItem(position);
+        final boolean shamForceHideIcon = shamItem != null
+                && "live_caption".equals(shamItem.getKey());
+        if (shamHideIcon || shamForceHideIcon) {
+            iconView.setVisibility(View.GONE);""",
+        "align live caption without icon space")
+
+    # Developer options: getService(true) blocks forever when the optional
+    # IDumpstateDevice HAL is absent, causing an ANR in DashboardFragment.
+    verbose_ctrl = ("packages/apps/Settings/src/com/android/settings/development/"
+                    "EnableVerboseVendorLoggingPreferenceController.java")
+    replace_source(verbose_ctrl,
+        """            service = android.hardware.dumpstate.V1_1.IDumpstateDevice
+                    .getService(true /* retry */);""",
+        """            service = android.hardware.dumpstate.V1_1.IDumpstateDevice
+                    .getService(false /* retry */);""",
+        "avoid blocking on missing dumpstate HAL 1.1")
+    replace_source(verbose_ctrl,
+        """                service = android.hardware.dumpstate.V1_0.IDumpstateDevice
+                        .getService(true /* retry */);""",
+        """                service = android.hardware.dumpstate.V1_0.IDumpstateDevice
+                        .getService(false /* retry */);""",
+        "avoid blocking on missing dumpstate HAL 1.0")
+
+    # Avoid any HwBinder lookup for the missing IDumpstateDevice HAL: on this
+    # device even getService(false) can stall and ANR Developer options.
+    full_verbose = os.path.join(ROOT, verbose_ctrl)
+    if os.path.isfile(full_verbose):
+        vd = open(full_verbose, encoding="utf-8").read()
+        vmarker = "// Shamrock: no IDumpstateDevice HAL"
+        vstart = vd.find("    @VisibleForTesting\n    @Nullable IDumpstateDevice getDumpstateDeviceService()")
+        if vstart != -1 and vmarker not in vd:
+            vend = vd.find("\n    }\n", vstart)
+            if vend != -1:
+                vend += len("\n    }\n")
+                vnew = """    @VisibleForTesting
+    @Nullable IDumpstateDevice getDumpstateDeviceService() {
+        // Shamrock: no IDumpstateDevice HAL; avoid blocking HwBinder lookup
+        return null;
+    }
+"""
+                vd = vd[:vstart] + vnew + vd[vend:]
+                open(full_verbose, "w", encoding="utf-8").write(vd)
+                print("[shamrock-settings] bypassed missing dumpstate HAL lookup", file=sys.stderr)
+
+    # Center the battery header percentage inside the Poco battery body.
+    battery_ctrl = ("packages/apps/Settings/src/com/android/settings/fuelgauge/"
+                    "BatteryHeaderPreferenceController.java")
+    replace_source(battery_ctrl,
+        """        mSummary1 = mBatteryLayoutPref.findViewById(R.id.summary1);
+
+        if (com.android.settings.Utils.isBatteryPresent(mContext)) {""",
+        """        mSummary1 = mBatteryLayoutPref.findViewById(R.id.summary1);
+        mBatteryMeterView.addOnLayoutChangeListener(
+                (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
+                        updateBatteryPercentPosition());
+
+        if (com.android.settings.Utils.isBatteryPresent(mContext)) {""",
+        "battery percent layout listener")
+    replace_source(battery_ctrl,
+        """        mBatteryMeterView.setBatteryLevel(info.batteryLevel);
+        mBatteryMeterView.setCharging(!info.discharging);
+        mBatteryMeterView.setPowerSave(mPowerManager.isPowerSaveMode());
+    }""",
+        """        mBatteryMeterView.setBatteryLevel(info.batteryLevel);
+        mBatteryMeterView.setCharging(!info.discharging);
+        mBatteryMeterView.setPowerSave(mPowerManager.isPowerSaveMode());
+        updateBatteryPercentPosition();
+    }""",
+        "battery percent update on battery info")
+    replace_source(battery_ctrl,
+        """        mBatteryPercentText.setText(formatBatteryPercentageText(batteryLevel));
+    }""",
+        """        mBatteryPercentText.setText(formatBatteryPercentageText(batteryLevel));
+        updateBatteryPercentPosition();
+    }""",
+        "battery percent update on quick refresh")
+    replace_source(battery_ctrl,
+        """    private CharSequence formatBatteryPercentageText(int batteryLevel) {""",
+        """    private void updateBatteryPercentPosition() {
+        if (mBatteryMeterView == null || mBatteryPercentText == null) {
+            return;
+        }
+        final int w = mBatteryMeterView.getWidth();
+        final int h = mBatteryMeterView.getHeight();
+        if (w <= 0 || h <= 0) {
+            return;
+        }
+        final float bodyH = h * 33f / 35f;
+        final float bodyW = bodyH * 61f / 33f;
+        final float shift;
+        if (mBatteryMeterView.getCharging() || mBatteryMeterView.getPowerSave()) {
+            shift = w / 2f - bodyW / 2f - bodyH * 18f / 33f;
+        } else {
+            shift = w / 2f - bodyH * 7f / 33f - bodyW / 2f;
+        }
+        mBatteryPercentText.setTranslationX(shift);
+    }
+
+    private CharSequence formatBatteryPercentageText(int batteryLevel) {""",
+        "battery percent body centering helper")
+
+    # Battery tip / contextual card: keep the outer Shamrock card background
+    # visible by making the nested MaterialCardView transparent.
+    card_layout = "packages/apps/Settings/res/layout/card_preference_layout.xml"
+    replace_source(card_layout,
+        '''<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"''',
+        '''<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"''',
+        "card preference layout app namespace")
+    replace_source(card_layout,
+        """        android:layout_margin="8dp"
+        style="@style/ContextualCardStyle">""",
+        """        android:layout_margin="8dp"
+        style="@style/ContextualCardStyle"
+        app:cardBackgroundColor="@android:color/transparent"
+        app:strokeWidth="0dp"
+        app:strokeColor="@android:color/transparent">""",
+        "transparent contextual card background")
 
     # Search toolbar has no android navigation icon anymore.
     replace_source("packages/apps/Settings/src/com/android/settings/search/SearchFeatureProvider.java",

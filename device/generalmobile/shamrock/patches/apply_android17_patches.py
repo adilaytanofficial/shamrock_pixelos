@@ -73,10 +73,17 @@ def patch_battery():
         val remainderPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
             it.color = Color.parseColor("#FF7B7F86")
         }
+        val shamSettingsBattery = this@ThemedBatteryDrawable.fillPaint.colorFilter != null
+        val shamLevelColor = when {
+            batteryLevel <= 15 -> Color.parseColor("#FFF44336")
+            batteryLevel <= 40 -> Color.parseColor("#FFFFC917")
+            else -> Color.parseColor("#FF18CC47")
+        }
         val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).also {
             it.color = when {
                 charging -> Color.parseColor("#FF18CC47")
                 powerSaveEnabled -> Color.parseColor("#FFFFC917")
+                shamSettingsBattery -> shamLevelColor
                 else -> fillColor
             }
         }
@@ -155,6 +162,12 @@ def patch_battery():
 
 '''
         data = data[:start] + new_draw + data[end:]
+    data = data.replace("private var fillColor: Int = Color.MAGENTA",
+                        "private var fillColor: Int = Color.WHITE")
+    data = data.replace("private var backgroundColor: Int = Color.MAGENTA",
+                        "private var backgroundColor: Int = Color.WHITE")
+    data = data.replace("private var levelColor: Int = Color.MAGENTA",
+                        "private var levelColor: Int = Color.WHITE")
     data = re.sub(r'private const val WIDTH = [0-9.]+f', 'private const val WIDTH = 31.5f', data)
     data = re.sub(r'private const val HEIGHT = [0-9.]+f', 'private const val HEIGHT = 14f', data)
     open(p, "w").write(data)
