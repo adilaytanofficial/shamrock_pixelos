@@ -19,6 +19,11 @@ LOCAL_PATH := $(DEVICE_LOCAL_PATH)
 
 ifneq ($(filter shamrock,$(TARGET_DEVICE)),)
 
+# hardware/qcom/Android.mk only pulls keymaster when BOARD_USES_QCOM_HARDWARE=true,
+# but this device uses the legacy msm8952 Audio HAL from hardware/qcom/audio.
+include hardware/qcom/audio/Android.mk
+LOCAL_PATH := $(DEVICE_LOCAL_PATH)
+
 include $(LOCAL_PATH)/prebuilt/updated_apps/Android.mk
 LOCAL_PATH := $(DEVICE_LOCAL_PATH)
 include $(LOCAL_PATH)/prebuilt/camera_go/Android.mk

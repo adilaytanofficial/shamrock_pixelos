@@ -5,6 +5,7 @@ $(shell /bin/bash $(LOCAL_PATH)/prebuilt/updated_apps/prepare.sh)
 $(shell python3 $(LOCAL_PATH)/patches/apply_framework_patches.py)
 # Remove the Settings homepage suggestion/contextual card area (item 12)
 $(shell python3 $(LOCAL_PATH)/patches/apply_settings_patches.py)
+$(shell python3 $(LOCAL_PATH)/patches/apply_audio_patches.py)
 # Android 17 variable Roboto system fonts
 $(shell python3 $(LOCAL_PATH)/patches/apply_font_patches.py)
 $(shell python3 $(LOCAL_PATH)/patches/apply_android17_patches.py)
@@ -160,10 +161,8 @@ PRODUCT_PACKAGES += \
     audio.r_submix.default \
     audio.usb.default \
     libaudio-resampler \
-    libqcompostprocbundle \
     libqcomvisualizer \
     libqcomvoiceprocessing \
-    libvolumelistener \
     libtinycompress \
     libtinyxml \
     tinymix

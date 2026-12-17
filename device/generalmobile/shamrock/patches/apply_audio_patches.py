@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Apply build-time compatibility fixes for the legacy msm8952 Audio HAL."""
+import os
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
+
+
+def patch_file(rel, replacements, label):
+    path = os.path.join(ROOT, rel)
+    if not os.path.isfile(path):
+        print(f"[shamrock-audio] WARN: missing {rel}", file=sys.stderr)
+        return
+    data = open(path, "r", encoding="utf-8", errors="replace").read()
+    changed = False
+    for old, new in replacements:
+        if new in data:
+            continue
+        if old not in data:
+            print(f"[shamrock-audio] WARN: pattern not found in {rel}: {label}",
+                  file=sys.stderr)
+            continue
+        data = data.replace(old, new, 1)
+        changed = True
+    if changed:
+        open(path, "w", encoding="utf-8").write(data)
+        print(f"[shamrock-audio] patched {rel}: {label}", file=sys.stderr)
+
+
+def main():
+    platform = "hardware/qcom/audio/hal/msm8916/platform.c"
+    patch_file(platform, [
+        ("#include <stdlib.h>\n#include <dlfcn.h>\n",
+         "#include <stdlib.h>\n#include <dlfcn.h>\n#include <pthread.h>\n#include <time.h>\n#include <unistd.h>\n"),
+        ("    return key;\n\nint platform_set_effect_config_data(",
+         "    return key;\n}\n\nint platform_set_effect_config_data("),
+    ], "missing libc includes and closing brace")
+    patch_file("hardware/qcom/audio/hal/voice_extn/voice_extn.c", [
+        ("#include <sound/voice_params.h>",
+         "#include <time.h>\n#include <sound/voice_params.h>"),
+    ], "include time.h before kernel sound header")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

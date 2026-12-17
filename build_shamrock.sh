@@ -14,6 +14,10 @@ cd "$(dirname "$(readlink -f "$0")")" || exit 1
 
 # ccache ayarlari (build_shamrock.sh ile ayni)
 source "$HOME/.bashrc" 2>/dev/null
+# Android 11 build scripts (normalize_path.py vb.) Python 2 ister.
+if [ -d /home/backenddeveloper/python2.7/bin ]; then
+    export PATH="/home/backenddeveloper/python2.7/bin:$PATH"
+fi
 export USE_CCACHE=1
 export CCACHE_EXEC="$(command -v ccache)"
 export CCACHE_DIR="${CCACHE_DIR:-$HOME/.cache/ccache}"
