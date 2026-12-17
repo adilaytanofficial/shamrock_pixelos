@@ -362,6 +362,7 @@ ICON_BG_COLORS = {
     "homepage_support_background": "#FFD9BAFD",
     "homepage_system_background": "#FFC7C7C7",
     "homepage_about_background": "#FFC7C7C7",
+    "homepage_pixel_background": "#FF1A73E8",
 }
 # icon file -> (homepage bg color resource, original foreground drawable, dark glyph color)
 HOMEPAGE_ICONS = {
@@ -381,7 +382,7 @@ HOMEPAGE_ICONS = {
     "about": ("homepage_about_background", "ic_phone_info", "#FF474747"),
     "support": ("homepage_support_background", "ic_help", "#FF5629A4"),
     "night_display": ("homepage_generic_icon_background", "ic_settings_night_display_white", "#FF8D0053"),
-    "notification": ("homepage_generic_icon_background", "ic_notifications_white", "#FF8D0053"),
+    "notification": ("homepage_pixel_background", "ic_notifications_white", "#FFFFFFFF"),
 }
 DARK_COLORS = {
     "shamrock_settings_background": "#FF1F1F1F",
@@ -1880,6 +1881,716 @@ def apply_poco_round2():
         app:strokeColor="@android:color/transparent">""",
         "transparent contextual card background")
 
+    # --- Third-round Poco design revision ---
+    # 1) Rebuild preference row layout: vertically center title when summary is empty.
+    ROUND2_FILES["packages/apps/Settings/res/layout/preference_material.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="72dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="0dp"
+    android:paddingBottom="0dp"
+    android:clipToPadding="false"
+    android:focusable="true">
+    <ImageView
+        android:id="@android:id/icon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="12dp"
+        android:scaleType="centerInside"
+        android:importantForAccessibility="no" />
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+        <TextView
+            android:id="@android:id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:textSize="17sp"
+            android:fontFamily="google-sans"
+            android:textColor="@color/shamrock_card_title_color"
+            android:ellipsize="end" />
+        <TextView
+            android:id="@android:id/summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:textColor="@color/shamrock_card_summary_color"
+            android:maxLines="4"
+            android:ellipsize="end" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@android:id/widget_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="end|center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="12dp" />
+</LinearLayout>
+"""
+    # 2) Poco-style horizontal preference rows (app storage / data usage totals).
+    ROUND2_FILES["packages/apps/Settings/res/layout/horizontal_preference.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="72dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
+    <TextView
+        android:id="@android:id/title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textSize="17sp"
+        android:fontFamily="google-sans"
+        android:textColor="@color/shamrock_card_title_color" />
+    <TextView
+        android:id="@android:id/summary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textSize="14sp"
+        android:fontFamily="google-sans-text"
+        android:textColor="@color/shamrock_card_summary_color"
+        android:gravity="end|center_vertical" />
+</LinearLayout>
+"""
+    # 3) Progress category (Bluetooth available devices / Wi-Fi scan) left aligned.
+    ROUND2_FILES["packages/apps/Settings/res/layout/preference_progress_category.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="24dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+    <TextView
+        android:id="@android:id/title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_gravity="start|center_vertical"
+        android:textAlignment="viewStart"
+        style="@style/PreferenceCategoryTitleTextStyle" />
+    <ProgressBar
+        android:id="@+id/scanning_progress"
+        style="?android:attr/progressBarStyleSmallTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="16dp"
+        android:minWidth="32dp" />
+</LinearLayout>
+"""
+    ROUND2_FILES["packages/apps/Settings/res/xml/language_and_input.xml"] = None  # placeholder
+    del ROUND2_FILES["packages/apps/Settings/res/xml/language_and_input.xml"]
+
+    # 4) Adapter grouping: FooterPreference is a standalone rounded card, Space/Video are not card rows,
+    #    no-icon preferences hide icon space, unlabeled categories get full 16dp section gaps.
+    replace_source(ADAPTER_JAVA,
+        """    private boolean isShamrockCardItem(int position) {
+        if (position < 0 || position >= getItemCount()) return false;
+        Preference p = getItem(position);
+        if (p == null || p instanceof PreferenceCategory) return false;
+        if (p instanceof com.android.settingslib.widget.LayoutPreference) return false;
+        if (p.getClass().getName().contains("AppHeaderPreference")) return false;
+        return true;
+    }
+
+    private boolean isShamrockGroupEnd(int position) {
+        Preference p = getItem(position);
+        String key = p != null ? p.getKey() : null;
+        return "top_level_connected_devices".equals(key)
+                || "top_level_sound".equals(key)
+                || "top_level_accounts".equals(key)
+                || "top_level_accessibility".equals(key);
+    }""",
+        """    private boolean isShamrockCardItem(int position) {
+        if (position < 0 || position >= getItemCount()) return false;
+        Preference p = getItem(position);
+        if (p == null || p instanceof PreferenceCategory) return false;
+        if (p instanceof com.android.settingslib.widget.LayoutPreference) return false;
+        final String cls = p.getClass().getName();
+        if (cls.contains("AppHeaderPreference")) return false;
+        if (cls.contains("SpacePreference")) return false;
+        if (cls.contains("VideoPreference")) return false;
+        return true;
+    }
+
+    private boolean isShamrockStandaloneCard(Preference p) {
+        return p instanceof com.android.settingslib.widget.FooterPreference
+                || (p != null && p.getClass().getSimpleName().contains("ExpandButton"));
+    }
+
+    private boolean isShamrockGroupEnd(int position) {
+        Preference p = getItem(position);
+        String key = p != null ? p.getKey() : null;
+        return isShamrockStandaloneCard(p)
+                || "top_level_connected_devices".equals(key)
+                || "top_level_sound".equals(key)
+                || "top_level_accounts".equals(key)
+                || "top_level_accessibility".equals(key);
+    }""",
+        "adapter grouping helper upgrade")
+    replace_source(ADAPTER_JAVA,
+        """        final Preference shamItem = getItem(position);
+        final boolean shamForceHideIcon = shamItem != null
+                && "live_caption".equals(shamItem.getKey());
+        if (shamHideIcon || shamForceHideIcon) {""",
+        """        final Preference shamItem = getItem(position);
+        final boolean shamForceHideIcon = shamItem != null
+                && (shamItem.getIcon() == null || "live_caption".equals(shamItem.getKey()));
+        if (shamHideIcon || shamForceHideIcon) {""",
+        "adapter hide all iconless row slots")
+    replace_source(ADAPTER_JAVA,
+        """        final boolean start = !isShamrockCardItem(position - 1)
+                || isShamrockGroupEnd(position - 1);
+        final boolean end = !isShamrockCardItem(position + 1)
+                || isShamrockGroupEnd(position);""",
+        """        final boolean shamStandalone = isShamrockStandaloneCard(shamItem);
+        final Preference shamPrevPref = position > 0 ? getItem(position - 1) : null;
+        final Preference shamNextPref = position + 1 < getItemCount()
+                ? getItem(position + 1) : null;
+        final boolean start = shamStandalone
+                || !isShamrockCardItem(position - 1)
+                || isShamrockGroupEnd(position - 1)
+                || isShamrockStandaloneCard(shamPrevPref);
+        final boolean end = shamStandalone
+                || !isShamrockCardItem(position + 1)
+                || isShamrockGroupEnd(position)
+                || isShamrockStandaloneCard(shamNextPref);""",
+        "adapter standalone footer cards")
+    replace_source(ADAPTER_JAVA,
+        """            if (start) {
+                if (position == 0) {
+                    top = Math.round(8f * d);
+                } else if (position > 0 && getItem(position - 1) instanceof PreferenceCategory) {
+                    top = Math.round(4f * d);
+                } else {
+                    top = Math.round(16f * d);
+                }
+            } else {""",
+        """            if (start) {
+                if (position == 0) {
+                    top = Math.round(8f * d);
+                } else if (position > 0 && getItem(position - 1) instanceof PreferenceCategory) {
+                    final Preference prevCat = getItem(position - 1);
+                    top = Math.round((TextUtils.isEmpty(prevCat.getTitle()) ? 16f : 4f) * d);
+                } else {
+                    top = Math.round(16f * d);
+                }
+            } else {""",
+        "adapter section gap after unlabeled category")
+
+    # 5) SwitchBar: rounded Poco card (blue when on, dark card when off) with margins via inset drawable.
+    switchbar_java = "packages/apps/Settings/src/com/android/settings/widget/SwitchBar.java"
+    replace_source(switchbar_java,
+        """import android.graphics.drawable.Drawable;\n""",
+        """import android.graphics.drawable.Drawable;\nimport android.graphics.drawable.GradientDrawable;\nimport android.graphics.drawable.InsetDrawable;\n""",
+        "switchbar drawable imports")
+    replace_source(switchbar_java,
+        """        LayoutInflater.from(context).inflate(R.layout.switch_bar, this);
+        // Set the whole SwitchBar focusable and clickable.""",
+        """        LayoutInflater.from(context).inflate(R.layout.switch_bar, this);
+        setOrientation(HORIZONTAL);
+        setGravity(android.view.Gravity.CENTER_VERTICAL);
+        setMinimumHeight(Math.round(88f * getResources().getDisplayMetrics().density));
+        // Set the whole SwitchBar focusable and clickable.""",
+        "switchbar Poco card minimum height and centering")
+    replace_source(switchbar_java,
+        """        setBackgroundColor(mBackgroundColor);
+""",
+        """        applyShamrockSwitchBarBackground(false);
+""",
+        "switchbar initial rounded background")
+    replace_source(switchbar_java,
+        """    public void setTextViewLabelAndBackground(boolean isChecked) {
+        mLabel = isChecked ? mOnText : mOffText;
+        setBackgroundColor(isChecked ? mBackgroundActivatedColor : mBackgroundColor);
+        updateText();
+    }""",
+        """    public void setTextViewLabelAndBackground(boolean isChecked) {
+        mLabel = isChecked ? mOnText : mOffText;
+        applyShamrockSwitchBarBackground(isChecked);
+        if (mTextView != null) {
+            mTextView.setTextColor(isChecked ? 0xFF000000
+                    : getContext().getColor(R.color.shamrock_card_title_color));
+        }
+        updateText();
+    }
+
+    private void applyShamrockSwitchBarBackground(boolean isChecked) {
+        final float d = getResources().getDisplayMetrics().density;
+        final int color = isChecked ? mBackgroundActivatedColor
+                : getContext().getColor(R.color.shamrock_card_background);
+        final GradientDrawable shape = new GradientDrawable();
+        shape.setShape(GradientDrawable.RECTANGLE);
+        shape.setCornerRadius(28f * d);
+        shape.setColor(color);
+        setBackground(new InsetDrawable(shape,
+                Math.round(16f * d), Math.round(8f * d),
+                Math.round(16f * d), Math.round(8f * d)));
+    }""",
+        "switchbar rounded card drawable")
+    replace_source("packages/apps/Settings/res/values/dimens.xml",
+        """<dimen name="switchbar_subsettings_margin_start">72dp</dimen>""",
+        """<dimen name="switchbar_subsettings_margin_start">16dp</dimen>""",
+        "switchbar text start margin inside card")
+    replace_source("packages/apps/Settings/res/layout/settings_main_prefs.xml",
+        """        android:id="@+id/switch_bar"
+        android:layout_height="?android:attr/actionBarSize"
+        android:layout_width="match_parent"
+        android:theme="?attr/switchBarTheme"/>""",
+        """        android:id="@+id/switch_bar"
+        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:minHeight="88dp"
+        android:theme="?attr/switchBarTheme"/>""",
+        "switchbar wrap height for Poco card")
+    replace_source("packages/apps/Settings/res/values-night/colors.xml",
+        """    <color name="switchbar_switch_track_tint">#82000000</color>
+    <color name="switchbar_switch_thumb_tint">@android:color/black</color>""",
+        """    <color name="switchbar_switch_track_tint">#66000000</color>
+    <color name="switchbar_switch_thumb_tint">@android:color/white</color>""",
+        "switchbar switch visible on card")
+
+    # 6) Storage summary left alignment and smaller unit text.
+    for storage_layout in (
+            "packages/apps/Settings/res/layout/storage_summary_donut.xml",
+            "packages/apps/Settings/res/layout-sw360dp/storage_summary_donut.xml",
+            "packages/apps/Settings/res/layout-land/storage_summary_donut.xml"):
+        replace_source(storage_layout,
+            """        android:paddingStart="@dimen/preference_no_icon_padding_start\"""",
+            """        android:paddingStart="16dp\"""",
+            "storage summary left padding")
+        replace_source(storage_layout,
+            """            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp\"""",
+            """            android:layout_marginStart="0dp"
+            android:layout_marginEnd="0dp\"""",
+            "storage summary text left alignment")
+    replace_source("packages/apps/Settings/src/com/android/settings/deviceinfo/storage/StorageSummaryDonutPreferenceController.java",
+        """        final Formatter.BytesResult result = Formatter.formatBytes(context.getResources(),
+                usedBytes, 0);
+        return TextUtils.expandTemplate(context.getText(R.string.storage_size_large_alternate),
+                result.value, result.units);""",
+        """        final Formatter.BytesResult result = Formatter.formatBytes(context.getResources(),
+                usedBytes, 0);
+        final android.text.SpannableString text =
+                new android.text.SpannableString(result.value + " " + result.units);
+        text.setSpan(new android.text.style.RelativeSizeSpan(0.55f),
+                result.value.length(), text.length(),
+                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return text;""",
+        "storage summary smaller GB unit")
+
+    # 7) Languages & input: move Pointer speed and TTS into Tools card.
+    lang_xml = "packages/apps/Settings/res/xml/language_and_input.xml"
+    replace_source(lang_xml,
+        """        <Preference
+            android:key="key_user_dictionary_settings"
+            android:title="@string/user_dict_settings_title"
+            android:fragment="com.android.settings.inputmethod.UserDictionaryList"
+            settings:controller="com.android.settings.language.UserDictionaryPreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="pointer_and_tts_category"
+        android:layout="@layout/preference_category_no_label">
+
+        <com.android.settings.PointerSpeedPreference
+            android:key="pointer_speed"
+            android:title="@string/pointer_speed"
+            android:dialogTitle="@string/pointer_speed" />
+
+        <Preference
+            android:key="tts_settings_summary"
+            android:title="@string/tts_settings_title"
+            android:fragment="com.android.settings.tts.TextToSpeechSettings"
+            settings:searchable="false"/>
+
+        <com.android.settings.custom.preference.SecureSettingSwitchPreference
+            android:key="feature_touch_hovering"
+            android:title="@string/touchscreen_hovering_title"
+            android:summary="@string/touchscreen_hovering_summary"
+            android:defaultValue="false"
+            settings:controller="com.android.settings.custom.touch.TouchHoveringSettingsPreferenceController" />
+
+    </PreferenceCategory>""",
+        """        <Preference
+            android:key="key_user_dictionary_settings"
+            android:title="@string/user_dict_settings_title"
+            android:fragment="com.android.settings.inputmethod.UserDictionaryList"
+            settings:controller="com.android.settings.language.UserDictionaryPreferenceController" />
+
+        <com.android.settings.PointerSpeedPreference
+            android:key="pointer_speed"
+            android:title="@string/pointer_speed"
+            android:dialogTitle="@string/pointer_speed" />
+
+        <Preference
+            android:key="tts_settings_summary"
+            android:title="@string/tts_settings_title"
+            android:fragment="com.android.settings.tts.TextToSpeechSettings"
+            settings:searchable="false"/>
+
+        <com.android.settings.custom.preference.SecureSettingSwitchPreference
+            android:key="feature_touch_hovering"
+            android:title="@string/touchscreen_hovering_title"
+            android:summary="@string/touchscreen_hovering_summary"
+            android:defaultValue="false"
+            settings:controller="com.android.settings.custom.touch.TouchHoveringSettingsPreferenceController" />
+    </PreferenceCategory>""",
+        "move pointer and TTS into Tools card")
+    replace_source("packages/apps/Settings/src/com/android/settings/language/LanguageAndInputSettings.java",
+        """        controllers.add(new PreferenceCategoryController(context,
+                KEY_POINTER_AND_TTS_CATEGORY).setChildren(
+                Arrays.asList(pointerController, ttsPreferenceController)));
+""",
+        "",
+        "remove pointer and TTS category controller")
+
+    # 8) Remove PixelOS Hakkinda from About phone (keep top-level row) and give it a Pixel icon.
+    about_xml = "packages/apps/Settings/res/xml/my_device_info.xml"
+    replace_source(about_xml,
+        """    <Preference
+        android:key="rom_info"
+        android:order="43"
+        android:title="@string/shamrock_rom_title"
+        android:summary="@string/shamrock_rom_summary">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="com.android.settings"
+            android:targetClass="com.android.settings.Settings$RomInfoActivity" />
+    </Preference>
+
+""",
+        "",
+        "remove PixelOS Hakkinda from About phone")
+    replace_source("packages/apps/Settings/res/xml/top_level_settings.xml",
+        """    <Preference
+        android:key="top_level_rom_about"
+        android:title="@string/shamrock_rom_title"
+        android:summary="@string/shamrock_rom_summary"
+        android:icon="@drawable/ic_homepage_about"
+        android:order="25">""",
+        """    <Preference
+        android:key="top_level_rom_about"
+        android:title="@string/shamrock_rom_title"
+        android:summary="@string/shamrock_rom_summary"
+        android:icon="@drawable/ic_homepage_notification"
+        android:order="25">""",
+        "PixelOS Hakkinda top-level Pixel icon")
+
+    # Write updated third-round resource overrides (ROUND2_FILES was already consumed above).
+    for path, content in ROUND2_FILES.items():
+        if content is not None:
+            write_round2_file(path, content)
+
+    # Guard icon hiding for custom layouts without android:id/icon.
+    replace_source(ADAPTER_JAVA,
+        """        if (shamHideIcon || shamForceHideIcon) {
+            iconView.setVisibility(View.GONE);""",
+        """        if ((shamHideIcon || shamForceHideIcon) && iconView != null) {
+            iconView.setVisibility(View.GONE);""",
+        "adapter guard null icon view")
+    # Hide empty summary view so title remains vertically centered.
+    replace_source(ADAPTER_JAVA,
+        """        if (shamSummary != null) {
+            shamSummary.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14f);""",
+        """        if (shamSummary != null) {
+            if (TextUtils.isEmpty(shamSummary.getText())) {
+                shamSummary.setVisibility(View.GONE);
+            } else {
+                shamSummary.setVisibility(View.VISIBLE);
+            }
+            shamSummary.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14f);""",
+        "adapter hide empty summary for centered title")
+
+    # Treat NBSP summary_placeholder as empty so title is centered.
+    replace_source(ADAPTER_JAVA,
+        """            if (TextUtils.isEmpty(shamSummary.getText())) {
+                shamSummary.setVisibility(View.GONE);""",
+        """            final CharSequence shamSummaryText = shamSummary.getText();
+            if (shamSummaryText == null
+                    || shamSummaryText.toString().replace('\u00A0', ' ').trim().isEmpty()) {
+                shamSummary.setVisibility(View.GONE);""",
+        "adapter treat NBSP summary as empty")
+    # SwitchBar text needs 16dp inset card + 16dp internal padding.
+    replace_source("packages/apps/Settings/res/values/dimens.xml",
+        """<dimen name="switchbar_subsettings_margin_start">32dp</dimen>""",
+        """<dimen name="switchbar_subsettings_margin_start">16dp</dimen>""",
+        "switchbar text start margin aligned inside card")
+    # ExpandButton rows (Advanced) are standalone rounded cards.
+    replace_source(ADAPTER_JAVA,
+        """    private boolean isShamrockStandaloneCard(Preference p) {
+        return p instanceof com.android.settingslib.widget.FooterPreference;
+    }""",
+        """    private boolean isShamrockStandaloneCard(Preference p) {
+        return p instanceof com.android.settingslib.widget.FooterPreference
+                || (p != null && p.getClass().getSimpleName().contains("ExpandButton"));
+    }""",
+        "adapter standalone expand button cards")
+    # Hide icon_frame wrapper even when id namespace differs.
+    replace_source(ADAPTER_JAVA,
+        """            if (frameId != 0) {
+                final View frame = v.findViewById(frameId);
+                if (frame != null && frame != iconView) frame.setVisibility(View.GONE);
+            }""",
+        """            if (frameId != 0) {
+                final View frame = v.findViewById(frameId);
+                if (frame != null && frame != iconView) frame.setVisibility(View.GONE);
+            }
+            final android.view.ViewParent iconParent = iconView.getParent();
+            if (iconParent instanceof ViewGroup && iconParent != v) {
+                ((View) iconParent).setVisibility(View.GONE);
+            }""",
+        "adapter hide icon wrapper")
+
+    # SettingsLib resource colors used by the Poco two-target row layouts.
+    replace_source("frameworks/base/packages/SettingsLib/res/values/colors.xml",
+        """</resources>""",
+        """    <color name="shamrock_card_title_color">#FFE2E2E2</color>
+    <color name="shamrock_card_summary_color">#FFC6C6C6</color>
+</resources>""",
+        "SettingsLib Poco row colors")
+
+    # SettingsLib two-target / restricted-switch rows: Poco card row layout.
+    ROUND2_FILES["frameworks/base/packages/SettingsLib/res/layout/preference_two_target.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="72dp"
+    android:gravity="center_vertical"
+    android:background="@android:color/transparent"
+    android:clipToPadding="false"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="start|center_vertical"
+        android:orientation="horizontal">
+        <LinearLayout
+            android:id="@+id/icon_frame"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="12dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <ImageView
+                android:id="@android:id/icon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:scaleType="centerInside" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp">
+            <TextView
+                android:id="@android:id/title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:textSize="17sp"
+                android:fontFamily="google-sans"
+                android:textColor="@color/shamrock_card_title_color"
+                android:ellipsize="end" />
+            <TextView
+                android:id="@android:id/summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:fontFamily="google-sans-text"
+                android:textColor="@color/shamrock_card_summary_color"
+                android:maxLines="10"
+                android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+    <include layout="@layout/preference_two_target_divider" />
+    <LinearLayout
+        android:id="@android:id/widget_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="end|center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="12dp" />
+</LinearLayout>
+"""
+    ROUND2_FILES["frameworks/base/packages/SettingsLib/res/layout/restricted_switch_preference.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="72dp"
+    android:gravity="center_vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:clipToPadding="false">
+    <LinearLayout
+        android:id="@+id/icon_frame"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="12dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+        <ImageView
+            android:id="@android:id/icon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:scaleType="centerInside" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+        <TextView
+            android:id="@android:id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:textSize="17sp"
+            android:fontFamily="google-sans"
+            android:textColor="@color/shamrock_card_title_color"
+            android:ellipsize="end" />
+        <TextView
+            android:id="@android:id/summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:textColor="@color/shamrock_card_summary_color"
+            android:maxLines="10"
+            android:ellipsize="end" />
+        <TextView
+            android:id="@+id/additional_summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:textColor="@color/shamrock_card_summary_color"
+            android:maxLines="10"
+            android:visibility="gone" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@android:id/widget_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="end|center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="12dp" />
+</LinearLayout>
+"""
+    ROUND2_FILES["frameworks/base/packages/SettingsLib/res/layout/preference_checkable_two_target.xml"] = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="72dp"
+    android:gravity="center_vertical"
+    android:background="@android:color/transparent"
+    android:clipToPadding="false"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="start|center_vertical"
+        android:orientation="horizontal">
+        <LinearLayout
+            android:id="@+id/checkbox_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="start|center_vertical"
+            android:orientation="horizontal"
+            android:paddingEnd="12dp">
+            <include layout="@layout/preference_widget_checkbox" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp">
+            <TextView
+                android:id="@android:id/title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:textSize="17sp"
+                android:fontFamily="google-sans"
+                android:textColor="@color/shamrock_card_title_color"
+                android:ellipsize="end" />
+            <TextView
+                android:id="@android:id/summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:fontFamily="google-sans-text"
+                android:textColor="@color/shamrock_card_summary_color"
+                android:maxLines="10"
+                android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+    <include layout="@layout/preference_two_target_divider" />
+    <LinearLayout
+        android:id="@android:id/widget_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="end|center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="12dp" />
+</LinearLayout>
+"""
+    # Re-write ROUND2_FILES after our overrides (also done before anchor below).
+    for path, content in ROUND2_FILES.items():
+        if content is not None:
+            write_round2_file(path, content)
+
+    # Hide empty Bluetooth device settings slice card.
+    replace_source("packages/apps/Settings/src/com/android/settings/bluetooth/BluetoothDeviceDetailsFragment.java",
+        """        use(BlockingSlicePrefController.class).setSliceUri(sliceEnabled
+                ? featureProvider.getBluetoothDeviceSettingsUri(mCachedDevice.getDevice())
+                : null);""",
+        """        // Shamrock: device returns an empty slice card; keep it hidden.
+        use(BlockingSlicePrefController.class).setSliceUri(null);""",
+        "hide empty Bluetooth device slice")
+    # Ensure our SettingsLib layouts use standard ImageView and are rewritten.
+    for path, content in ROUND2_FILES.items():
+        if content is not None and "SettingsLib/res/layout" in path:
+            write_round2_file(path, content)
+
     # Search toolbar has no android navigation icon anymore.
     replace_source("packages/apps/Settings/src/com/android/settings/search/SearchFeatureProvider.java",
         """        final View navView = toolbar.getNavigationView();
@@ -2265,6 +2976,42 @@ import com.android.settings.core.SettingsBaseActivity;""",
         """            MyDeviceInfoFragment.class.getName(),
             MyDeviceInfoFragment.RomInfoFragment.class.getName(),""",
         "SettingsGateway RomInfo entry")
+
+    # Normalize PixelOS Hakkinda entries after legacy add blocks (idempotent).
+    top_path = os.path.join(ROOT, top_xml)
+    if os.path.isfile(top_path):
+        td = open(top_path, encoding="utf-8").read()
+        orig_td = td
+        td = re.sub(r'\n    <Preference\n        android:key="top_level_rom_about".*?</Preference>', '', td, flags=re.S)
+        anchor_match = re.search(
+                r'(    <Preference\n        android:key="top_level_about_device".*?/>\n)',
+                td, re.S)
+        if anchor_match:
+            pixel_row = "\n" + "\n".join([
+                '    <Preference',
+                '        android:key="top_level_rom_about"',
+                '        android:title="@string/shamrock_rom_title"',
+                '        android:summary="@string/shamrock_rom_summary"',
+                '        android:icon="@drawable/ic_homepage_notification"',
+                '        android:order="25">',
+                '        <intent',
+                '            android:action="android.intent.action.MAIN"',
+                '            android:targetPackage="com.android.settings"',
+                '            android:targetClass="com.android.settings.Settings$RomInfoActivity" />',
+                '    </Preference>',
+                '',
+            ])
+            td = td[:anchor_match.end(1)] + pixel_row + td[anchor_match.end(1):]
+        if td != orig_td:
+            open(top_path, "w", encoding="utf-8").write(td)
+            print("[shamrock-settings] normalized top-level PixelOS Hakkinda row", file=sys.stderr)
+    about_path = os.path.join(ROOT, about_xml)
+    if os.path.isfile(about_path):
+        ad = open(about_path, encoding="utf-8").read()
+        ad2 = re.sub(r'\n    <Preference\n        android:key="rom_info".*?</Preference>\n', '\n', ad, flags=re.S)
+        if ad2 != ad:
+            open(about_path, "w", encoding="utf-8").write(ad2)
+            print("[shamrock-settings] removed PixelOS Hakkinda from About phone", file=sys.stderr)
 
 def apply_expressive_ui():
     base = os.path.join(ROOT, "packages/apps/Settings/res")
