@@ -679,6 +679,14 @@ def patch_adapter():
         if old_cond in data:
             data = data.replace(old_cond, new_cond, 1)
             changed = True
+        old_ge = """                || "tether_settings".equals(key)
+                || "top_level_connected_devices".equals(key)"""
+        new_ge = """                || "tether_settings".equals(key)
+                || "media_controls_summary".equals(key)
+                || "top_level_connected_devices".equals(key)"""
+        if old_ge in data:
+            data = data.replace(old_ge, new_ge, 1)
+            changed = True
         if "// Shamrock hide empty icon space" not in data:
             a = """        if (!isShamrockCardItem(position)) return;
         final View v = holder.itemView;
@@ -2047,6 +2055,7 @@ def apply_poco_round2():
         String key = p != null ? p.getKey() : null;
         return isShamrockStandaloneCard(p)
                 || "tether_settings".equals(key)
+                || "media_controls_summary".equals(key)
                 || "top_level_connected_devices".equals(key)
                 || "top_level_sound".equals(key)
                 || "top_level_accounts".equals(key)
