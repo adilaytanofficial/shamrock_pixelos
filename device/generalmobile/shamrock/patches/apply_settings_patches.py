@@ -2990,6 +2990,66 @@ import com.android.settings.core.SettingsBaseActivity;""",
         android:order="1000">""",
         "label app notifications advanced category")
 
+    # VideoPreference: avoid synchronous MediaPlayer creation on main thread (Settings ANR);
+    # keep static preview illustration for MP4 gesture/animation headers.
+    video_pref = "packages/apps/Settings/src/com/android/settings/widget/VideoPreference.java"
+    replace_source(video_pref,
+        """            if (mAnimationController != null && mAnimationController.getDuration() > 0) {
+                setVisible(true);
+                setLayoutResource(R.layout.video_preference);
+                mAnimationAvailable = true;
+                updateAspectRatio();
+            } else {
+                setVisible(false);
+            }""",
+        """            if (mAnimationController != null && mAnimationController.getDuration() > 0) {
+                setVisible(true);
+                setLayoutResource(R.layout.video_preference);
+                mAnimationAvailable = true;
+                updateAspectRatio();
+            } else if (mPreviewId != 0) {
+                // Shamrock: show static preview instead of blocking UI with MediaPlayer
+                setVisible(true);
+                setLayoutResource(R.layout.video_preference);
+                mAnimationAvailable = true;
+                final android.graphics.drawable.Drawable preview =
+                        mContext.getDrawable(mPreviewId);
+                if (preview != null && preview.getIntrinsicHeight() > 0) {
+                    mAspectRatio = preview.getIntrinsicWidth()
+                            / (float) preview.getIntrinsicHeight();
+                }
+            } else {
+                setVisible(false);
+            }""",
+        "VideoPreference static preview fallback")
+    replace_source(video_pref,
+        """        if (mAnimationController != null) {
+            mAnimationController.attachView(mVideo, mPreviewImage, mPlayButton);
+        }
+    }""",
+        """        if (mAnimationController != null) {
+            mAnimationController.attachView(mVideo, mPreviewImage, mPlayButton);
+        } else {
+            mVideo.setVisibility(View.GONE);
+            mPreviewImage.setVisibility(View.VISIBLE);
+            mPlayButton.setVisibility(View.GONE);
+        }
+    }""",
+        "VideoPreference show preview view")
+    replace_source(video_pref,
+        """        if (mAnimationId != 0) {
+            mAnimationController = new MediaAnimationController(mContext, mAnimationId);
+            if (mVideo != null) {
+                mAnimationController.attachView(mVideo, mPreviewImage, mPlayButton);
+            }
+        }""",
+        """        if (mAnimationId != 0) {
+            // Shamrock: avoid synchronous MediaPlayer binder call that ANRs Settings;
+            // fall back to the static preview drawable.
+            return;
+        }""",
+        "VideoPreference avoid MediaPlayer ANR")
+
     # Normalize PixelOS Hakkinda entries after legacy add blocks (idempotent).
     top_path = os.path.join(ROOT, top_xml)
     if os.path.isfile(top_path):
@@ -3026,7 +3086,24 @@ import com.android.settings.core.SettingsBaseActivity;""",
             open(about_path, "w", encoding="utf-8").write(ad2)
             print("[shamrock-settings] removed PixelOS Hakkinda from About phone", file=sys.stderr)
 
+def install_video_previews():
+    base = os.path.join(ROOT, "device/generalmobile/shamrock/patches/settings_assets/previews")
+    dst = os.path.join(ROOT, "packages/apps/Settings/res/drawable-nodpi")
+    if not os.path.isdir(base) or not os.path.isdir(dst):
+        return
+    for name in os.listdir(base):
+        if not name.endswith(".png"):
+            continue
+        src = os.path.join(base, name)
+        target = os.path.join(dst, name[:-4])
+        data = open(src, "rb").read()
+        if not os.path.isfile(target) or open(target, "rb").read() != data:
+            open(target, "wb").write(data)
+            print(f"[shamrock-settings] installed static preview {name[:-4]}", file=sys.stderr)
+
+
 def apply_expressive_ui():
+    install_video_previews()
     base = os.path.join(ROOT, "packages/apps/Settings/res")
     if not os.path.isdir(base):
         print("[shamrock-settings] ERROR: Settings res directory missing", file=sys.stderr)
