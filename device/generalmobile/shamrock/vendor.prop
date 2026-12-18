@@ -64,6 +64,8 @@ debug.sf.hw=1
 # of forcing GPU composition. Codec2 stays enabled: its software H.264
 # encoder supports screen (surface) input, unlike the OMX soft encoder.
 debug.stagefright.ccodec=1
+# Legacy gralloc mapper lookup can delay first decoder start past CCodec's default 5s timeout.
+debug.stagefright.ccodec_timeout_mult=5
 debug.sf.use_phase_offsets_as_durations=1
 persist.demo.hdmirotationlock=false
 ro.hardware.egl=adreno

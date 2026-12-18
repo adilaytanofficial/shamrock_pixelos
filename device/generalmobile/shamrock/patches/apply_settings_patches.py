@@ -3057,6 +3057,15 @@ import com.android.settings.core.SettingsBaseActivity;""",
             }
         }""",
         "VideoPreference async animation controller")
+    replace_source(video_pref,
+        """    private void initAnimationController() {
+        if (mVectorAnimationId != 0) {""",
+        """    private void initAnimationController() {
+        if (mAnimationController != null) {
+            return;
+        }
+        if (mVectorAnimationId != 0) {""",
+        "VideoPreference avoid duplicate animation controllers")
 
     # Normalize PixelOS Hakkinda entries after legacy add blocks (idempotent).
     top_path = os.path.join(ROOT, top_xml)
@@ -3110,8 +3119,26 @@ def install_video_previews():
             print(f"[shamrock-settings] installed static preview {name[:-4]}", file=sys.stderr)
 
 
+def install_video_loops():
+    base = os.path.join(ROOT, "device/generalmobile/shamrock/patches/settings_assets")
+    targets = {
+        "gesture_prevent_ringing_loop.mp4":
+            "vendor/aosp/overlay-pixel/common/packages/apps/Settings/res/raw/gesture_prevent_ringing.mp4",
+    }
+    for name, rel in targets.items():
+        src = os.path.join(base, name)
+        target = os.path.join(ROOT, rel)
+        if not os.path.isfile(src) or not os.path.isdir(os.path.dirname(target)):
+            continue
+        data = open(src, "rb").read()
+        if not os.path.isfile(target) or open(target, "rb").read() != data:
+            open(target, "wb").write(data)
+            print(f"[shamrock-settings] installed seamless video loop {name}", file=sys.stderr)
+
+
 def apply_expressive_ui():
     install_video_previews()
+    install_video_loops()
     base = os.path.join(ROOT, "packages/apps/Settings/res")
     if not os.path.isdir(base):
         print("[shamrock-settings] ERROR: Settings res directory missing", file=sys.stderr)

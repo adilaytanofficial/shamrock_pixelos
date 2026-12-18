@@ -43,6 +43,7 @@ class MediaAnimationController implements VideoPreference.AnimationController {
     private boolean mReleased;
     private boolean mPlaying;
     private boolean mVideoReady;
+    private boolean mFrameRendered;
     private int mVideoWidth;
     private int mVideoHeight;
     private int mDuration;
@@ -73,6 +74,21 @@ class MediaAnimationController implements VideoPreference.AnimationController {
             mp = new MediaPlayer();
             mp.setDataSource(mContext, videoPath);
             mp.setLooping(true);
+            mp.setOnInfoListener((mediaPlayer, what, extra) -> {
+                if (what == MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START) {
+                    mMainHandler.post(this::onPlaybackStarted);
+                }
+                return false;
+            });
+            mp.setOnErrorListener((mediaPlayer, what, extra) -> {
+                synchronized (mLock) {
+                    mPlaying = false;
+                    mVideoReady = false;
+                    mFrameRendered = false;
+                }
+                mMainHandler.post(this::onPlaybackError);
+                return true;
+            });
             mp.prepare();
             boolean released;
             synchronized (mLock) {
@@ -149,7 +165,6 @@ class MediaAnimationController implements VideoPreference.AnimationController {
     }
 
     private void startLocked() {
-        boolean started = false;
         synchronized (mLock) {
             if (!mReleased && mMediaPlayer != null && mVideoReady && mSurface != null) {
                 try {
@@ -157,13 +172,9 @@ class MediaAnimationController implements VideoPreference.AnimationController {
                         mMediaPlayer.start();
                         mPlaying = true;
                     }
-                    started = true;
                 } catch (Exception ignored) {
                 }
             }
-        }
-        if (started) {
-            mMainHandler.post(this::onPlaybackStarted);
         }
     }
 
@@ -174,6 +185,7 @@ class MediaAnimationController implements VideoPreference.AnimationController {
                 try {
                     mMediaPlayer.pause();
                     mPlaying = false;
+                    mFrameRendered = false;
                     paused = true;
                 } catch (Exception ignored) {
                 }
@@ -189,9 +201,25 @@ class MediaAnimationController implements VideoPreference.AnimationController {
             if (mReleased) {
                 return;
             }
+            mFrameRendered = true;
         }
         if (mPreview != null) {
             mPreview.setVisibility(View.GONE);
+        }
+        if (mPlayButton != null) {
+            mPlayButton.setVisibility(View.GONE);
+        }
+    }
+
+    private void onPlaybackError() {
+        synchronized (mLock) {
+            if (mReleased) {
+                return;
+            }
+            mFrameRendered = false;
+        }
+        if (mPreview != null) {
+            mPreview.setVisibility(View.VISIBLE);
         }
         if (mPlayButton != null) {
             mPlayButton.setVisibility(View.GONE);
@@ -213,7 +241,6 @@ class MediaAnimationController implements VideoPreference.AnimationController {
     }
 
     private void applySurfaceAndStartLocked() {
-        boolean started = false;
         synchronized (mLock) {
             if (mReleased || mMediaPlayer == null) {
                 return;
@@ -239,13 +266,9 @@ class MediaAnimationController implements VideoPreference.AnimationController {
                         mMediaPlayer.start();
                         mPlaying = true;
                     }
-                    started = true;
                 } catch (Exception ignored) {
                 }
             }
-        }
-        if (started) {
-            mMainHandler.post(this::onPlaybackStarted);
         }
     }
 
@@ -254,12 +277,12 @@ class MediaAnimationController implements VideoPreference.AnimationController {
         mVideo = video;
         mPreview = preview;
         mPlayButton = playButton;
-        final boolean playingNow;
+        final boolean frameRendered;
         synchronized (mLock) {
-            playingNow = mPlaying;
+            frameRendered = mFrameRendered;
         }
         if (preview != null) {
-            preview.setVisibility(playingNow ? View.GONE : View.VISIBLE);
+            preview.setVisibility(frameRendered ? View.GONE : View.VISIBLE);
             preview.setOnClickListener(v -> togglePlayback());
         }
         if (playButton != null) {
@@ -282,6 +305,7 @@ class MediaAnimationController implements VideoPreference.AnimationController {
                 public boolean onSurfaceTextureDestroyed(SurfaceTexture st) {
                     synchronized (mLock) {
                         mPendingSurfaceTexture = null;
+                        mFrameRendered = false;
                         if (mSurface != null) {
                             try {
                                 mSurface.release();
@@ -290,11 +314,7 @@ class MediaAnimationController implements VideoPreference.AnimationController {
                             mSurface = null;
                         }
                     }
-                    final boolean playingNow;
-                    synchronized (mLock) {
-                        playingNow = mPlaying;
-                    }
-                    if (preview != null && !playingNow) {
+                    if (preview != null) {
                         preview.setVisibility(View.VISIBLE);
                     }
                     return true;
@@ -302,6 +322,14 @@ class MediaAnimationController implements VideoPreference.AnimationController {
 
                 @Override
                 public void onSurfaceTextureUpdated(SurfaceTexture st) {
+                    boolean showFirstFrame;
+                    synchronized (mLock) {
+                        showFirstFrame = mPlaying && mVideoReady && !mFrameRendered
+                                && !mReleased;
+                    }
+                    if (showFirstFrame) {
+                        mMainHandler.post(MediaAnimationController.this::onPlaybackStarted);
+                    }
                 }
             });
             if (video.isAvailable() && video.getSurfaceTexture() != null) {
@@ -353,6 +381,7 @@ class MediaAnimationController implements VideoPreference.AnimationController {
                 mMediaPlayer = null;
                 mPlaying = false;
                 mVideoReady = false;
+                mFrameRendered = false;
                 surface = mSurface;
                 mSurface = null;
                 mPendingSurfaceTexture = null;
