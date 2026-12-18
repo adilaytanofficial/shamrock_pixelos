@@ -6,6 +6,7 @@ $(shell python3 $(LOCAL_PATH)/patches/apply_framework_patches.py)
 # Remove the Settings homepage suggestion/contextual card area (item 12)
 $(shell python3 $(LOCAL_PATH)/patches/apply_settings_patches.py)
 $(shell python3 $(LOCAL_PATH)/patches/apply_audio_patches.py)
+$(shell python3 $(LOCAL_PATH)/patches/apply_external_apps_patches.py)
 # Android 17 variable Roboto system fonts
 $(shell python3 $(LOCAL_PATH)/patches/apply_font_patches.py)
 $(shell python3 $(LOCAL_PATH)/patches/apply_android17_patches.py)
