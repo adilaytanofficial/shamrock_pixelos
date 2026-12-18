@@ -3304,6 +3304,21 @@ def main():
     else:
         print("[shamrock-settings] Sound settings Dolby preference already present",
               file=sys.stderr)
+    if 'android:key="sound_advanced_section"' not in sound:
+        adv_anchor = '''    <Preference
+        android:key="gesture_prevent_ringing_sound"'''
+        adv_cat = """    <PreferenceCategory
+        android:key="sound_advanced_section"
+        android:title="@string/advanced_section_header"
+        android:order="-108" />
+
+"""
+        if adv_anchor in sound:
+            sound = sound.replace(adv_anchor, adv_cat + adv_anchor, 1)
+            with open(sound_path, "w", encoding="utf-8") as f:
+                f.write(sound)
+            print("[shamrock-settings] added Gelişmiş section header to Sound advanced group",
+                  file=sys.stderr)
     header_path = os.path.join(ROOT, APP_HEADER_CONTROLLER)
     if not os.path.isfile(header_path):
         print(f"[shamrock-settings] ERROR: missing {APP_HEADER_CONTROLLER}", file=sys.stderr)
