@@ -40,8 +40,10 @@ BACK_CIRCLE = """<?xml version="1.0" encoding="utf-8"?>
     android:viewportHeight="40">
     <path android:fillColor="#FF353535"
         android:pathData="M20,2A18,18 0,1 1,2 20,18 18,0 0,1 20,2z" />
-    <path android:fillColor="#FFE2E2E2"
-        android:pathData="M23.2,11.8L21.4,10 11.4,20l10,10 1.8,-1.8L15,20z" />
+    <group android:translateX="5" android:translateY="5" android:scaleX="1.25" android:scaleY="1.25">
+        <path android:fillColor="#FFE2E2E2"
+            android:pathData="M20,11H7.83l5.59,-5.59L12,4l-8,8 8,8 1.41,-1.41L7.83,13H20v-2z" />
+    </group>
 </vector>
 """
 
@@ -144,6 +146,71 @@ CATEGORY_ROW = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 
+EMERGENCY_CARD_BG = """<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FF393939" />
+    <corners android:radius="28dp" />
+</shape>
+"""
+
+EMERGENCY_FOOTER_CARD = """<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="24dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/emergency_card_bg"
+        android:orientation="horizontal"
+        android:gravity="top"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+        <ImageView
+            android:id="@android:id/icon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginEnd="12dp"
+            android:scaleType="centerInside"
+            android:importantForAccessibility="no" />
+        <com.android.settingslib.widget.LinkTextView
+            android:id="@android:id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp"
+            android:maxLines="10"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:textColor="#FFC6C6C6"
+            android:ellipsize="marquee" />
+    </LinearLayout>
+</FrameLayout>
+"""
+
+EMERGENCY_COLORS = """<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="emergency_primary_dark">#FF1F1F1F</color>
+    <color name="emergency_primary">#FF1F1F1F</color>
+    <color name="emergency_contacts_text_color">#FFE2E2E2</color>
+    <color name="emergency_accent">#FF8AB4F8</color>
+    <color name="emergency_owner_text_color">#FFE2E2E2</color>
+    <color name="tab_text_color">#FFE2E2E2</color>
+    <color name="white_with_alpha">#B3E2E2E2</color>
+    <color name="hint_text_color">#66C6C6C6</color>
+    <color name="primary_dark_color">#FF1F1F1F</color>
+    <color name="accent_color_light">#FF8AB4F8</color>
+    <color name="accent_color_dark">#FF8AB4F8</color>
+</resources>
+"""
+
+
 def patch_emergency_extras():
     styles = f"{EMERGENCY}/values/styles.xml"
     replace(styles,
@@ -187,6 +254,99 @@ def patch_emergency():
     write(f"{EMERGENCY}/drawable/view_contact_divider.xml", CARD_BG)
     write(f"{EMERGENCY}/drawable/ic_local_hospital_24dp.xml", BACK_CIRCLE)
     write(f"{EMERGENCY}/layout/preference_category_material_settings.xml", CATEGORY_ROW)
+    write(f"{EMERGENCY}/values/colors.xml", EMERGENCY_COLORS)
+    write(f"{EMERGENCY}/drawable/emergency_card_bg.xml", EMERGENCY_CARD_BG)
+    write(f"{EMERGENCY}/layout/preference_footer_card.xml", EMERGENCY_FOOTER_CARD)
+    styles = f"{EMERGENCY}/values/styles.xml"
+    replace(styles,
+        """    <style name="FooterPreference" parent="PreferenceTheme">
+        <item name="android:layout">@layout/preference_footer</item>
+        <item name="allowDividerAbove">true</item>
+    </style>""",
+        """    <style name="FooterPreference" parent="PreferenceTheme">
+        <item name="android:layout">@layout/preference_footer_card</item>
+        <item name="allowDividerAbove">true</item>
+    </style>""",
+        "EmergencyInfo footer info card layout")
+    replace(styles,
+        """    <style name="AppThemeEmergency" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:preferenceCategoryStyle">@style/AppTheme.PreferenceCategoryStyle</item>
+        <item name="colorPrimaryDark">@color/emergency_primary_dark</item>
+        <item name="colorPrimary">@color/emergency_primary</item>
+        <item name="textColorActionBar">@color/tab_text_color</item>
+        <item name="tabIndicatorColor">@color/emergency_accent</item>
+        <item name="preferenceTheme">@style/PreferenceTheme</item>
+    </style>""",
+        """    <style name="AppThemeEmergency" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#FF1F1F1F</item>
+        <item name="android:colorBackground">#FF1F1F1F</item>
+        <item name="android:statusBarColor">#FF1F1F1F</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:textColorPrimary">#FFE2E2E2</item>
+        <item name="android:textColorSecondary">#FFC6C6C6</item>
+        <item name="android:colorAccent">#FF8AB4F8</item>
+        <item name="android:preferenceCategoryStyle">@style/AppTheme.PreferenceCategoryStyle</item>
+        <item name="colorPrimaryDark">#FF1F1F1F</item>
+        <item name="colorPrimary">#FF1F1F1F</item>
+        <item name="colorAccent">#FF8AB4F8</item>
+        <item name="textColorActionBar">#FFE2E2E2</item>
+        <item name="tabIndicatorColor">#FF8AB4F8</item>
+        <item name="preferenceTheme">@style/PreferenceTheme</item>
+    </style>""",
+        "EmergencyInfo dark view theme")
+    # Emergency edit screens: no list divider lines under add-info/add-contact rows.
+    for frag, label in (
+            ("packages/apps/EmergencyInfo/src/com/android/emergency/edit/EditInfoFragment.java",
+             "EditInfoFragment"),
+            ("packages/apps/EmergencyInfo/src/com/android/emergency/edit/EditMedicalInfoFragment.java",
+             "EditMedicalInfoFragment")):
+        old_cls = f"public class {label} extends PreferenceFragment {{"
+        new_cls = f"""public class {label} extends PreferenceFragment {{
+    @Override
+    public android.view.View onCreateView(android.view.LayoutInflater inflater,
+            android.view.ViewGroup container, android.os.Bundle savedInstanceState) {{
+        android.view.View view = super.onCreateView(inflater, container, savedInstanceState);
+        setDivider(null);
+        return view;
+    }}
+"""
+        replace(frag, old_cls, new_cls, f"{label} hide preference dividers")
+    # View info: Poco circular back button navigation.
+    replace("packages/apps/EmergencyInfo/src/com/android/emergency/view/ViewInfoActivity.java",
+        """        setActionBar(toolbar);
+        getActionBar().setDisplayHomeAsUpEnabled(true);""",
+        """        setActionBar(toolbar);
+        getActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setNavigationIcon(getResources().getDrawable(R.drawable.ic_local_hospital_24dp));
+        toolbar.setNavigationOnClickListener(v -> onBackPressed());""",
+        "EmergencyInfo view info circular back button")
+    # View info: no-info message as a Poco card.
+    replace("packages/apps/EmergencyInfo/res/layout/view_activity_layout.xml",
+        """        <LinearLayout
+            android:id="@+id/no_info"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="72dp"
+            android:layout_marginBottom="48dp"
+            android:layout_marginEnd="104dp"
+            android:layout_marginStart="72dp"
+            android:orientation="vertical">""",
+        """        <LinearLayout
+            android:id="@+id/no_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/emergency_card_bg"
+            android:orientation="vertical"
+            android:padding="24dp">""",
+        "EmergencyInfo view no-info card")
+    replace("packages/apps/EmergencyInfo/res/layout/custom_action_bar.xml",
+        '''    android:popupTheme="@style/ThemeOverlay.AppCompat.Light"''',
+        '''    android:popupTheme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"''',
+        "EmergencyInfo dark toolbar popup")
     styles = f"{EMERGENCY}/values/styles.xml"
     replace(styles,
         """    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.Settings">
@@ -462,6 +622,15 @@ def patch_bluetooth_extras():
         """        if (emptyView != null) {
             android.widget.TextView message = emptyView.findViewById(R.id.empty_message);
             if (message != null) {
+                message.setBackground(null);
+            }
+        }
+        mListView.setEmptyView(emptyView);""",
+        "Bluetooth transfer flat empty message")
+    replace(history,
+        """        if (emptyView != null) {
+            android.widget.TextView message = emptyView.findViewById(R.id.empty_message);
+            if (message != null) {
                 GradientDrawable emptyBg = new GradientDrawable();
                 emptyBg.setShape(GradientDrawable.RECTANGLE);
                 emptyBg.setColor(0xFF393939);
@@ -470,7 +639,14 @@ def patch_bluetooth_extras():
             }
         }
         mListView.setEmptyView(emptyView);""",
-        "Bluetooth transfer centered empty card")
+        """        if (emptyView != null) {
+            android.widget.TextView message = emptyView.findViewById(R.id.empty_message);
+            if (message != null) {
+                message.setBackground(null);
+            }
+        }
+        mListView.setEmptyView(emptyView);""",
+        "Bluetooth transfer remove old empty card")
     replace(history,
         """        switch (item.getItemId()) {
             case R.id.transfer_menu_clear_all:""",

@@ -2206,13 +2206,8 @@ def apply_poco_round2():
                 result.value, result.units);""",
         """        final Formatter.BytesResult result = Formatter.formatBytes(context.getResources(),
                 usedBytes, 0);
-        final android.text.SpannableString text =
-                new android.text.SpannableString(result.value + " " + result.units);
-        text.setSpan(new android.text.style.RelativeSizeSpan(0.55f),
-                result.value.length(), text.length(),
-                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        return text;""",
-        "storage summary smaller GB unit")
+        return result.value + " " + result.units;""",
+        "storage summary plain unit text")
 
     # 7) Languages & input: move Pointer speed and TTS into Tools card.
     lang_xml = "packages/apps/Settings/res/xml/language_and_input.xml"
@@ -3267,6 +3262,204 @@ def apply_expressive_ui():
     return True
 
 
+
+def apply_round4_fixes():
+    # --- Advanced ExpandButton groups: label when >1 hidden items, inline when 1 hidden item ---
+    adapter_path = os.path.join(ROOT, ADAPTER_JAVA)
+    if os.path.isfile(adapter_path):
+        data = open(adapter_path, encoding="utf-8").read()
+        old_ctor = """    public HighlightablePreferenceGroupAdapter(PreferenceGroup preferenceGroup, String key,
+            boolean highlightRequested) {
+        super(preferenceGroup);"""
+        new_ctor = """    public HighlightablePreferenceGroupAdapter(PreferenceGroup preferenceGroup, String key,
+            boolean highlightRequested) {
+        super(prepareShamrockExpandGroups(preferenceGroup));"""
+        if old_ctor in data:
+            data = data.replace(old_ctor, new_ctor, 1)
+        if "private static PreferenceGroup prepareShamrockExpandGroups" not in data:
+            anchor = "    public HighlightablePreferenceGroupAdapter(PreferenceGroup preferenceGroup, String key,"
+            helper = """    private static int shamrockVisibleLeafCount(PreferenceGroup group) {
+        int count = 0;
+        final int n = group.getPreferenceCount();
+        for (int i = 0; i < n; i++) {
+            final Preference p = group.getPreference(i);
+            if (!p.isVisible()) continue;
+            if (p instanceof PreferenceGroup) {
+                count += shamrockVisibleLeafCount((PreferenceGroup) p);
+            } else {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private static PreferenceGroup prepareShamrockExpandGroups(PreferenceGroup group) {
+        if (group == null) return null;
+        if (group.getInitialExpandedChildrenCount() != Integer.MAX_VALUE) {
+            final int initial = group.getInitialExpandedChildrenCount();
+            final int leafCount = shamrockVisibleLeafCount(group);
+            if (leafCount > initial) {
+                final int hiddenCount = leafCount - initial;
+                if (hiddenCount == 1) {
+                    // Single hidden item: keep it inline in the list above, no ExpandButton.
+                    group.setInitialExpandedChildrenCount(Integer.MAX_VALUE);
+                } else {
+                    shamrockInsertAdvancedHeader(group, initial, group.getContext());
+                }
+            }
+        }
+        final int n = group.getPreferenceCount();
+        for (int i = 0; i < n; i++) {
+            final Preference p = group.getPreference(i);
+            if (p instanceof PreferenceGroup) {
+                prepareShamrockExpandGroups((PreferenceGroup) p);
+            }
+        }
+        return group;
+    }
+
+    private static void shamrockInsertAdvancedHeader(PreferenceGroup group, int initial,
+            Context context) {
+        int shownLeaves = 0;
+        final int n = group.getPreferenceCount();
+        for (int i = 0; i < n; i++) {
+            final Preference child = group.getPreference(i);
+            if (!child.isVisible()) continue;
+            if (child instanceof PreferenceGroup) {
+                final PreferenceGroup pg = (PreferenceGroup) child;
+                final int innerLeaves = shamrockVisibleLeafCount(pg);
+                if (shownLeaves + innerLeaves <= initial) {
+                    shownLeaves += innerLeaves;
+                    continue;
+                }
+                if (shownLeaves < initial) {
+                    shamrockInsertAdvancedHeader(pg, initial - shownLeaves, context);
+                    return;
+                }
+                shamrockInsertAdvancedHeaderBefore(group, child, context);
+                return;
+            }
+            if (shownLeaves < initial) {
+                shownLeaves++;
+                continue;
+            }
+            shamrockInsertAdvancedHeaderBefore(group, child, context);
+            return;
+        }
+    }
+
+    private static void shamrockInsertAdvancedHeaderBefore(PreferenceGroup group,
+            Preference before, Context context) {
+        final int n = group.getPreferenceCount();
+        int childIndex = -1;
+        for (int i = 0; i < n; i++) {
+            if (group.getPreference(i) == before) {
+                childIndex = i;
+                break;
+            }
+        }
+        if (childIndex < 0) return;
+        final String suffix = group.getKey() != null ? group.getKey()
+                : Integer.toHexString(System.identityHashCode(group));
+        final String headerKey = "shamrock_advanced_section_" + suffix;
+        for (int i = 0; i < n; i++) {
+            final Preference p = group.getPreference(i);
+            if (p != null && headerKey.equals(p.getKey())) {
+                return;
+            }
+        }
+        int prevMax = Integer.MIN_VALUE;
+        for (int i = 0; i < childIndex; i++) {
+            final Preference p = group.getPreference(i);
+            if (p.getOrder() > prevMax) prevMax = p.getOrder();
+        }
+        final int baseOrder = before.getOrder();
+        final int headerOrder;
+        final int delta;
+        if (prevMax >= baseOrder) {
+            headerOrder = prevMax + 1;
+            delta = headerOrder - baseOrder + 1;
+        } else {
+            headerOrder = baseOrder;
+            delta = 1;
+        }
+        for (int i = childIndex; i < n; i++) {
+            final Preference p = group.getPreference(i);
+            p.setOrder(p.getOrder() + delta);
+        }
+        final PreferenceCategory header = new PreferenceCategory(context);
+        header.setKey(headerKey);
+        header.setTitle(R.string.advanced_section_header);
+        header.setOrder(headerOrder);
+        group.addPreference(header);
+    }
+
+"""
+            if anchor in data:
+                data = data.replace(anchor, helper + anchor, 1)
+        # TTS row in Accessibility keeps the icon column so it aligns under TalkBack.
+        old_tts = """        final boolean shamForceHideIcon = shamItem != null
+                && (shamItem.getIcon() == null || "live_caption".equals(shamItem.getKey()));
+        if ((shamHideIcon || shamForceHideIcon) && iconView != null) {"""
+        new_tts = """        final boolean shamForceHideIcon = shamItem != null
+                && (shamItem.getIcon() == null || "live_caption".equals(shamItem.getKey()));
+        final boolean shamKeepIconSlot = shamItem != null
+                && "tts_settings_preference".equals(shamItem.getKey());
+        if (shamKeepIconSlot && iconView != null) {
+            iconView.setVisibility(View.VISIBLE);
+            final int keepFrameId = context.getResources().getIdentifier(
+                    "icon_frame", "id", context.getPackageName());
+            if (keepFrameId != 0) {
+                final View keepFrame = v.findViewById(keepFrameId);
+                if (keepFrame != null && keepFrame != iconView) {
+                    keepFrame.setVisibility(View.VISIBLE);
+                }
+            }
+            final android.view.ViewParent keepParent = iconView.getParent();
+            if (keepParent instanceof ViewGroup && keepParent != v) {
+                ((View) keepParent).setVisibility(View.VISIBLE);
+            }
+        }
+        if ((shamHideIcon || shamForceHideIcon) && !shamKeepIconSlot && iconView != null) {"""
+        if old_tts in data:
+            data = data.replace(old_tts, new_tts, 1)
+        open(adapter_path, "w", encoding="utf-8").write(data)
+
+    # Storage summary: GB same font/size as the number (plain text, no smaller span).
+    storage_ctrl = "packages/apps/Settings/src/com/android/settings/deviceinfo/storage/StorageSummaryDonutPreferenceController.java"
+    replace_source(storage_ctrl,
+        """        final android.text.SpannableString text =
+                new android.text.SpannableString(result.value + " " + result.units);
+        text.setSpan(new android.text.style.RelativeSizeSpan(0.55f),
+                result.value.length(), text.length(),
+                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return text;""",
+        """        return result.value + " " + result.units;""",
+        "storage summary plain GB unit")
+
+    # Wi-Fi pinned progress header: hide the whole header (root + background + animation),
+    # so no black 3dp line remains when Wi-Fi is off or scanning finished.
+    for wifi_file in ("packages/apps/Settings/src/com/android/settings/wifi/WifiSettings.java",
+                      "packages/apps/Settings/src/com/android/settings/wifi/WifiSettings2.java"):
+        replace_source(wifi_file,
+            """            mProgressHeader = setPinnedHeaderView(R.layout.progress_header)
+                    .findViewById(R.id.progress_bar_animation);""",
+            """            mProgressHeader = setPinnedHeaderView(R.layout.progress_header);""",
+            "wifi progress header root view")
+        replace_source(wifi_file,
+            """    protected void setProgressBarVisible(boolean visible) {
+        if (mProgressHeader != null) {
+            mProgressHeader.setVisibility(visible ? View.VISIBLE : View.GONE);
+        }
+    }""",
+            """    protected void setProgressBarVisible(boolean visible) {
+        if (mProgressHeader != null) {
+            mProgressHeader.setVisibility(visible ? View.VISIBLE : View.GONE);
+        }
+    }""",
+            "wifi progress header toggle")
+
+
 def main():
     path = os.path.join(ROOT, SETTINGS_HOMEPAGE)
     if not os.path.isfile(path):
@@ -3304,21 +3497,6 @@ def main():
     else:
         print("[shamrock-settings] Sound settings Dolby preference already present",
               file=sys.stderr)
-    if 'android:key="sound_advanced_section"' not in sound:
-        adv_anchor = '''    <Preference
-        android:key="gesture_prevent_ringing_sound"'''
-        adv_cat = """    <PreferenceCategory
-        android:key="sound_advanced_section"
-        android:title="@string/advanced_section_header"
-        android:order="-108" />
-
-"""
-        if adv_anchor in sound:
-            sound = sound.replace(adv_anchor, adv_cat + adv_anchor, 1)
-            with open(sound_path, "w", encoding="utf-8") as f:
-                f.write(sound)
-            print("[shamrock-settings] added Gelişmiş section header to Sound advanced group",
-                  file=sys.stderr)
     header_path = os.path.join(ROOT, APP_HEADER_CONTROLLER)
     if not os.path.isfile(header_path):
         print(f"[shamrock-settings] ERROR: missing {APP_HEADER_CONTROLLER}", file=sys.stderr)
@@ -3340,6 +3518,7 @@ def main():
     if not apply_expressive_ui():
         return 1
     apply_poco_round2()
+    apply_round4_fixes()
     return 0
 
 
