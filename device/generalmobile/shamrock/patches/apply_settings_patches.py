@@ -2978,6 +2978,18 @@ import com.android.settings.core.SettingsBaseActivity;""",
             MyDeviceInfoFragment.RomInfoFragment.class.getName(),""",
         "SettingsGateway RomInfo entry")
 
+    # App notifications: show Advanced as a labeled category with its rows directly visible.
+    replace_source("packages/apps/Settings/res/xml/app_notification_settings.xml",
+        """    <PreferenceCategory
+        android:key="app_advanced"
+        android:order="1000"
+        settings:initialExpandedChildrenCount="0">""",
+        """    <PreferenceCategory
+        android:key="app_advanced"
+        android:title="@string/advanced_section_header"
+        android:order="1000">""",
+        "label app notifications advanced category")
+
     # Normalize PixelOS Hakkinda entries after legacy add blocks (idempotent).
     top_path = os.path.join(ROOT, top_xml)
     if os.path.isfile(top_path):
