@@ -2046,6 +2046,7 @@ def apply_poco_round2():
         Preference p = getItem(position);
         String key = p != null ? p.getKey() : null;
         return isShamrockStandaloneCard(p)
+                || "tether_settings".equals(key)
                 || "top_level_connected_devices".equals(key)
                 || "top_level_sound".equals(key)
                 || "top_level_accounts".equals(key)
