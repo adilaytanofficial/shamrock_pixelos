@@ -2339,8 +2339,8 @@ def apply_poco_round2():
         "adapter treat NBSP summary as empty")
     # SwitchBar text needs 16dp inset card + 16dp internal padding.
     replace_source("packages/apps/Settings/res/values/dimens.xml",
-        """<dimen name="switchbar_subsettings_margin_start">32dp</dimen>""",
         """<dimen name="switchbar_subsettings_margin_start">16dp</dimen>""",
+        """<dimen name="switchbar_subsettings_margin_start">32dp</dimen>""",
         "switchbar text start margin aligned inside card")
     # ExpandButton rows (Advanced) are standalone rounded cards.
     replace_source(ADAPTER_JAVA,
