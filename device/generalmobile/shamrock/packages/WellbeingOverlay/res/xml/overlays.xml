@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Wellbeing's resource names are obfuscated, so targets are numbers (idmap2 "id:" patch).
-     7f0d015d / 7f0d015e are the two icon+title+description row layouts. -->
+     The drawables replaced are one plain shape (41b) and three used only by Android 13+ files. -->
 <overlay>
-    <!-- card background: replaces a plain rounded shape of the app, which the rows then use -->
     <item target="id:7f08041b" value="@drawable/card" />
+    <item target="id:7f080477" value="@drawable/card_top" />
+    <item target="id:7f08047b" value="@drawable/card_bottom_left" />
+    <item target="id:7f08038f" value="@drawable/card_bottom_right" />
+    <item target="id:7f0d015c" value="@layout/section_header" />
     <item target="id:7f0d015d" value="@layout/row_card" />
     <item target="id:7f0d015e" value="@layout/row_card_2" />
-    <!-- title+summary row, switch row, section divider -->
     <item target="id:7f0d015f" value="@layout/row_plain" />
     <item target="id:7f0d014e" value="@layout/row_switch" />
     <item target="id:7f0d014f" value="@layout/row_gap" />
+    <item target="id:7f0d027f" value="@layout/usage_chart" />
+    <item target="id:7f0d0085" value="@layout/usage_counts" />
+    <!-- side padding of the counter row (24dp): 16dp so both halves of the card line up -->
+    <item target="id:7f0700c0" value="@dimen/counts_padding" />
 </overlay>

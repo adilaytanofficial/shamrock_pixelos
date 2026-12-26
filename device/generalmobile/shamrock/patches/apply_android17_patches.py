@@ -458,6 +458,18 @@ def patch_idmap_id_targets():
         open(h, "w").write(t)
         print("[shamrock-a17] patched idmap2 id targets", file=sys.stderr)
 
+def patch_qs_header_color():
+    """The strip behind the quick settings clock was hard-coded black; use the Settings surface."""
+    for name, old, new in (
+            ("res/layout/qs_panel.xml", 'android:background="#ff000000"', 'android:background="#ff1f1f1f"'),
+            ("res/drawable/qs_bg_gradient.xml", '"#ff000000"', '"#ff1f1f1f"'),
+            ("res/drawable/qs_bg_gradient.xml", '"#00000000"', '"#001f1f1f"')):
+        path = os.path.join(SYS, name)
+        data = open(path).read()
+        if old in data:
+            open(path, "w").write(data.replace(old, new))
+            print("[shamrock-a17] patched " + name, file=sys.stderr)
+
 def main():
     copy_assets()
     patch_wifi_icons()
@@ -470,6 +482,7 @@ def main():
     patch_color_fade()
     patch_hidl_get_service_sleep()
     patch_idmap_id_targets()
+    patch_qs_header_color()
     return 0
 
 if __name__ == "__main__":

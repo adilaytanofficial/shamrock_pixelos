@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:id="@*com.google.android.apps.wellbeing:id/unlock_count_widget" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"  android:orientation="vertical" android:gravity="center_horizontal" android:paddingTop="16dp" android:paddingBottom="16dp" android:background="@*com.google.android.apps.wellbeing:id/toolbar" android:focusable="true" android:clickable="true" android:visibility="invisible">
+        <TextView android:id="@*com.google.android.apps.wellbeing:id/unlock_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="34sp" android:textColor="#ffc6c6c6" android:fontFamily="google-sans" />
+        <TextView android:id="@*com.google.android.apps.wellbeing:id/unlock_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="#ffffffff" android:fontFamily="google-sans-text" />
+        <TextView android:id="@*com.google.android.apps.wellbeing:id/unlock_label_with_info_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="#ffffffff" android:fontFamily="google-sans-text" android:visibility="gone" android:drawablePadding="4dp" />
+    </LinearLayout>
+    <LinearLayout android:id="@*com.google.android.apps.wellbeing:id/notification_count_widget" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"  android:orientation="vertical" android:gravity="center_horizontal" android:paddingTop="16dp" android:paddingBottom="16dp" android:background="@*com.google.android.apps.wellbeing:id/settings_layout" android:focusable="true" android:clickable="true" android:visibility="invisible">
+        <TextView android:id="@*com.google.android.apps.wellbeing:id/notification_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="34sp" android:textColor="#ffc6c6c6" android:fontFamily="google-sans" />
+        <TextView android:id="@*com.google.android.apps.wellbeing:id/notification_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="#ffffffff" android:fontFamily="google-sans-text" />
+    </LinearLayout>
+</merge>
