@@ -419,6 +419,45 @@ def patch_hidl_get_service_sleep():
         open(path, "w").write(a.replace(old, new, 1))
         print("[shamrock-a17] patched HIDL getService sleep", file=sys.stderr)
 
+def patch_idmap_id_targets():
+    """Let an overlay target "id:7f......" for apps whose resource names are obfuscated."""
+    base = os.path.join(os.environ.get("ANDROID_BUILD_TOP", os.getcwd()),
+                        "frameworks/base/cmds/idmap2/libidmap2/ResourceMapping.cpp")
+    a = open(base).read()
+    old = ("    ResourceId target_id =\n"
+           "        target_am->GetResourceId(*target_resource, \"\", target_package->GetPackageName());\n")
+    new = ("    // \"id:7f......\" names a resource by number. Ids move when the target is rebuilt, so\n"
+           "    // these entries only apply to the copy shipped on a system partition.\n"
+           "    ResourceId target_id = 0U;\n"
+           "    if (target_resource->rfind(\"id:\", 0) == 0) {\n"
+           "      if (target_path.rfind(\"/data/\", 0) != 0) {\n"
+           "        constexpr int kHexBase = 16;\n"
+           "        target_id = static_cast<ResourceId>(strtoul(target_resource->c_str() + 3, nullptr, kHexBase));\n"
+           "        if (!utils::ResToTypeEntryName(*target_am, target_id)) {\n"
+           "          target_id = 0U;\n"
+           "        }\n"
+           "      }\n"
+           "    } else {\n"
+           "      target_id =\n"
+           "          target_am->GetResourceId(*target_resource, \"\", target_package->GetPackageName());\n"
+           "    }\n")
+    if "target_path" not in a and old in a:
+        a = a.replace(old, new, 1)
+        a = a.replace("                                                               const XmlParser& overlay_parser,\n"
+                      "                                                               LogInfo& log_info) {",
+                      "                                                               const XmlParser& overlay_parser,\n"
+                      "                                                               const std::string& target_path,\n"
+                      "                                                               LogInfo& log_info) {", 1)
+        a = a.replace("string_pool_offset, *(*parser), log_info);",
+                      "string_pool_offset, *(*parser),\n                              target_apk_assets.GetPath(), log_info);", 1)
+        open(base, "w").write(a)
+        h = base.replace("ResourceMapping.cpp", "../include/idmap2/ResourceMapping.h")
+        t = open(h).read()
+        t = t.replace("const XmlParser& overlay_parser,", "const XmlParser& overlay_parser,\n"
+                      "                                                       const std::string& target_path,", 1)
+        open(h, "w").write(t)
+        print("[shamrock-a17] patched idmap2 id targets", file=sys.stderr)
+
 def main():
     copy_assets()
     patch_wifi_icons()
@@ -430,6 +469,7 @@ def main():
     patch_charging_animation()
     patch_color_fade()
     patch_hidl_get_service_sleep()
+    patch_idmap_id_targets()
     return 0
 
 if __name__ == "__main__":
