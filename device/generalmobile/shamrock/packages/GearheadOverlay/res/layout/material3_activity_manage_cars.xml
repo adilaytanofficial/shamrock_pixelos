@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <ScrollView
+        android:id="@*com.google.android.projection.gearhead:id/manage_cars"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:orientation="vertical"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="36dp"
+                android:paddingEnd="36dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="4dp"
+                android:text="@*com.google.android.projection.gearhead:string/accepted_cars"
+                android:textSize="14sp"
+                android:fontFamily="google-sans"
+                android:textColor="#ff8ab4f8" />
+            <include
+                android:id="@*com.google.android.projection.gearhead:id/accepted_cars_view_switcher"
+                layout="@*com.google.android.projection.gearhead:layout/material3_settings_car_view_switcher" />
+            <TextView
+                android:id="@*com.google.android.projection.gearhead:id/rejected_cars_text_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:paddingStart="36dp"
+                android:paddingEnd="36dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="4dp"
+                android:text="@*com.google.android.projection.gearhead:string/rejected_cars"
+                android:textSize="14sp"
+                android:fontFamily="google-sans"
+                android:textColor="#ff8ab4f8" />
+            <include
+                android:id="@*com.google.android.projection.gearhead:id/rejected_cars_view_switcher"
+                layout="@*com.google.android.projection.gearhead:layout/material3_settings_car_view_switcher" />
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+            <RelativeLayout
+                android:id="@*com.google.android.projection.gearhead:id/add_new_cars_relative_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:background="@*com.google.android.projection.gearhead:drawable/gearhead_list_item_background_rounded_all">
+                <TextView
+                    android:id="@*com.google.android.projection.gearhead:id/add_new_cars_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toStartOf="@*com.google.android.projection.gearhead:id/add_new_cars_switch"
+                    android:text="@*com.google.android.projection.gearhead:string/add_new_cars"
+                    android:textSize="16sp"
+                    android:fontFamily="google-sans"
+                    android:textColor="#ffe2e2e2" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@*com.google.android.projection.gearhead:id/add_new_cars_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:checked="true"
+                    android:layout_centerVertical="true"
+                    android:contentDescription="@*com.google.android.projection.gearhead:string/add_new_cars"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="0dp"
+                    android:layout_alignParentEnd="true" />
+                <TextView
+                    android:id="@*com.google.android.projection.gearhead:id/add_new_cars_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@*com.google.android.projection.gearhead:id/add_new_cars_label"
+                    android:layout_marginTop="4dp"
+                    android:layout_toStartOf="@*com.google.android.projection.gearhead:id/add_new_cars_switch"
+                    android:lineSpacingMultiplier="1.2"
+                    android:text="@*com.google.android.projection.gearhead:string/add_new_cars_description_on"
+                    android:textSize="14sp"
+                    android:fontFamily="google-sans-text"
+                    android:textColor="#ffc6c6c6" />
+            </RelativeLayout>
+        </LinearLayout>
+    </ScrollView>
+</merge>

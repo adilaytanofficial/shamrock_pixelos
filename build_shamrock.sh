@@ -29,6 +29,8 @@ ccache -M 50G >/dev/null 2>&1
 # - BUILD_DATETIME: ro.build.date sabitlenir (reproducible + hızlı).
 export SHAMROCK_STATIC_VERSION=true
 export BUILD_DATETIME="${BUILD_DATETIME:-1797120000}"
+# ABI dump/check adimlarini atla (hiz)
+export SKIP_ABI_CHECKS=true
 
 TARGET="${1:-bootimage}"
 JOBS="${2:-$(nproc)}"
@@ -45,7 +47,7 @@ echo "========================="
 source build/envsetup.sh
 lunch aosp_shamrock-userdebug
 
-mka "$TARGET" -j"$JOBS" 2>&1 | tee "$LOG"
+mka $TARGET -j"$JOBS" 2>&1 | tee "$LOG"
 rc=${PIPESTATUS[0]}
 
 echo

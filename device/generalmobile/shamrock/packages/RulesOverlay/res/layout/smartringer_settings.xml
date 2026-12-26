@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ff1f1f1f">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#ff1f1f1f">
+
+        <View
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="23dp"
+            android:background="@*com.google.android.settings.intelligence:drawable/design_fab_background"
+            android:backgroundTint="#ff393939" />
+
+        <Toolbar
+            android:id="@*com.google.android.settings.intelligence:id/smartringer_settings_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="16dp"
+            android:background="@android:color/transparent"
+            android:elevation="0dp"
+            android:theme="?android:actionBarTheme"
+            style="?android:actionBarStyle" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@*com.google.android.settings.intelligence:id/content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#ff1f1f1f" />
+</LinearLayout>

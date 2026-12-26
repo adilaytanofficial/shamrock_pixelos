@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ff1f1f1f">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#ff1f1f1f">
+
+        <View
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="23dp"
+            android:background="@*com.google.android.settings.intelligence:drawable/design_fab_background"
+            android:backgroundTint="#ff393939" />
+
+        <Toolbar
+            android:id="@*com.google.android.settings.intelligence:id/routines_settings_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="16dp"
+            android:background="@android:color/transparent"
+            android:elevation="0dp"
+            android:theme="?android:actionBarTheme"
+            style="?android:actionBarStyle" />
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:clipToPadding="false"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@*com.google.android.settings.intelligence:id/allow_background_routine_view"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="0dp"
+                android:layout_marginEnd="0dp"
+                android:layout_marginTop="12dp"
+                android:background="@*com.google.android.settings.intelligence:drawable/rounded_border"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="76dp"
+                    android:gravity="center_vertical"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@*com.google.android.settings.intelligence:string/routines_requst_use_background_location"
+                            android:textSize="16sp"
+                            android:fontFamily="google-sans"
+                            android:textColor="#ffe8eaed" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@*com.google.android.settings.intelligence:string/routines_requst_use_background_location_subtext"
+                            android:textSize="14sp"
+                            android:fontFamily="google-sans-text"
+                            android:textColor="#ffbdbdbd" />
+                    </LinearLayout>
+
+                    <Switch
+                        android:id="@*com.google.android.settings.intelligence:id/allow_background_routine_switch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@*com.google.android.settings.intelligence:id/request_background_location_permission"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="0dp"
+                android:layout_marginEnd="0dp"
+                android:layout_marginTop="12dp"
+                android:paddingStart="32dp"
+                android:paddingEnd="32dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:background="@*com.google.android.settings.intelligence:drawable/rounded_border"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@*com.google.android.settings.intelligence:drawable/quantum_gm_ic_location_on_white_24"
+                        android:tint="#ff8ab4f8" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:text="@*com.google.android.settings.intelligence:string/routines_requst_background_location_permission"
+                        android:textSize="15sp"
+                        android:fontFamily="google-sans"
+                        android:textColor="#ffe8eaed" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@*com.google.android.settings.intelligence:id/go_to_setting"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:text="@*com.google.android.settings.intelligence:string/next_button"
+                    android:textColor="#ff8ab4f8"
+                    android:textAllCaps="false"
+                    android:textSize="14sp"
+                    android:fontFamily="google-sans-medium"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@*com.google.android.settings.intelligence:id/request_ignore_battery_optimizations"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="0dp"
+                android:layout_marginEnd="0dp"
+                android:layout_marginTop="12dp"
+                android:paddingStart="32dp"
+                android:paddingEnd="32dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:background="@*com.google.android.settings.intelligence:drawable/rounded_border"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@*com.google.android.settings.intelligence:drawable/ic_rules"
+                        android:tint="#ffe8eaed" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:text="@*com.google.android.settings.intelligence:string/routines_ignore_battery_optimizations"
+                        android:textSize="15sp"
+                        android:fontFamily="google-sans"
+                        android:textColor="#ffe8eaed" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@*com.google.android.settings.intelligence:id/turn_on_ignore_battery_optimizations"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:text="@*com.google.android.settings.intelligence:string/next_button"
+                    android:textColor="#ff8ab4f8"
+                    android:textAllCaps="false"
+                    android:textSize="14sp"
+                    android:fontFamily="google-sans-medium"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@*com.google.android.settings.intelligence:id/request_enable_location"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="0dp"
+                android:layout_marginEnd="0dp"
+                android:layout_marginTop="12dp"
+                android:paddingStart="32dp"
+                android:paddingEnd="32dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:background="@*com.google.android.settings.intelligence:drawable/rounded_border"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@*com.google.android.settings.intelligence:drawable/ic_rules"
+                        android:tint="#ffe8eaed" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:text="@*com.google.android.settings.intelligence:string/routines_enable_location_rationale"
+                        android:textSize="15sp"
+                        android:fontFamily="google-sans"
+                        android:textColor="#ffe8eaed" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@*com.google.android.settings.intelligence:id/turn_on_location"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:text="@*com.google.android.settings.intelligence:string/next_button"
+                    android:textColor="#ff8ab4f8"
+                    android:textAllCaps="false"
+                    android:textSize="14sp"
+                    android:fontFamily="google-sans-medium"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@*com.google.android.settings.intelligence:id/request_dnd_permission"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="0dp"
+                android:layout_marginEnd="0dp"
+                android:layout_marginTop="12dp"
+                android:paddingStart="32dp"
+                android:paddingEnd="32dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:background="@*com.google.android.settings.intelligence:drawable/rounded_border"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@*com.google.android.settings.intelligence:drawable/ic_rules"
+                        android:tint="#ffe8eaed" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:text="@*com.google.android.settings.intelligence:string/routines_dnd_permission_rationale"
+                        android:textSize="15sp"
+                        android:fontFamily="google-sans"
+                        android:textColor="#ffe8eaed" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@*com.google.android.settings.intelligence:id/turn_on_dnd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:text="@*com.google.android.settings.intelligence:string/next_button"
+                    android:textColor="#ff8ab4f8"
+                    android:textAllCaps="false"
+                    android:textSize="14sp"
+                    android:fontFamily="google-sans-medium"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp" />
+            </LinearLayout>
+
+            <android.support.v7.widget.RecyclerView
+                android:id="@*com.google.android.settings.intelligence:id/routines_recycler_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="0dp"
+                android:layout_marginEnd="0dp"
+                android:layout_marginTop="12dp"
+                android:nestedScrollingEnabled="false" />
+
+            <LinearLayout
+                android:id="@*com.google.android.settings.intelligence:id/add_routine"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginStart="0dp"
+                android:layout_marginEnd="0dp"
+                android:layout_marginTop="10dp"
+                android:background="@*com.google.android.settings.intelligence:drawable/rounded_border"
+                android:gravity="center_vertical"
+                android:paddingStart="32dp"
+                android:paddingEnd="32dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@*com.google.android.settings.intelligence:drawable/quantum_ic_add_white_24"
+                    android:tint="#ffbdbdbd" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:text="@*com.google.android.settings.intelligence:string/add_rule_title"
+                    android:textSize="17sp"
+                    android:fontFamily="google-sans"
+                    android:textColor="#ffe8eaed" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@*com.google.android.settings.intelligence:id/routine_inference_group"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="0dp"
+                android:layout_marginEnd="0dp"
+                android:layout_marginTop="10dp"
+                android:background="@*com.google.android.settings.intelligence:drawable/rounded_border">
+
+                <LinearLayout
+                    android:id="@*com.google.android.settings.intelligence:id/routine_inference_switch_group"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="76dp"
+                    android:gravity="center_vertical"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@*com.google.android.settings.intelligence:string/routine_inference_switch"
+                            android:textSize="17sp"
+                            android:fontFamily="google-sans"
+                            android:textColor="#ffe8eaed" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@*com.google.android.settings.intelligence:string/routine_inference_switch_context"
+                            android:textSize="14sp"
+                            android:fontFamily="google-sans-text"
+                            android:textColor="#ffbdbdbd" />
+                    </LinearLayout>
+
+                    <Switch
+                        android:id="@*com.google.android.settings.intelligence:id/enable_routine_inference"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp" />
+                </LinearLayout>
+
+                <android.support.v7.widget.RecyclerView
+                    android:id="@*com.google.android.settings.intelligence:id/suggest_space_recycler_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="0dp"
+                    android:layout_marginEnd="0dp"
+                    android:visibility="gone"
+                    android:nestedScrollingEnabled="false" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="12dp"
+                android:padding="16dp"
+                android:gravity="top">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@*com.google.android.settings.intelligence:drawable/quantum_ic_info_outline_white_24"
+                    android:tint="#ffbdbdbd" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="@*com.google.android.settings.intelligence:string/routines_settings_summary"
+                    android:textSize="14sp"
+                    android:fontFamily="google-sans-text"
+                    android:lineSpacingExtra="2dp"
+                    android:textColor="#ffbdbdbd" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

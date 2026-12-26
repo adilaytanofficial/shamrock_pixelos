@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginBottom="4dp"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="12dp"
+    android:background="@*com.google.android.projection.gearhead:drawable/gearhead_list_item_background_rounded_all">
+    <TextView
+        android:id="@*com.google.android.projection.gearhead:id/title_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:fontFamily="google-sans"
+        android:textColor="#ffe2e2e2" />
+    <TextView
+        android:id="@*com.google.android.projection.gearhead:id/summary_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="14sp"
+        android:fontFamily="google-sans-text"
+        android:textColor="#ffc6c6c6" />
+    <TextView
+        android:layout_gravity="start"
+        android:id="@*com.google.android.projection.gearhead:id/resolution_button"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:clickable="false"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="14sp"
+        android:fontFamily="google-sans-medium"
+        android:textColor="#ff8ab4f8" />
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="common_account_dialog_background_corner_radius">16dp</dimen>
+    <dimen name="common_account_dialog_background_padding_sides">16dp</dimen>
+    <dimen name="abc_action_bar_elevation_material">0dp</dimen>
+</resources>

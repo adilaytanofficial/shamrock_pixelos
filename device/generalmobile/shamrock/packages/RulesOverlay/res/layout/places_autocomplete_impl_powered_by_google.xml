@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <View
+        android:id="@*com.google.android.settings.intelligence:id/places_autocomplete_powered_by_google_separator"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:background="#ff2f3033" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp">
+
+        <ProgressBar
+            android:id="@*com.google.android.settings.intelligence:id/places_autocomplete_progress"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="32dp"
+            android:padding="3dp"
+            android:indeterminate="true"
+            android:indeterminateTint="#ff8ab4f8"
+            android:indeterminateTintMode="src_atop"
+            style="@*com.google.android.settings.intelligence:style/Widget.AppCompat.ProgressBar" />
+
+        <ImageView
+            android:id="@*com.google.android.settings.intelligence:id/places_autocomplete_powered_by_google"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="32dp"
+            android:src="@*com.google.android.settings.intelligence:drawable/places_powered_by_google_dark"
+            android:scaleType="center"
+            android:contentDescription="@*com.google.android.settings.intelligence:string/places_powered_by_google" />
+    </FrameLayout>
+</merge>

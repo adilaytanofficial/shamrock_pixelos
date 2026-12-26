@@ -103,6 +103,16 @@ DEVICE_PACKAGE_OVERLAYS += \
 PRODUCT_ENFORCE_RRO_TARGETS := \
     framework-res
 
+# Poco/Settings theme overlays for Google Settings Intelligence Rules,
+# GMS Google Settings (Cross-device, Quick Share, Chromebook) and Android Auto (Gearhead)
+# Android 11 rejects APKs in PRODUCT_COPY_FILES; modules are defined in Android.mk.
+PRODUCT_PACKAGES += \
+    ShamrockRulesOverlay \
+    ShamrockGmsOverlay \
+    ShamrockGearheadOverlay \
+    ShamrockCameraLabelOverlay \
+    ShamrockFilesLabelOverlay
+
 #Soong
 PRODUCT_BOARD_PLATFORM := msm8952
 PRODUCT_USES_QCOM_HARDWARE := true
@@ -535,6 +545,7 @@ PRODUCT_PACKAGES += wifi_symlinks
 # Updated apps embedded into the ROM (item 12)
 $(call inherit-product, $(LOCAL_PATH)/updated_apps_packages.mk)
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/permissions/default-permissions-shamrock.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-shamrock.xml \
     $(LOCAL_PATH)/permissions/privapp-permissions-shamrock-verifier.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-shamrock-verifier.xml \
     $(LOCAL_PATH)/permissions/privapp-permissions-shamrock-updated.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-shamrock-updated.xml
 

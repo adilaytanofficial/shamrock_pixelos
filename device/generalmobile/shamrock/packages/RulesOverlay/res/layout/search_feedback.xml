@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:id="@*com.google.android.settings.intelligence:id/feedback_popup"
+    android:background="@*com.google.android.settings.intelligence:drawable/rounded_border"
+    android:padding="12dp"
+    android:visibility="gone"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:elevation="4dp">
+
+    <ImageView
+        android:id="@*com.google.android.settings.intelligence:id/info_icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@*com.google.android.settings.intelligence:drawable/ic_help_24dp"
+        android:tint="#ff8ab4f8"
+        android:layout_alignParentStart="true" />
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:id="@*com.google.android.settings.intelligence:id/feedback_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_toStartOf="@*com.google.android.settings.intelligence:id/dismiss_button"
+        android:layout_toEndOf="@*com.google.android.settings.intelligence:id/info_icon"
+        android:layout_alignWithParentIfMissing="true">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:text="@*com.google.android.settings.intelligence:string/settings_search_dogfood_poor_results"
+            android:textSize="16sp"
+            android:fontFamily="google-sans"
+            android:textColor="#ffe8eaed" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:text="@*com.google.android.settings.intelligence:string/settings_search_send_suggestions_subtext"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:textColor="#ffbdbdbd" />
+
+        <Button
+            android:id="@*com.google.android.settings.intelligence:id/feedback_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@*com.google.android.settings.intelligence:string/settings_search_send_suggestions"
+            android:textAllCaps="false"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-medium"
+            android:textColor="#ff8ab4f8" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@*com.google.android.settings.intelligence:id/dismiss_button"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@*com.google.android.settings.intelligence:drawable/ic_close_24dp"
+        android:tint="#ffbdbdbd"
+        android:layout_alignParentEnd="true" />
+</RelativeLayout>

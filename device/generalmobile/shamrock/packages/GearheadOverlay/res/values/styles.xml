@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.GoogleMaterial3.Dark" parent="@*com.google.android.projection.gearhead:style/Base.Theme.GoogleMaterial3.Dark">
+        <item name="android:windowBackground">#ff1f1f1f</item>
+        <item name="android:statusBarColor">#ff1f1f1f</item>
+        <item name="android:navigationBarColor">#ff1f1f1f</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorBackground">#ff1f1f1f</item>
+        <item name="android:colorBackgroundFloating">#ff393939</item>
+        <item name="android:textColorPrimary">#ffe2e2e2</item>
+        <item name="android:textColorSecondary">#ffc6c6c6</item>
+        <item name="android:colorAccent">#ff8ab4f8</item>
+        <item name="android:colorPrimary">#ff1f1f1f</item>
+        <item name="android:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="android:colorControlActivated">#ff8ab4f8</item>
+        <item name="*com.google.android.projection.gearhead:colorSurface">#ff1f1f1f</item>
+        <item name="*com.google.android.projection.gearhead:colorSurfaceContainer">#ff1f1f1f</item>
+        <item name="*com.google.android.projection.gearhead:colorSurfaceContainerHigh">#ff393939</item>
+        <item name="*com.google.android.projection.gearhead:colorSurfaceContainerHighest">#ff393939</item>
+        <item name="*com.google.android.projection.gearhead:colorOnSurface">#ffe2e2e2</item>
+        <item name="*com.google.android.projection.gearhead:colorOnSurfaceVariant">#ffc6c6c6</item>
+        <item name="*com.google.android.projection.gearhead:colorPrimary">#ff8ab4f8</item>
+        <item name="*com.google.android.projection.gearhead:colorOnPrimary">#ff1f1f1f</item>
+        <item name="*com.google.android.projection.gearhead:colorPrimaryContainer">#ff393939</item>
+        <item name="*com.google.android.projection.gearhead:colorOnPrimaryContainer">#ffe2e2e2</item>
+        <item name="*com.google.android.projection.gearhead:colorSecondaryContainer">#ff393939</item>
+        <item name="*com.google.android.projection.gearhead:colorOnSecondaryContainer">#ffe2e2e2</item>
+        <item name="*com.google.android.projection.gearhead:gearheadCfListItemBackground">@*com.google.android.projection.gearhead:color/boardwalk_elevation2</item>
+        <item name="*com.google.android.projection.gearhead:gearheadListItemCornerRadius">@*com.google.android.projection.gearhead:dimen/gearhead_list_item_corner_radius</item>
+    </style>
+
+    <style name="Theme.GoogleMaterial3.DayNight.NoActionBar" parent="@*com.google.android.projection.gearhead:style/Theme.GoogleMaterial3.Dark.NoActionBar">
+        <item name="android:windowBackground">#ff1f1f1f</item>
+        <item name="android:statusBarColor">#ff1f1f1f</item>
+        <item name="android:navigationBarColor">#ff1f1f1f</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="TextAppearance.GoogleMaterial3.HeadlineLarge" parent="@*com.google.android.projection.gearhead:style/TextAppearance.Gm3.Sys.Typescale.HeadlineLarge">
+        <item name="android:textSize">22sp</item>
+        <item name="android:lineHeight">28sp</item>
+        <item name="android:fontFamily">google-sans-medium</item>
+        <item name="android:textColor">#ffe2e2e2</item>
+    </style>
+</resources>

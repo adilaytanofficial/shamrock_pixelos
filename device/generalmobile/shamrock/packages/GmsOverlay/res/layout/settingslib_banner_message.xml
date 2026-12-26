@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:paddingStart="36dp"
+    android:paddingEnd="36dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="12dp"
+    android:background="@*com.google.android.gms:drawable/common_account_rounded_dialog_background">
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:id="@*com.google.android.gms:id/banner_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginTop="2dp"
+            android:src="@*com.google.android.gms:drawable/ic_warning"
+            android:tint="#ffff5a52"
+            android:importantForAccessibility="no" />
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp">
+            <TextView
+                android:id="@*com.google.android.gms:id/banner_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:fontFamily="google-sans"
+                android:textColor="#ffe2e2e2" />
+            <TextView
+                android:id="@*com.google.android.gms:id/banner_summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="14sp"
+                android:fontFamily="google-sans-text"
+                android:textColor="#ffc6c6c6" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:gravity="end|center_vertical"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp">
+        <Button
+            android:id="@*com.google.android.gms:id/banner_negative_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:background="@android:color/transparent"
+            android:textColor="#ff8ab4f8"
+            android:textAllCaps="false"
+            android:fontFamily="google-sans-medium"
+            android:textSize="14sp" />
+        <Button
+            android:id="@*com.google.android.gms:id/banner_positive_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:textColor="#ff8ab4f8"
+            android:textAllCaps="false"
+            android:fontFamily="google-sans-medium"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@*com.google.android.gms:id/banner_subtitle"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+    <ImageButton
+        android:id="@*com.google.android.gms:id/banner_dismiss_btn"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@*com.google.android.gms:string/accessibility_banner_message_dismiss" />
+</LinearLayout>

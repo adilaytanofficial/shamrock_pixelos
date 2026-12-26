@@ -39,6 +39,12 @@ def main():
         ("#include <sound/voice_params.h>",
          "#include <time.h>\n#include <sound/voice_params.h>"),
     ], "include time.h before kernel sound header")
+    # No AIDL Power HAL on this device. getService() blocks while the HAL holds
+    # adev->lock, which trips audioserver's TimeCheck and crash-loops audio.
+    patch_file("hardware/qcom/audio/hal/audio_perf.cpp", [
+        ("AServiceManager_getService(kInstance.c_str()));",
+         "AServiceManager_checkService(kInstance.c_str()));"),
+    ], "non-blocking AIDL Power HAL lookup")
     return 0
 
 

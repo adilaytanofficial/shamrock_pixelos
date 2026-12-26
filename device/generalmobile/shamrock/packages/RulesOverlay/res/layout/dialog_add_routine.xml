@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@*com.google.android.settings.intelligence:id/add_dialog_root"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@*com.google.android.settings.intelligence:drawable/rounded_border"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <LinearLayout
+        android:id="@*com.google.android.settings.intelligence:id/choose_wifi_source"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@*com.google.android.settings.intelligence:drawable/quantum_ic_wifi_white_24"
+            android:tint="#ffbdbdbd" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="20dp"
+            android:gravity="center_vertical"
+            android:text="@*com.google.android.settings.intelligence:string/wifi_source"
+            android:textSize="16sp"
+            android:fontFamily="google-sans"
+            android:textColor="#ffe8eaed" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@*com.google.android.settings.intelligence:id/choose_location_source"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@*com.google.android.settings.intelligence:drawable/quantum_gm_ic_location_on_white_24"
+            android:tint="#ffbdbdbd" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="20dp"
+            android:gravity="center_vertical"
+            android:text="@*com.google.android.settings.intelligence:string/location_source"
+            android:textSize="16sp"
+            android:fontFamily="google-sans"
+            android:textColor="#ffe8eaed" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <ImageButton
+        android:id="@*com.google.android.settings.intelligence:id/places_autocomplete_back_button"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="23dp"
+        android:padding="9dp"
+        android:background="@*com.google.android.settings.intelligence:drawable/design_fab_background"
+        android:backgroundTint="#ff393939"
+        android:src="@*com.google.android.settings.intelligence:drawable/quantum_ic_arrow_back_grey600_24"
+        android:tint="#ffe8eaed"
+        android:contentDescription="@*com.google.android.settings.intelligence:string/places_cancel" />
+
+    <EditText
+        android:id="@*com.google.android.settings.intelligence:id/places_autocomplete_search_bar"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="4dp"
+        android:background="@android:color/transparent"
+        android:hint="@*com.google.android.settings.intelligence:string/places_autocomplete_search_hint"
+        android:textSize="20sp"
+        android:fontFamily="google-sans"
+        android:textColor="#ffe8eaed"
+        android:textColorHint="#ff9aa0a6"
+        android:maxLines="1"
+        android:lines="1"
+        android:singleLine="true"
+        android:inputType="textNoSuggestions"
+        android:imeOptions="actionSearch|flagNoExtractUi"
+        android:textCursorDrawable="@null" />
+
+    <ImageButton
+        android:id="@*com.google.android.settings.intelligence:id/places_autocomplete_clear_button"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_gravity="center_vertical"
+        android:layout_marginEnd="10dp"
+        android:padding="9dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:src="@*com.google.android.settings.intelligence:drawable/quantum_ic_clear_grey600_24"
+        android:tint="#ffbdbdbd"
+        android:contentDescription="@*com.google.android.settings.intelligence:string/places_cancel" />
+</merge>

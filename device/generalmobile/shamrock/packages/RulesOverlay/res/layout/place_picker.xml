@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ff1f1f1f">
+
+    <ScrollView
+        android:id="@*com.google.android.settings.intelligence:id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="#ff1f1f1f">
+
+                <View
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="23dp"
+                    android:background="@*com.google.android.settings.intelligence:drawable/design_fab_background"
+                    android:backgroundTint="#ff393939" />
+
+                <Toolbar
+                    android:id="@*com.google.android.settings.intelligence:id/place_picker_confirmation_toolbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingStart="16dp"
+                    android:background="@android:color/transparent"
+                    android:elevation="0dp"
+                    android:theme="?android:actionBarTheme"
+                    style="?android:actionBarStyle" />
+            </FrameLayout>
+
+            <fragment
+                android:id="@*com.google.android.settings.intelligence:id/map_fragment"
+                android:name="com.google.android.gms.maps.SupportMapFragment"
+                android:layout_width="match_parent"
+                android:layout_height="360dp"
+                android:focusable="false"
+                android:clickable="false" />
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#ff1f1f1f"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp">
+
+                <RelativeLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@*com.google.android.settings.intelligence:id/set_radius"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:text="@*com.google.android.settings.intelligence:string/set_radius"
+                        android:textSize="16sp"
+                        android:fontFamily="google-sans-medium"
+                        android:textColor="#ffe8eaed" />
+
+                    <TextView
+                        android:id="@*com.google.android.settings.intelligence:id/show_radius"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:textSize="14sp"
+                        android:fontFamily="google-sans-text"
+                        android:textColor="#ffbdbdbd" />
+                </RelativeLayout>
+
+                <SeekBar
+                    android:id="@*com.google.android.settings.intelligence:id/radius_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:progressTint="#ff8ab4f8"
+                    android:progressBackgroundTint="#ff5f6368"
+                    android:thumbTint="#ff8ab4f8"
+                    android:contentDescription="@*com.google.android.settings.intelligence:string/radius_bar_description" />
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:id="@*com.google.android.settings.intelligence:id/location_icon"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@*com.google.android.settings.intelligence:drawable/quantum_gm_ic_location_on_white_24"
+                        android:tint="#ffbdbdbd" />
+
+                    <TextView
+                        android:id="@*com.google.android.settings.intelligence:id/address"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="16dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textSize="16sp"
+                        android:fontFamily="google-sans"
+                        android:textColor="#ffe8eaed" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@*com.google.android.settings.intelligence:id/bottom_buttons"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="end|center_vertical">
+
+                    <Button
+                        android:id="@*com.google.android.settings.intelligence:id/cancel_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+                        android:text="@*com.google.android.settings.intelligence:string/cancel"
+                        android:textAllCaps="false"
+                        android:textSize="14sp"
+                        android:fontFamily="google-sans-medium"
+                        android:textColor="#ff8ab4f8" />
+
+                    <Button
+                        android:id="@*com.google.android.settings.intelligence:id/confirm_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+                        android:text="@*com.google.android.settings.intelligence:string/confirm"
+                        android:textAllCaps="false"
+                        android:textSize="14sp"
+                        android:fontFamily="google-sans-medium"
+                        android:textColor="#ff8ab4f8" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

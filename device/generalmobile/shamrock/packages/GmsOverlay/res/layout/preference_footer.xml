@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:clipToPadding="false"
+    android:paddingStart="36dp"
+    android:paddingEnd="28dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="12dp"
+    android:background="@*com.google.android.gms:drawable/common_account_rounded_dialog_background">
+
+    <LinearLayout
+        android:gravity="start|top"
+        android:orientation="horizontal"
+        android:id="@*com.google.android.gms:id/icon_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingTop="2dp"
+        android:paddingEnd="16dp">
+        <ImageView
+            android:id="@android:id/icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:scaleType="fitCenter"
+            android:tint="#ffc6c6c6" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1">
+        <TextView
+            android:id="@android:id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#ffc6c6c6"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:lineSpacingMultiplier="1.15" />
+        <com.android.settingslib.widget.LinkTextView
+            android:id="@*com.google.android.gms:id/settingslib_learn_more"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:paddingBottom="0dp"
+            android:focusable="true"
+            android:visibility="gone"
+            android:clickable="true"
+            android:minHeight="0dp"
+            android:textColor="#ff8ab4f8"
+            android:textColorLink="#ff8ab4f8"
+            android:textSize="14sp"
+            android:fontFamily="google-sans" />
+    </LinearLayout>
+</LinearLayout>

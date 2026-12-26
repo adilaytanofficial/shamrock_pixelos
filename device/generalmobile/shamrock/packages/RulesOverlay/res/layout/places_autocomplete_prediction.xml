@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="72dp"
+    android:gravity="center_vertical"
+    android:paddingStart="32dp"
+    android:paddingEnd="32dp"
+    android:background="@*com.google.android.settings.intelligence:drawable/rounded_border">
+
+    <TextView
+        android:id="@*com.google.android.settings.intelligence:id/places_autocomplete_prediction_primary_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textSize="16sp"
+        android:fontFamily="google-sans"
+        android:textColor="#ffe8eaed" />
+
+    <TextView
+        android:id="@*com.google.android.settings.intelligence:id/places_autocomplete_prediction_secondary_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textSize="14sp"
+        android:fontFamily="google-sans-text"
+        android:textColor="#ffbdbdbd" />
+</LinearLayout>

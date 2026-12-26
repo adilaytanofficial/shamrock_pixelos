@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Code sets suggestion paddingRelative(start=dimen, end=0); zero start so
+         centered suggestion text is truly centered on screen. -->
+    <dimen name="search_suggestion_padding_start">0dp</dimen>
+</resources>

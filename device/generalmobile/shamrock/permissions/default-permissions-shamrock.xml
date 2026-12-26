@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default runtime permissions for Shamrock preinstalled apps. -->
+<exceptions>
+    <!-- Google Settings Intelligence (Rules / Routines): grant location access
+         (including background location) out of the box so Routines rules can be
+         added immediately after first boot without manual onboarding. -->
+    <exception package="com.google.android.settings.intelligence">
+        <permission name="android.permission.ACCESS_FINE_LOCATION" fixed="false" />
+        <permission name="android.permission.ACCESS_COARSE_LOCATION" fixed="false" />
+        <permission name="android.permission.ACCESS_BACKGROUND_LOCATION" fixed="false" />
+    </exception>
+</exceptions>

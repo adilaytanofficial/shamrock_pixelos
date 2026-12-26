@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="76dp"
+    android:gravity="center_vertical"
+    android:paddingStart="32dp"
+    android:paddingEnd="28dp"
+    android:background="@*com.google.android.settings.intelligence:drawable/rounded_border">
+
+    <ImageView
+        android:id="@*com.google.android.settings.intelligence:id/wifi_icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@*com.google.android.settings.intelligence:drawable/quantum_ic_wifi_white_24"
+        android:tint="#ffbdbdbd"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@*com.google.android.settings.intelligence:id/location_icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@*com.google.android.settings.intelligence:drawable/quantum_gm_ic_location_on_white_24"
+        android:tint="#ffbdbdbd"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="12dp">
+
+        <TextView
+            android:id="@*com.google.android.settings.intelligence:id/routine_source_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="17sp"
+            android:fontFamily="google-sans"
+            android:textColor="#ffe8eaed" />
+
+        <TextView
+            android:id="@*com.google.android.settings.intelligence:id/routine_action_type"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:textColor="#ffbdbdbd" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@*com.google.android.settings.intelligence:id/delete_routine"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:padding="12dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:src="@*com.google.android.settings.intelligence:drawable/quantum_gm_ic_delete_vd_theme_24"
+        android:tint="#ff8ab4f8" />
+</LinearLayout>

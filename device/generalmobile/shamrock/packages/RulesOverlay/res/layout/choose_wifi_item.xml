@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@*com.google.android.settings.intelligence:id/wifi_view_item"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="68dp"
+    android:layout_marginBottom="2dp"
+    android:gravity="center_vertical"
+    android:paddingStart="32dp"
+    android:paddingEnd="28dp"
+    android:background="@*com.google.android.settings.intelligence:drawable/rounded_border">
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@*com.google.android.settings.intelligence:drawable/quantum_ic_wifi_white_24"
+        android:tint="#ffbdbdbd" />
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="16dp">
+
+        <TextView
+            android:id="@*com.google.android.settings.intelligence:id/wifi_ssid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="16sp"
+            android:fontFamily="google-sans"
+            android:textColor="#ffe8eaed" />
+
+        <TextView
+            android:id="@*com.google.android.settings.intelligence:id/wifi_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:textColor="#ffbdbdbd"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gm3_sys_color_dark_background">#ff1f1f1f</color>
+    <color name="gm3_sys_color_dark_surface">#ff1f1f1f</color>
+    <color name="gm3_sys_color_dark_surface_container">#ff1f1f1f</color>
+    <color name="gm3_sys_color_dark_surface_container_low">#ff1f1f1f</color>
+    <color name="gm3_sys_color_dark_surface_container_high">#ff393939</color>
+    <color name="gm3_sys_color_dark_surface_container_highest">#ff393939</color>
+    <color name="gm3_sys_color_dark_surface_bright">#ff393939</color>
+    <color name="gm3_sys_color_dark_on_surface">#ffe2e2e2</color>
+    <color name="gm3_sys_color_dark_on_surface_variant">#ffc6c6c6</color>
+    <color name="gm3_sys_color_dark_primary">#ff8ab4f8</color>
+    <color name="gm3_sys_color_dark_on_primary">#ff1f1f1f</color>
+    <color name="gm3_sys_color_dark_primary_container">#ff393939</color>
+    <color name="gm3_sys_color_dark_on_primary_container">#ffe2e2e2</color>
+    <color name="gm3_sys_color_dark_secondary_container">#ff393939</color>
+    <color name="gm3_sys_color_dark_on_secondary_container">#ffe2e2e2</color>
+    <color name="boardwalk_elevation2">#ff393939</color>
+</resources>

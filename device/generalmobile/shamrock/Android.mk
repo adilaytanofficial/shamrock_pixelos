@@ -31,6 +31,21 @@ LOCAL_PATH := $(DEVICE_LOCAL_PATH)
 include $(call all-makefiles-under,$(LOCAL_PATH))
 LOCAL_PATH := $(DEVICE_LOCAL_PATH)
 
+# Prebuilt, already zipaligned and platform-signed RROs. ETC class keeps the
+# APK bytes untouched and the flat /product/overlay/<name>.apk path.
+define shamrock-prebuilt-overlay
+include $$(CLEAR_VARS)
+LOCAL_MODULE := $(1)
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_SUFFIX := .apk
+LOCAL_MODULE_TAGS := optional
+LOCAL_SRC_FILES := prebuilt/overlay/$(1).apk
+LOCAL_MODULE_PATH := $$(TARGET_OUT_PRODUCT)/overlay
+include $$(BUILD_PREBUILT)
+endef
+$(foreach o,ShamrockRulesOverlay ShamrockGmsOverlay ShamrockGearheadOverlay ShamrockCameraLabelOverlay ShamrockFilesLabelOverlay,\
+    $(eval $(call shamrock-prebuilt-overlay,$(o))))
+
 include $(CLEAR_VARS)
 
 LOCAL_MODULE := wifi_symlinks

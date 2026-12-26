@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SettingsRoutines" parent="@*com.google.android.settings.intelligence:style/Theme.Settings.NoActionBar">
+        <item name="android:windowBackground">#ff1f1f1f</item>
+        <item name="android:colorBackground">@*com.google.android.settings.intelligence:color/google_grey900</item>
+        <item name="android:colorBackgroundFloating">@*com.google.android.settings.intelligence:color/google_grey800</item>
+        <item name="android:statusBarColor">#ff1f1f1f</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorPrimary">@*com.google.android.settings.intelligence:color/google_grey900</item>
+        <item name="android:colorPrimaryDark">@*com.google.android.settings.intelligence:color/google_grey900</item>
+        <item name="android:colorAccent">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="android:textColorPrimary">@*com.google.android.settings.intelligence:color/google_grey200</item>
+        <item name="android:textColorSecondary">@*com.google.android.settings.intelligence:color/google_grey400</item>
+        <item name="android:textColorTertiary">@*com.google.android.settings.intelligence:color/google_grey400</item>
+        <item name="android:colorControlActivated">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="android:listDivider">@*com.google.android.settings.intelligence:color/google_grey700</item>
+    </style>
+
+    <style name="Theme.SmartRingerSettings" parent="@*com.google.android.settings.intelligence:style/Theme.Settings.NoActionBar">
+        <item name="android:windowBackground">#ff1f1f1f</item>
+        <item name="android:colorBackground">@*com.google.android.settings.intelligence:color/google_grey900</item>
+        <item name="android:colorBackgroundFloating">@*com.google.android.settings.intelligence:color/google_grey800</item>
+        <item name="android:statusBarColor">#ff1f1f1f</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@*com.google.android.settings.intelligence:color/google_grey200</item>
+        <item name="android:textColorSecondary">@*com.google.android.settings.intelligence:color/google_grey400</item>
+        <item name="android:textColorHint">@*com.google.android.settings.intelligence:color/google_grey400</item>
+        <item name="android:colorPrimary">#ff1f1f1f</item>
+        <item name="android:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="android:colorAccent">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="android:colorControlActivated">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimary">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorAccent">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="*com.google.android.settings.intelligence:colorControlActivated">@*com.google.android.settings.intelligence:color/google_blue300</item>
+    </style>
+
+    <!-- Places Autocomplete / Location picker (Rules location source) -->
+    <style name="PlacesAutocompleteBase" parent="@*com.google.android.settings.intelligence:style/Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">#ff1f1f1f</item>
+        <item name="android:statusBarColor">#ff1f1f1f</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorBackground">@*com.google.android.settings.intelligence:color/google_grey900</item>
+        <item name="android:colorBackgroundFloating">@*com.google.android.settings.intelligence:color/google_grey800</item>
+        <item name="android:textColorPrimary">@*com.google.android.settings.intelligence:color/google_grey200</item>
+        <item name="android:textColorSecondary">@*com.google.android.settings.intelligence:color/google_grey400</item>
+        <item name="android:textColorHint">@*com.google.android.settings.intelligence:color/google_grey500</item>
+        <item name="android:colorPrimary">#ff1f1f1f</item>
+        <item name="android:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="android:colorAccent">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="android:colorControlActivated">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimary">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorAccent">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="*com.google.android.settings.intelligence:colorControlActivated">@*com.google.android.settings.intelligence:color/google_blue300</item>
+    </style>
+
+    <style name="PlacesAutocompleteFullscreen" parent="@*com.google.android.settings.intelligence:style/PlacesAutocompleteBase">
+        <item name="android:windowBackground">#ff1f1f1f</item>
+        <item name="android:colorPrimary">#ff1f1f1f</item>
+        <item name="android:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimary">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimaryDark">#ff1f1f1f</item>
+    </style>
+
+    <style name="PlacesAutocompleteOverlay" parent="@*com.google.android.settings.intelligence:style/PlacesAutocompleteBase">
+        <item name="android:backgroundDimAmount">0.6</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:colorPrimary">#ff1f1f1f</item>
+        <item name="android:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimary">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimaryDark">#ff1f1f1f</item>
+    </style>
+
+    <style name="Theme.PlacePickerConfirmation" parent="@*com.google.android.settings.intelligence:style/Theme.Settings.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowBackground">#ff1f1f1f</item>
+        <item name="android:statusBarColor">#ff1f1f1f</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorBackground">@*com.google.android.settings.intelligence:color/google_grey900</item>
+        <item name="android:colorBackgroundFloating">@*com.google.android.settings.intelligence:color/google_grey800</item>
+        <item name="android:textColorPrimary">@*com.google.android.settings.intelligence:color/google_grey200</item>
+        <item name="android:textColorSecondary">@*com.google.android.settings.intelligence:color/google_grey400</item>
+        <item name="android:textColorHint">@*com.google.android.settings.intelligence:color/google_grey400</item>
+        <item name="android:colorPrimary">#ff1f1f1f</item>
+        <item name="android:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="android:colorAccent">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="android:colorControlActivated">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimary">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorAccent">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="*com.google.android.settings.intelligence:colorControlActivated">@*com.google.android.settings.intelligence:color/google_blue300</item>
+    </style>
+
+    <!-- Settings search (opened from Rules toolbar search action) -->
+    <style name="Theme.Material.Settings.Search" parent="@*com.google.android.settings.intelligence:style/Theme.GoogleMaterial.DayNight.NoActionBar">
+        <item name="android:windowBackground">#ff1f1f1f</item>
+        <item name="android:statusBarColor">#ff1f1f1f</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorBackground">@*com.google.android.settings.intelligence:color/google_grey900</item>
+        <item name="android:colorBackgroundFloating">@*com.google.android.settings.intelligence:color/google_grey800</item>
+        <item name="android:textColorPrimary">@*com.google.android.settings.intelligence:color/google_grey200</item>
+        <item name="android:textColorSecondary">@*com.google.android.settings.intelligence:color/google_grey400</item>
+        <item name="android:textColorHint">@*com.google.android.settings.intelligence:color/google_grey500</item>
+        <item name="android:colorPrimary">#ff1f1f1f</item>
+        <item name="android:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="android:colorAccent">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="android:colorControlActivated">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimary">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorAccent">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="*com.google.android.settings.intelligence:colorControlActivated">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="*com.google.android.settings.intelligence:colorControlNormal">@*com.google.android.settings.intelligence:color/google_grey400</item>
+    </style>
+
+    <style name="Widget.GoogleMaterial.OpenSearchView.Toolbar" parent="@*com.google.android.settings.intelligence:style/Widget.AppCompat.Toolbar">
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="*com.google.android.settings.intelligence:contentInsetStartWithNavigation">0dp</item>
+        <item name="*com.google.android.settings.intelligence:navigationIcon">@*com.google.android.settings.intelligence:drawable/quantum_ic_arrow_back_vd_theme_24</item>
+        <item name="*com.google.android.settings.intelligence:navigationContentDescription">@*com.google.android.settings.intelligence:string/opensearchview_navigation_content_description</item>
+    </style>
+
+    <style name="Theme.Settings.Search" parent="@*com.google.android.settings.intelligence:style/Theme.Settings.NoActionBar">
+        <item name="android:windowBackground">#ff1f1f1f</item>
+        <item name="android:statusBarColor">#ff1f1f1f</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorBackground">@*com.google.android.settings.intelligence:color/google_grey900</item>
+        <item name="android:colorBackgroundFloating">@*com.google.android.settings.intelligence:color/google_grey800</item>
+        <item name="android:textColorPrimary">@*com.google.android.settings.intelligence:color/google_grey200</item>
+        <item name="android:textColorSecondary">@*com.google.android.settings.intelligence:color/google_grey400</item>
+        <item name="android:textColorHint">@*com.google.android.settings.intelligence:color/google_grey400</item>
+        <item name="android:colorPrimary">#ff1f1f1f</item>
+        <item name="android:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="android:colorAccent">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="android:colorControlActivated">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimary">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="*com.google.android.settings.intelligence:colorAccent">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="*com.google.android.settings.intelligence:colorControlActivated">@*com.google.android.settings.intelligence:color/google_blue300</item>
+        <item name="*com.google.android.settings.intelligence:colorControlNormal">@*com.google.android.settings.intelligence:color/google_grey400</item>
+    </style>
+</resources>

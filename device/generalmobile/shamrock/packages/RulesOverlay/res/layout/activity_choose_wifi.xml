@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ff1f1f1f">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#ff1f1f1f">
+
+        <View
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="23dp"
+            android:background="@*com.google.android.settings.intelligence:drawable/design_fab_background"
+            android:backgroundTint="#ff393939" />
+
+        <Toolbar
+            android:id="@*com.google.android.settings.intelligence:id/routines_settings_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="16dp"
+            android:background="@android:color/transparent"
+            android:elevation="0dp"
+            android:theme="?android:actionBarTheme"
+            style="?android:actionBarStyle" />
+    </FrameLayout>
+
+    <android.support.v7.widget.RecyclerView
+        android:id="@*com.google.android.settings.intelligence:id/wifi_recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingTop="8dp"
+        android:paddingBottom="16dp"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        android:nestedScrollingEnabled="true" />
+
+    <LinearLayout
+        android:id="@*com.google.android.settings.intelligence:id/choose_wifi_no_available"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="15dp"
+        android:paddingBottom="20dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="22dp"
+        android:gravity="center_vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@*com.google.android.settings.intelligence:drawable/quantum_ic_info_outline_white_24"
+            android:tint="#ffbdbdbd" />
+
+        <TextView
+            android:id="@*com.google.android.settings.intelligence:id/choose_wifi_no_available_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text"
+            android:textColor="#ffbdbdbd" />
+    </LinearLayout>
+</LinearLayout>

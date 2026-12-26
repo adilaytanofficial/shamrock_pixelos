@@ -687,6 +687,63 @@ def patch_adapter():
         if old_ge in data:
             data = data.replace(old_ge, new_ge, 1)
             changed = True
+        new_anchors = """        return isShamrockStandaloneCard(p)
+                || "media_controls_summary".equals(key)
+                || "top_level_connected_devices".equals(key)
+                || "top_level_sound".equals(key)
+                || "top_level_accounts".equals(key)
+                || "top_level_accessibility".equals(key);"""
+        old_anchors_variants = [
+            """        return isShamrockStandaloneCard(p)
+                || "tether_settings".equals(key)
+                || "all_tether_settings".equals(key)
+                || "notify_open_networks".equals(key)
+                || "default_apps".equals(key)
+                || "media_controls_summary".equals(key)
+                || "top_level_connected_devices".equals(key)
+                || "top_level_sound".equals(key)
+                || "top_level_accounts".equals(key)
+                || "top_level_accessibility".equals(key);""",
+            """        return isShamrockStandaloneCard(p)
+                || "tether_settings".equals(key)
+                || "media_controls_summary".equals(key)
+                || "top_level_connected_devices".equals(key)
+                || "top_level_sound".equals(key)
+                || "top_level_accounts".equals(key)
+                || "top_level_accessibility".equals(key);""",
+        ]
+        for old_anchors in old_anchors_variants:
+            if old_anchors in data:
+                data = data.replace(old_anchors, new_anchors, 1)
+                changed = True
+                break
+        if "public void onPreferenceHierarchyChange(Preference preference)" not in data:
+            old_bind_incremental = """    @Override
+    public void onBindViewHolder(PreferenceViewHolder holder, int position) {
+        super.onBindViewHolder(holder, position);
+        updateBackground(holder, position);
+        applyShamrockCard(holder, position);
+    }
+"""
+            new_bind_incremental = """    @Override
+    public void onBindViewHolder(PreferenceViewHolder holder, int position) {
+        super.onBindViewHolder(holder, position);
+        updateBackground(holder, position);
+        applyShamrockCard(holder, position);
+    }
+
+    @Override
+    public void onPreferenceHierarchyChange(Preference preference) {
+        super.onPreferenceHierarchyChange(preference);
+        // Shamrock: preference visibility/order changes can move rows between cards;
+        // rebind so their card backgrounds and section margins are recalculated.
+        new android.os.Handler(android.os.Looper.getMainLooper())
+                .post(this::notifyDataSetChanged);
+    }
+"""
+            if old_bind_incremental in data:
+                data = data.replace(old_bind_incremental, new_bind_incremental, 1)
+                changed = True
         if "// Shamrock hide empty icon space" not in data:
             a = """        if (!isShamrockCardItem(position)) return;
         final View v = holder.itemView;
@@ -775,6 +832,15 @@ def patch_adapter():
         super.onBindViewHolder(holder, position);
         updateBackground(holder, position);
         applyShamrockCard(holder, position);
+    }
+
+    @Override
+    public void onPreferenceHierarchyChange(Preference preference) {
+        super.onPreferenceHierarchyChange(preference);
+        // Shamrock: preference visibility/order changes can move rows between cards;
+        // rebind so their card backgrounds and section margins are recalculated.
+        new android.os.Handler(android.os.Looper.getMainLooper())
+                .post(this::notifyDataSetChanged);
     }
 
     // Shamrock card grouping: grouped rounded cards with 2dp inner gaps and 16dp section gaps.
@@ -1534,9 +1600,7 @@ ROUND2_FILES["packages/apps/Settings/res/xml/rom_info.xml"] = """<?xml version="
     <Preference
         android:key="rom_developer"
         android:title="@string/shamrock_rom_developer_title"
-        android:summary="@string/shamrock_rom_developer_value"
-        android:selectable="false"
-        settings:enableCopying="true" />
+        android:summary="@string/shamrock_rom_developer_value" />
     <Preference
         android:key="rom_design"
         android:title="@string/shamrock_rom_design_title"
@@ -1560,10 +1624,6 @@ ROUND2_FILES["packages/apps/Settings/res/xml/rom_info.xml"] = """<?xml version="
         android:summary="@string/shamrock_rom_kernel_value"
         android:selectable="false"
         settings:enableCopying="true" />
-    <Preference
-        android:key="rom_note"
-        android:title="@string/shamrock_rom_note"
-        android:selectable="false" />
 </PreferenceScreen>
 """
 
@@ -1588,6 +1648,19 @@ ROUND2_JAVA = """
             if (kernel != null) {
                 kernel.setSummary(System.getProperty("os.version",
                         getString(R.string.shamrock_rom_kernel_value)));
+            }
+            Preference developer = findPreference("rom_developer");
+            if (developer != null) {
+                developer.setSelectable(true);
+                developer.setOnPreferenceClickListener(pref -> {
+                    final Intent intent = new Intent(Intent.ACTION_VIEW,
+                            android.net.Uri.parse("https://github.com/adilaytanofficial"));
+                    try {
+                        startActivity(intent);
+                    } catch (android.content.ActivityNotFoundException ignored) {
+                    }
+                    return true;
+                });
             }
         }
 
@@ -1618,7 +1691,7 @@ ROM_STRINGS_EN = {
     "shamrock_rom_developer_title": "Developer",
     "shamrock_rom_developer_value": "Adil AYTAN (@adilaytanofficial)",
     "shamrock_rom_design_title": "Interface",
-    "shamrock_rom_design_value": "Android 17 / Poco X3 inspired design",
+    "shamrock_rom_design_value": "Android 17 inspired design",
     "shamrock_rom_source_title": "Source code",
     "shamrock_rom_source_value": "github.com/adilaytanofficial/pixelos_shamrock",
     "shamrock_rom_build_title": "Build number",
@@ -1638,7 +1711,7 @@ ROM_STRINGS_TR = {
     "shamrock_rom_developer_title": "Geliştirici",
     "shamrock_rom_developer_value": "Adil AYTAN (@adilaytanofficial)",
     "shamrock_rom_design_title": "Arayüz",
-    "shamrock_rom_design_value": "Android 17 / Poco X3 ilhamlı tasarım",
+    "shamrock_rom_design_value": "Android 17 ilhamlı tasarım",
     "shamrock_rom_source_title": "Kaynak kodu",
     "shamrock_rom_source_value": "github.com/adilaytanofficial/pixelos_shamrock",
     "shamrock_rom_build_title": "Derleme numarası",
@@ -2054,7 +2127,6 @@ def apply_poco_round2():
         Preference p = getItem(position);
         String key = p != null ? p.getKey() : null;
         return isShamrockStandaloneCard(p)
-                || "tether_settings".equals(key)
                 || "media_controls_summary".equals(key)
                 || "top_level_connected_devices".equals(key)
                 || "top_level_sound".equals(key)
@@ -3397,11 +3469,8 @@ def apply_round4_fixes():
 """
             if anchor in data:
                 data = data.replace(anchor, helper + anchor, 1)
-        # TTS row in Accessibility keeps the icon column so it aligns under TalkBack.
+        # TTS row in Accessibility should be flush left without an icon slot.
         old_tts = """        final boolean shamForceHideIcon = shamItem != null
-                && (shamItem.getIcon() == null || "live_caption".equals(shamItem.getKey()));
-        if ((shamHideIcon || shamForceHideIcon) && iconView != null) {"""
-        new_tts = """        final boolean shamForceHideIcon = shamItem != null
                 && (shamItem.getIcon() == null || "live_caption".equals(shamItem.getKey()));
         final boolean shamKeepIconSlot = shamItem != null
                 && "tts_settings_preference".equals(shamItem.getKey());
@@ -3421,6 +3490,9 @@ def apply_round4_fixes():
             }
         }
         if ((shamHideIcon || shamForceHideIcon) && !shamKeepIconSlot && iconView != null) {"""
+        new_tts = """        final boolean shamForceHideIcon = shamItem != null
+                && (shamItem.getIcon() == null || "live_caption".equals(shamItem.getKey()));
+        if ((shamHideIcon || shamForceHideIcon) && iconView != null) {"""
         if old_tts in data:
             data = data.replace(old_tts, new_tts, 1)
         open(adapter_path, "w", encoding="utf-8").write(data)
@@ -3458,6 +3530,757 @@ def apply_round4_fixes():
         }
     }""",
             "wifi progress header toggle")
+
+    # Wi-Fi screen: hide the status card until it has content (avoids empty info card
+    # when Wi-Fi is already off on entry and no state-change callback fires).
+    replace_source("packages/apps/Settings/src/com/android/settings/wifi/WifiSettings2.java",
+        """        mAddWifiNetworkPreference = new AddWifiNetworkPreference(getPrefContext());
+        mStatusMessagePreference = findPreference(PREF_KEY_STATUS_MESSAGE);
+        mDataUsagePreference = findPreference(PREF_KEY_DATA_USAGE);""",
+        """        mAddWifiNetworkPreference = new AddWifiNetworkPreference(getPrefContext());
+        mStatusMessagePreference = findPreference(PREF_KEY_STATUS_MESSAGE);
+        // Shamrock: keep the status card hidden until it has content; when Wi-Fi is
+        // already off on entry, no state-change callback fires and the card would be empty.
+        mStatusMessagePreference.setVisible(false);
+        mDataUsagePreference = findPreference(PREF_KEY_DATA_USAGE);""",
+        "hide empty wifi status card")
+
+    # Wi-Fi preferences: show all rows directly below notify_open_networks, no Advanced.
+    replace_source("packages/apps/Settings/src/com/android/settings/wifi/ConfigureWifiSettings.java",
+        """    @Override
+    public int getInitialExpandedChildCount() {
+        int tileLimit = 2;
+        if (mUseOpenWifiPreferenceController.isAvailable()) {
+            tileLimit++;
+        }
+        return tileLimit;
+    }""",
+        """    @Override
+    public int getInitialExpandedChildCount() {
+        // Shamrock: keep all Wi-Fi preference rows expanded directly below
+        // "Notify for open Wi-Fi networks" instead of collapsing them into Advanced.
+        return Integer.MAX_VALUE;
+    }""",
+        "wifi preferences fully expanded")
+
+    # Network & internet: move rows previously under Advanced directly below
+    # Hotspot & tethering and remove the Advanced expand button.
+    replace_source("packages/apps/Settings/res/xml/network_and_internet.xml",
+        """    android:key="network_and_internet_screen"
+    android:title="@string/network_dashboard_title"
+    settings:initialExpandedChildrenCount="5">""",
+        """    android:key="network_and_internet_screen"
+    android:title="@string/network_dashboard_title">""",
+        "network dashboard fully expanded")
+
+    # Apps & notifications: move rows previously under Advanced directly below
+    # Default apps and remove the Advanced expand button.
+    replace_source("packages/apps/Settings/res/xml/app_and_notification.xml",
+        """    android:key="apps_and_notification_screen"
+    android:title="@string/app_and_notification_dashboard_title"
+    settings:initialExpandedChildrenCount="4">
+    <!-- the initial count should include the dynamic tiles -->""",
+        """    android:key="apps_and_notification_screen"
+    android:title="@string/app_and_notification_dashboard_title">
+    <!-- the initial count should include the dynamic tiles -->""",
+        "apps dashboard fully expanded")
+
+    # System: show Reset options and Multiple users directly below Backup, no Advanced.
+    system_dashboard = "packages/apps/Settings/src/com/android/settings/system/SystemDashboardFragment.java"
+    replace_source(system_dashboard,
+        """import androidx.preference.PreferenceGroup;""",
+        """import androidx.preference.PreferenceGroup;
+import androidx.preference.PreferenceScreen;""",
+        "system dashboard PreferenceScreen import")
+    replace_source(system_dashboard,
+        """    @Override
+    public void onCreate(Bundle icicle) {
+        super.onCreate(icicle);
+
+        showRestrictionDialog();
+    }""",
+        """    @Override
+    public void onCreate(Bundle icicle) {
+        super.onCreate(icicle);
+
+        final PreferenceScreen screen = getPreferenceScreen();
+        // Shamrock: show Reset options and Multiple users directly below Backup instead of
+        // collapsing them into the "Advanced" dropdown.
+        screen.setInitialExpandedChildrenCount(Integer.MAX_VALUE);
+
+        showRestrictionDialog();
+    }""",
+        "system dashboard fully expanded")
+
+
+def apply_round5_fixes():
+    # --- Progressive installed-app counter (async count in summaries/loading) ---
+    replace_source("packages/apps/Settings/src/com/android/settings/applications/AppCounter.java",
+        """public abstract class AppCounter extends AsyncTask<Void, Void, Integer> {""",
+        """public abstract class AppCounter extends AsyncTask<Void, Integer, Integer> {""",
+        "app counter integer progress type")
+    replace_source("packages/apps/Settings/src/com/android/settings/applications/AppCounter.java",
+        """            for (ApplicationInfo info : list) {
+                if (includeInCount(info)) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    @Override
+    protected void onPostExecute(Integer count) {
+        onCountComplete(count);
+    }""",
+        """            for (ApplicationInfo info : list) {
+                if (includeInCount(info)) {
+                    count++;
+                    if (getStatus() == Status.RUNNING) {
+                        publishProgress(count);
+                    }
+                }
+            }
+        }
+        return count;
+    }
+
+    @Override
+    protected void onProgressUpdate(Integer... values) {
+        onCountProgress(values[0]);
+    }
+
+    @Override
+    protected void onPostExecute(Integer count) {
+        onCountComplete(count);
+    }""",
+        "app counter incremental progress")
+    replace_source("packages/apps/Settings/src/com/android/settings/applications/AppCounter.java",
+        """    protected abstract void onCountComplete(int num);
+    protected abstract boolean includeInCount(ApplicationInfo info);""",
+        """    protected abstract void onCountComplete(int num);
+    protected abstract boolean includeInCount(ApplicationInfo info);
+
+    /** Called on the main thread with incremental counts while the counter is running. */
+    protected void onCountProgress(int num) {
+    }""",
+        "app counter progress callback")
+
+    replace_source("packages/apps/Settings/src/com/android/settings/applications/AllAppsInfoPreferenceController.java",
+        """        mPreference.setVisible(true);
+        // Show total number of installed apps as See all's summary.
+        new InstalledAppCounter(mContext, InstalledAppCounter.IGNORE_INSTALL_REASON,
+                mContext.getPackageManager()) {
+            @Override
+            protected void onCountComplete(int num) {
+                mPreference.setSummary(mContext.getString(R.string.apps_summary, num));
+            }
+        }.execute();""",
+        """        mPreference.setVisible(true);
+        // Shamrock: show the count while it is being loaded asynchronously.
+        mPreference.setSummary(mContext.getString(R.string.apps_summary, 0));
+        new InstalledAppCounter(mContext, InstalledAppCounter.IGNORE_INSTALL_REASON,
+                mContext.getPackageManager()) {
+            @Override
+            protected void onCountProgress(int num) {
+                if (mPreference != null) {
+                    mPreference.setSummary(mContext.getString(R.string.apps_summary, num));
+                }
+            }
+
+            @Override
+            protected void onCountComplete(int num) {
+                if (mPreference != null) {
+                    mPreference.setSummary(mContext.getString(R.string.apps_summary, num));
+                }
+            }
+        }.execute();""",
+        "app info async live app count")
+
+    replace_source("packages/apps/Settings/src/com/android/settings/applications/RecentAppsPreferenceController.java",
+        """        new InstalledAppCounter(mContext, InstalledAppCounter.IGNORE_INSTALL_REASON,
+                mContext.getPackageManager()) {
+            @Override
+            protected void onCountComplete(int num) {
+                mAppEntitiesController.setHeaderDetails(
+                        mContext.getResources().getQuantityString(R.plurals.see_all_apps_title,
+                                num, num));
+                mAppEntitiesController.apply();
+            }
+        }.execute();""",
+        """        new InstalledAppCounter(mContext, InstalledAppCounter.IGNORE_INSTALL_REASON,
+                mContext.getPackageManager()) {
+            private void updateDetails(int num) {
+                mAppEntitiesController.setHeaderDetails(
+                        mContext.getResources().getQuantityString(R.plurals.see_all_apps_title,
+                                num, num));
+                mAppEntitiesController.apply();
+            }
+
+            @Override
+            protected void onCountProgress(int num) {
+                updateDetails(num);
+            }
+
+            @Override
+            protected void onCountComplete(int num) {
+                updateDetails(num);
+            }
+        }.execute();""",
+        "recent apps async live app count")
+
+    # --- ManageApplications: top linear loading bar (Wi-Fi style) + live app count,
+    #     no centered circular spinner.
+    replace_source("packages/apps/Settings/res/layout/manage_applications_apps.xml",
+        """        <include layout="@layout/loading_container"/>""",
+        """        <FrameLayout
+            android:id="@+id/loading_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <include
+                layout="@layout/progress_header"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:layout_gravity="top" />
+
+            <TextView
+                android:id="@+id/apps_loading_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:textAppearance="?android:attr/textAppearanceSmall"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="14sp"
+                android:fontFamily="google-sans-text" />
+        </FrameLayout>""",
+        "apps list top linear loading header")
+
+    manage_apps = (
+        "packages/apps/Settings/src/com/android/settings/applications/manageapplications/"
+        "ManageApplications.java"
+    )
+    replace_source(manage_apps,
+        """import android.widget.SearchView;
+import android.widget.Spinner;""",
+        """import android.widget.SearchView;
+import android.widget.Spinner;
+import android.widget.TextView;""",
+        "apps list TextView import")
+    replace_source(manage_apps,
+        """import com.android.settings.applications.AppInfoBase;
+import com.android.settings.applications.AppStateAppOpsBridge.PermissionState;""",
+        """import com.android.settings.applications.AppInfoBase;
+import com.android.settings.applications.InstalledAppCounter;
+import com.android.settings.applications.AppStateAppOpsBridge.PermissionState;""",
+        "apps list InstalledAppCounter import")
+    replace_source(manage_apps,
+        """    private View mLoadingContainer;
+    private View mListContainer;""",
+        """    private View mLoadingContainer;
+    private TextView mLoadingCountView;
+    private InstalledAppCounter mLoadingCounter;
+    private View mListContainer;""",
+        "apps list loading count fields")
+    replace_source(manage_apps,
+        """        mRootView = inflater.inflate(R.layout.manage_applications_apps, null);
+        mLoadingContainer = mRootView.findViewById(R.id.loading_container);
+        mListContainer = mRootView.findViewById(R.id.list_container);""",
+        """        mRootView = inflater.inflate(R.layout.manage_applications_apps, null);
+        mLoadingContainer = mRootView.findViewById(R.id.loading_container);
+        mLoadingCountView = mLoadingContainer != null
+                ? mLoadingContainer.findViewById(R.id.apps_loading_count) : null;
+        mListContainer = mRootView.findViewById(R.id.list_container);""",
+        "apps list loading count view")
+    replace_source(manage_apps,
+        """    @Override
+    public void onStop() {
+        super.onStop();
+        if (mApplications != null) {
+            mApplications.pause();
+        }
+        mResetAppsHelper.stop();""",
+        """    private void startLoadingCounter() {
+        if (mLoadingCounter != null) {
+            return;
+        }
+        if (mLoadingCountView != null) {
+            mLoadingCountView.setText(getString(R.string.apps_summary, 0));
+        }
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        mLoadingCounter = new InstalledAppCounter(context,
+                InstalledAppCounter.IGNORE_INSTALL_REASON,
+                context.getPackageManager()) {
+            @Override
+            protected void onCountProgress(int num) {
+                if (mLoadingCountView != null) {
+                    mLoadingCountView.setText(getString(R.string.apps_summary, num));
+                }
+            }
+
+            @Override
+            protected void onCountComplete(int num) {
+                if (mLoadingCountView != null) {
+                    mLoadingCountView.setText(getString(R.string.apps_summary, num));
+                }
+            }
+        };
+        mLoadingCounter.execute();
+    }
+
+    private void stopLoadingCounter() {
+        if (mLoadingCounter != null) {
+            mLoadingCounter.cancel(true);
+            mLoadingCounter = null;
+        }
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        stopLoadingCounter();
+        if (mApplications != null) {
+            mApplications.pause();
+        }
+        mResetAppsHelper.stop();""",
+        "apps list live loading counter lifecycle")
+    replace_source(manage_apps,
+        """            if (mSession.getAllApps().size() != 0
+                    && mManageApplications.mListContainer.getVisibility() != View.VISIBLE) {
+                mManageApplications.stopLoadingCounter();
+                mLoadingViewController.showContent(true /* animate */);
+            }""",
+        """            if (mSession.getAllApps().size() != 0
+                    && mManageApplications.mListContainer.getVisibility() != View.VISIBLE) {
+                mManageApplications.stopLoadingCounter();
+                mLoadingViewController.showContent(false /* animate */);
+            }""",
+        "apps list stop loading counter", allow_missing=True)
+    replace_source(manage_apps,
+        """            if (mSession.getAllApps().size() != 0
+                    && mManageApplications.mListContainer.getVisibility() != View.VISIBLE) {
+                mLoadingViewController.showContent(true /* animate */);
+            }""",
+        """            if (mSession.getAllApps().size() != 0
+                    && mManageApplications.mListContainer.getVisibility() != View.VISIBLE) {
+                mManageApplications.stopLoadingCounter();
+                mLoadingViewController.showContent(false /* animate */);
+            }""",
+        "apps list stop loading counter")
+    replace_source(manage_apps,
+        """        void updateLoading() {
+            final boolean appLoaded = mHasReceivedLoadEntries && mSession.getAllApps().size() != 0;
+            if (appLoaded) {
+                mLoadingViewController.showContent(false /* animate */);
+            } else {
+                mLoadingViewController.showLoadingViewDelayed();
+            }
+        }""",
+        """        void updateLoading() {
+            final boolean appLoaded = mHasReceivedLoadEntries && mSession.getAllApps().size() != 0;
+            if (appLoaded) {
+                mManageApplications.stopLoadingCounter();
+                mLoadingViewController.showContent(false /* animate */);
+            } else {
+                mManageApplications.startLoadingCounter();
+                mLoadingViewController.handleLoadingContainer(
+                        false /* done */, false /* animate */);
+            }
+        }""",
+        "apps list loading header toggle")
+
+
+def apply_round6_fixes():
+    # --- Privacy: Device Personalization Services tile in the same card under
+    # lock-screen notifications (drop empty spacer category).
+    replace_source(
+        "packages/apps/Settings/res/xml/privacy_dashboard_settings.xml",
+        """    <!-- Privacy Service -->
+    <PreferenceCategory
+        android:key="privacy_services"
+        android:layout="@layout/preference_category_no_label"/>
+
+    <PreferenceCategory
+        android:key="dashboard_tile_placeholder"/>""",
+        """    <PreferenceCategory
+        android:key="dashboard_tile_placeholder"/>""",
+        "privacy remove empty privacy services category")
+
+    # --- Location: all Advanced items visible directly in the same list/card.
+    replace_source(
+        "packages/apps/Settings/res/xml/location_settings.xml",
+        """    <PreferenceCategory
+        android:key="location_advanced_settings"
+        android:layout="@layout/preference_category_no_label"
+        settings:initialExpandedChildrenCount="2">""",
+        """    <PreferenceCategory
+        android:key="location_advanced_settings"
+        android:layout="@layout/preference_category_no_label">""",
+        "location advanced fully expanded")
+    loc_ctrl = "packages/apps/Settings/src/com/android/settings/location/LocationServicePreferenceController.java"
+    replace_source(loc_ctrl,
+        """import java.util.List;
+import java.util.Map;""",
+        """import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;""",
+        "location services controller arraylist import")
+    replace_source(loc_ctrl,
+        """    protected PreferenceCategory mCategoryLocationServices;
+    @VisibleForTesting
+    AppSettingsInjector mInjector;""",
+        """    protected PreferenceCategory mCategoryLocationServices;
+    private PreferenceCategory mCategoryTarget;
+    private final List<Preference> mInjectedPreferences = new ArrayList<>();
+    @VisibleForTesting
+    AppSettingsInjector mInjector;""",
+        "location services controller target fields")
+    replace_source(loc_ctrl,
+        """    @Override
+    public void displayPreference(PreferenceScreen screen) {
+        super.displayPreference(screen);
+        mCategoryLocationServices = screen.findPreference(getPreferenceKey());
+    }
+
+    @Override
+    public void updateState(Preference preference) {
+        mCategoryLocationServices.removeAll();
+        final Map<Integer, List<Preference>> prefs = getLocationServices();
+        boolean show = false;
+        for (Map.Entry<Integer, List<Preference>> entry : prefs.entrySet()) {
+            for (Preference pref : entry.getValue()) {
+                if (pref instanceof RestrictedAppPreference) {
+                    ((RestrictedAppPreference) pref).checkRestrictionAndSetDisabled();
+                }
+            }
+            if (entry.getKey() == UserHandle.myUserId()) {
+                if (mCategoryLocationServices != null) {
+                    LocationSettings.addPreferencesSorted(entry.getValue(),
+                            mCategoryLocationServices);
+                }
+                show = true;
+            }
+        }
+        mCategoryLocationServices.setVisible(show);
+    }""",
+        """    @Override
+    public void displayPreference(PreferenceScreen screen) {
+        super.displayPreference(screen);
+        mCategoryLocationServices = screen.findPreference(getPreferenceKey());
+        // Shamrock: inject location services directly into the advanced category so they
+        // stay in the same list/card as app permission and Wi-Fi/Bluetooth scanning.
+        final Preference target = screen.findPreference("location_advanced_settings");
+        mCategoryTarget = target instanceof PreferenceCategory
+                ? (PreferenceCategory) target : mCategoryLocationServices;
+    }
+
+    @Override
+    public void updateState(Preference preference) {
+        if (mCategoryTarget != null) {
+            for (Preference injected : mInjectedPreferences) {
+                mCategoryTarget.removePreference(injected);
+            }
+        }
+        mInjectedPreferences.clear();
+        if (mCategoryLocationServices != null) {
+            mCategoryLocationServices.removeAll();
+        }
+        final Map<Integer, List<Preference>> prefs = getLocationServices();
+        boolean show = false;
+        for (Map.Entry<Integer, List<Preference>> entry : prefs.entrySet()) {
+            for (Preference pref : entry.getValue()) {
+                if (pref instanceof RestrictedAppPreference) {
+                    ((RestrictedAppPreference) pref).checkRestrictionAndSetDisabled();
+                }
+            }
+            if (entry.getKey() == UserHandle.myUserId()) {
+                if (mCategoryTarget != null) {
+                    LocationSettings.addPreferencesSorted(entry.getValue(), mCategoryTarget);
+                    mInjectedPreferences.addAll(entry.getValue());
+                }
+                show = true;
+            }
+        }
+        if (mCategoryLocationServices != null) {
+            mCategoryLocationServices.setVisible(false);
+        }
+    }""",
+        "location services inject into advanced list")
+
+    # --- Security: device admin apps + remaining rows in the same card/list as
+    # Theft protection (drop empty no-label category wrapper).
+    replace_source(
+        "packages/apps/Settings/res/xml/security_dashboard_settings.xml",
+        """    <PreferenceCategory
+        android:order="40"
+        android:key="security_settings_device_admin_category"
+        android:layout="@layout/preference_category_no_label">
+
+        <Preference
+            android:key="manage_device_admin"
+            android:title="@string/manage_device_admin"
+            android:summary="@string/summary_placeholder"
+            android:fragment="com.android.settings.applications.specialaccess.deviceadmin.DeviceAdminSettings"
+            settings:controller="com.android.settings.enterprise.ManageDeviceAdminPreferenceController" />
+
+        <Preference
+            android:key="enterprise_privacy"
+            android:title="@string/enterprise_privacy_settings"
+            android:summary="@string/summary_placeholder"
+            android:fragment="com.android.settings.enterprise.EnterprisePrivacySettings" />
+
+    </PreferenceCategory>""",
+        """    <Preference
+        android:order="40"
+        android:key="manage_device_admin"
+        android:title="@string/manage_device_admin"
+        android:summary="@string/summary_placeholder"
+        android:fragment="com.android.settings.applications.specialaccess.deviceadmin.DeviceAdminSettings"
+        settings:controller="com.android.settings.enterprise.ManageDeviceAdminPreferenceController" />
+
+    <Preference
+        android:order="41"
+        android:key="enterprise_privacy"
+        android:title="@string/enterprise_privacy_settings"
+        android:summary="@string/summary_placeholder"
+        android:fragment="com.android.settings.enterprise.EnterprisePrivacySettings" />""",
+        "security merge device admin rows into list")
+
+    # --- Accessibility: single item under Advanced (shortcut) directly visible at bottom.
+    replace_source(
+        "packages/apps/Settings/res/xml/accessibility_settings.xml",
+        """    <PreferenceCategory
+        android:key="experimental_category"
+        android:persistent="false"
+        android:title="@string/experimental_category_title"
+        settings:initialExpandedChildrenCount="1">""",
+        """    <PreferenceCategory
+        android:key="experimental_category"
+        android:persistent="false"
+        android:title="@string/experimental_category_title">""",
+        "accessibility experimental fully expanded")
+
+    # --- Languages & input: Tools directly visible, no Advanced button/header.
+    replace_source(
+        "packages/apps/Settings/res/xml/language_and_input.xml",
+        """    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/language_settings"
+    settings:initialExpandedChildrenCount="3">""",
+        """    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/language_settings">""",
+        "language and input fully expanded")
+
+    # --- Backup tile: open the Settings-themed backup screen instead of GMS's unthemed one.
+    dfp = "packages/apps/Settings/src/com/android/settings/dashboard/DashboardFeatureProviderImpl.java"
+    replace_source(dfp,
+        """            if (!TextUtils.isEmpty(clsName)) {
+                pref.setFragment(clsName);
+            } else {
+                final Intent intent = new Intent(tile.getIntent());
+                intent.putExtra(MetricsFeatureProvider.EXTRA_SOURCE_METRICS_CATEGORY,
+                        sourceMetricsCategory);
+                if (action != null) {
+                    intent.setAction(action);
+                }
+                pref.setOnPreferenceClickListener(preference -> {
+                    launchIntentOrSelectProfile(activity, tile, intent, sourceMetricsCategory);
+                    return true;
+                });
+            }""",
+        """            if (!TextUtils.isEmpty(clsName)) {
+                pref.setFragment(clsName);
+            } else {
+                final Intent tileIntent = new Intent(tile.getIntent());
+                final ComponentName tileComponent = tileIntent.getComponent();
+                final Intent intent;
+                if (tileComponent != null
+                        && "com.google.android.gms".equals(tileComponent.getPackageName())
+                        && tileComponent.getClassName() != null
+                        && tileComponent.getClassName().contains(".backup.")) {
+                    // Shamrock: open the Settings-themed backup screen instead of GMS's.
+                    intent = new Intent(Intent.ACTION_MAIN);
+                    intent.setComponent(new ComponentName(mContext,
+                            "com.android.settings.Settings$PrivacySettingsActivity"));
+                } else {
+                    intent = tileIntent;
+                }
+                intent.putExtra(MetricsFeatureProvider.EXTRA_SOURCE_METRICS_CATEGORY,
+                        sourceMetricsCategory);
+                if (action != null && intent == tileIntent) {
+                    intent.setAction(action);
+                }
+                pref.setOnPreferenceClickListener(preference -> {
+                    launchIntentOrSelectProfile(activity, tile, intent, sourceMetricsCategory);
+                    return true;
+                });
+            }""",
+        "backup tile redirects to Settings theme")
+
+    # --- Google homepage tile: keep original tile background, render inner G white.
+    replace_source(
+        "packages/apps/Settings/src/com/android/settings/dashboard/DashboardFeatureProviderImpl.java",
+        """            if (forceRoundedIcon
+                    && !TextUtils.equals(mContext.getPackageName(), tile.getPackageName())) {
+                iconDrawable = new AdaptiveIcon(mContext, iconDrawable);
+                ((AdaptiveIcon) iconDrawable).setBackgroundColor(mContext, tile);
+            }""",
+        """            if (forceRoundedIcon
+                    && !TextUtils.equals(mContext.getPackageName(), tile.getPackageName())) {
+                iconDrawable = new AdaptiveIcon(mContext, iconDrawable);
+                ((AdaptiveIcon) iconDrawable).setBackgroundColor(mContext, tile);
+                final ComponentName tileComponent = tile.getIntent() != null
+                        ? tile.getIntent().getComponent() : null;
+                final boolean shamrockGoogleTile = tileComponent != null
+                        && "com.google.android.gms".equals(tileComponent.getPackageName())
+                        && tileComponent.getClassName() != null
+                        && tileComponent.getClassName().contains(".GoogleSettings");
+                if (shamrockGoogleTile) {
+                    // Shamrock: keep the original tile background; tint the inner G white.
+                    ((AdaptiveIcon) iconDrawable).getDrawable(1).setColorFilter(
+                            android.graphics.Color.WHITE,
+                            android.graphics.PorterDuff.Mode.SRC_IN);
+                }
+            }""",
+        "Google homepage tile original background with white G")
+
+    # --- Android Auto row in Connection preferences, opens Gearhead settings.
+    replace_source(
+        "packages/apps/Settings/res/xml/connected_devices_advanced.xml",
+        """    <com.android.settingslib.RestrictedPreference
+        android:key="connected_device_printing"
+        android:title="@string/print_settings"
+        android:summary="@string/summary_placeholder"
+        android:icon="@*android:drawable/ic_settings_print"
+        android:fragment="com.android.settings.print.PrintSettingsFragment"
+        android:order="-3"/>""",
+        """    <com.android.settingslib.RestrictedPreference
+        android:key="connected_device_printing"
+        android:title="@string/print_settings"
+        android:summary="@string/summary_placeholder"
+        android:icon="@*android:drawable/ic_settings_print"
+        android:fragment="com.android.settings.print.PrintSettingsFragment"
+        android:order="-3"/>
+
+    <Preference
+        android:key="shamrock_android_auto"
+        android:title="@string/shamrock_android_auto_title"
+        android:icon="@drawable/ic_shamrock_android_auto"
+        android:order="-2">
+        <intent
+            android:action="com.google.android.projection.gearhead.SETTINGS"
+            android:targetPackage="com.google.android.projection.gearhead"
+            android:targetClass="com.google.android.projection.gearhead.companion.settings.DefaultSettingsActivity" />
+    </Preference>""",
+        "add Android Auto connection preference")
+    auto_vec = os.path.join(ROOT, "packages/apps/Settings/res/drawable/ic_shamrock_android_auto.xml")
+    auto_vec_data = """<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?android:attr/colorControlNormal">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M18.92,6.01C18.72,5.42 18.16,5 17.5,5h-11c-0.66,0 -1.21,0.42 -1.42,1.01L3,12v8c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-1h12v1c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-8l-2.08,-5.99zM6.5,16c-0.83,0 -1.5,-0.67 -1.5,-1.5S5.67,13 6.5,13s1.5,0.67 1.5,1.5S7.33,16 6.5,16zM17.5,16c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5 1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5zM5,11l1.5,-4.5h11L19,11H5z" />
+</vector>
+"""
+    if not os.path.isfile(auto_vec) or open(auto_vec, encoding="utf-8").read() != auto_vec_data:
+        open(auto_vec, "w", encoding="utf-8").write(auto_vec_data)
+        print("[shamrock-settings] wrote Android Auto icon", file=sys.stderr)
+    add_rom_strings("packages/apps/Settings/res/values/strings.xml",
+                    {"shamrock_android_auto_title": "Android Auto"})
+    add_rom_strings("packages/apps/Settings/res/values-tr/strings.xml",
+                    {"shamrock_android_auto_title": "Android Auto"})
+
+    # --- Backup helper always uses the Settings-themed native screen.
+    replace_source(
+        "packages/apps/Settings/src/com/android/settings/backup/BackupSettingsHelper.java",
+        """    public Intent getIntentForBackupSettings() {
+        Intent intent;
+        if (isIntentProvidedByTransport()) {
+            intent = getIntentForBackupSettingsFromTransport();
+        } else {
+            Log.e(TAG, "Backup transport has not provided an intent"
+                    + " or the component for the intent is not found!");
+            intent = getIntentForDefaultBackupSettings();
+        }
+        return intent;
+    }""",
+        """    public Intent getIntentForBackupSettings() {
+        // Shamrock: always open the Settings-themed native backup screen instead of
+        // the GMS backup activity (which does not follow the Settings theme).
+        return getIntentForDefaultBackupSettings();
+    }""",
+        "backup helper native Settings screen")
+
+    # --- About PixelOS: remove bottom note, drop Poco X3 wording, developer opens GitHub.
+    replace_source(
+        "packages/apps/Settings/src/com/android/settings/deviceinfo/aboutphone/MyDeviceInfoFragment.java",
+        """            Preference kernel = findPreference("rom_kernel");
+            if (kernel != null) {
+                kernel.setSummary(System.getProperty("os.version",
+                        getString(R.string.shamrock_rom_kernel_value)));
+            }
+        }""",
+        """            Preference kernel = findPreference("rom_kernel");
+            if (kernel != null) {
+                kernel.setSummary(System.getProperty("os.version",
+                        getString(R.string.shamrock_rom_kernel_value)));
+            }
+            Preference developer = findPreference("rom_developer");
+            if (developer != null) {
+                developer.setSelectable(true);
+                developer.setOnPreferenceClickListener(pref -> {
+                    final Intent intent = new Intent(Intent.ACTION_VIEW,
+                            android.net.Uri.parse("https://github.com/adilaytanofficial"));
+                    try {
+                        startActivity(intent);
+                    } catch (android.content.ActivityNotFoundException ignored) {
+                    }
+                    return true;
+                });
+            }
+        }""",
+        "about pixelos developer github link")
+    replace_source(
+        "packages/apps/Settings/res/xml/rom_info.xml",
+        """    <Preference
+        android:key="rom_developer"
+        android:title="@string/shamrock_rom_developer_title"
+        android:summary="@string/shamrock_rom_developer_value"
+        android:selectable="false"
+        settings:enableCopying="true" />""",
+        """    <Preference
+        android:key="rom_developer"
+        android:title="@string/shamrock_rom_developer_title"
+        android:summary="@string/shamrock_rom_developer_value" />""",
+        "about pixelos developer selectable")
+    replace_source(
+        "packages/apps/Settings/res/xml/rom_info.xml",
+        """    <Preference
+        android:key="rom_note"
+        android:title="@string/shamrock_rom_note"
+        android:selectable="false" />
+</PreferenceScreen>""",
+        """</PreferenceScreen>""",
+        "about pixelos remove bottom note")
+    replace_source(
+        "packages/apps/Settings/res/values/strings.xml",
+        """    <string name="shamrock_rom_design_value">Android 17 / Poco X3 inspired design</string>""",
+        """    <string name="shamrock_rom_design_value">Android 17 inspired design</string>""",
+        "about pixelos english design label")
+    replace_source(
+        "packages/apps/Settings/res/values-tr/strings.xml",
+        """    <string name="shamrock_rom_design_value">Android 17 / Poco X3 ilhamlı tasarım</string>""",
+        """    <string name="shamrock_rom_design_value">Android 17 ilhamlı tasarım</string>""",
+        "about pixelos turkish design label")
+    # Keep shamrock_rom_note string resources defined (even though the UI row is removed)
+    # so resource IDs stay aligned with already-parsed package state after APK updates.
 
 
 def main():
@@ -3519,6 +4342,8 @@ def main():
         return 1
     apply_poco_round2()
     apply_round4_fixes()
+    apply_round5_fixes()
+    apply_round6_fixes()
     return 0
 
 

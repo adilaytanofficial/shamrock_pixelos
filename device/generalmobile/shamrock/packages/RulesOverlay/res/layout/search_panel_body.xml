@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.v4.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@*com.google.android.settings.intelligence:id/main_content_scrollable_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#ff1f1f1f"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#ff1f1f1f">
+
+        <TextView
+            android:id="@*com.google.android.settings.intelligence:id/recent_searches_title"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="40dp"
+            android:paddingEnd="32dp"
+            android:text="@*com.google.android.settings.intelligence:string/recent_searches_title"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-medium"
+            android:textColor="#ff8ab4f8" />
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:id="@*com.google.android.settings.intelligence:id/search_suggestion_layout"
+            android:paddingTop="16dp"
+            android:paddingBottom="8dp"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp">
+
+            <TextView
+                android:id="@*com.google.android.settings.intelligence:id/search_suggestion_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@*com.google.android.settings.intelligence:string/search_suggestion_message"
+                android:textSize="14sp"
+                android:fontFamily="google-sans"
+                android:textColor="#ffe8eaed" />
+
+            <TextView
+                android:id="@*com.google.android.settings.intelligence:id/search_suggestion_query"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="14sp"
+                android:fontFamily="google-sans-medium"
+                android:textColor="#ff8ab4f8" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@*com.google.android.settings.intelligence:id/layout_results"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <android.support.v7.widget.RecyclerView
+                android:scrollbarStyle="outsideOverlay"
+                android:id="@*com.google.android.settings.intelligence:id/list_results"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#ff1f1f1f"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp"
+                android:clipToPadding="false"
+                android:scrollbars="vertical" />
+
+            <include layout="@*com.google.android.settings.intelligence:layout/search_no_result" />
+            <include layout="@*com.google.android.settings.intelligence:layout/search_no_result_v2" />
+        </FrameLayout>
+    </LinearLayout>
+</android.support.v4.widget.NestedScrollView>

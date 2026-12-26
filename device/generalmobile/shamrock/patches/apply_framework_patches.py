@@ -98,3 +98,20 @@ patch_file(
     ["zip, librarySearchPath, libraryPermittedPath, parent,"],
     "ApplicationLoaders",
 )
+
+
+SETTINGS_PROVIDER = "frameworks/base/core/java/android/provider/Settings.java"
+patch_file(
+    SETTINGS_PROVIDER,
+    [
+        (
+            "        public static final int SHOW_ROTATION_SUGGESTIONS_DEFAULT =\n"
+            "                SHOW_ROTATION_SUGGESTIONS_ENABLED;",
+            "        public static final int SHOW_ROTATION_SUGGESTIONS_DEFAULT =\n"
+            "                SHOW_ROTATION_SUGGESTIONS_DISABLED;",
+        ),
+    ],
+    ["public static final int SHOW_ROTATION_SUGGESTIONS_DEFAULT =\n"
+     "                SHOW_ROTATION_SUGGESTIONS_DISABLED;"],
+    "Settings rotation suggestion default",
+)

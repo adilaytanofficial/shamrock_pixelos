@@ -150,6 +150,97 @@ if [ ! -f "$TZ_MARKER" ]; then
     chmod 600 "$TZ_MARKER"
 fi
 
+setup_rules_flags() {
+    # Enable Settings Intelligence Routines (System > Rules / Kurallar) flags and
+    # components. Flags live in the package's SharedPreferences file.
+    PKG=com.google.android.settings.intelligence
+    [ -f /data/system/packages.list ] || return 0
+    RUID=$(/system/bin/awk -v p="$PKG" '$1 == p { print $2; exit }' /data/system/packages.list 2>/dev/null)
+    [ -n "$RUID" ] || return 0
+    APPDIR=/data/user/0/$PKG
+    i=0
+    while [ ! -d "$APPDIR" ] && [ "$i" -lt 30 ]; do
+        sleep 1
+        i=$((i + 1))
+    done
+    [ -d "$APPDIR" ] || return 0
+    PREFS="$APPDIR/shared_prefs/SettingsGoogleIntelligenceSharedPrefFile.xml"
+    if [ ! -f "$PREFS" ] || ! /system/bin/grep -q 'name="RoutinesPrototype__is_module_enabled" value="true"' "$PREFS" 2>/dev/null; then
+        /system/bin/am force-stop "$PKG" >/dev/null 2>&1
+        sleep 1
+        mkdir -p "$APPDIR/shared_prefs"
+        chown "$RUID:$RUID" "$APPDIR/shared_prefs" 2>/dev/null
+        chmod 771 "$APPDIR/shared_prefs" 2>/dev/null
+        cat > "$PREFS.tmp" <<'XML'
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="RoutinesPrototype__enable_naive_bootstrap_scheduler" value="true" />
+    <boolean name="RoutinesPrototype__enable_wifi_driven_bootstrap" value="true" />
+    <boolean name="RoutinesPrototype__is_action_notifications_enabled" value="true" />
+    <boolean name="RoutinesPrototype__is_activities_enabled" value="true" />
+    <boolean name="RoutinesPrototype__is_collection_enabled" value="true" />
+    <boolean name="RoutinesPrototype__is_debug_enabled" value="true" />
+    <boolean name="RoutinesPrototype__is_device_pregrant_background_location_permission_allowed" value="true" />
+    <boolean name="RoutinesPrototype__is_feedback_enabled" value="true" />
+    <boolean name="RoutinesPrototype__is_inference_notifications_enabled" value="true" />
+    <boolean name="RoutinesPrototype__is_logging_enabled" value="true" />
+    <boolean name="RoutinesPrototype__is_manual_location_rule_adding_enabled" value="true" />
+    <boolean name="RoutinesPrototype__is_module_enabled" value="true" />
+    <boolean name="RoutinesPrototype__is_routine_inference_enabled" value="true" />
+    <boolean name="RoutinesPrototype__is_routineless_user_heuristic_enabled" value="true" />
+    <boolean name="RoutinesPrototype__is_slices_enabled" value="true" />
+    <boolean name="RoutinesPrototype__is_suggest_space_enabled" value="true" />
+    <boolean name="RoutinesPrototype__squash_provider_init_errors" value="true" />
+</map>
+XML
+        chown "$RUID:$RUID" "$PREFS.tmp" 2>/dev/null
+        chmod 660 "$PREFS.tmp" 2>/dev/null
+        restorecon "$PREFS.tmp" 2>/dev/null
+        mv -f "$PREFS.tmp" "$PREFS"
+        restorecon "$PREFS" 2>/dev/null
+    fi
+    # Pre-grant the background location consent stored in the Routines module
+    # prefs so "Kural ekle" (add rule) is enabled on a fresh install instead of
+    # waiting for the in-app "Sonraki" onboarding cards.
+    MODPREFS="$APPDIR/shared_prefs/$PKG.modules.routines.PREFERENCE_FILE_KEY.xml"
+    if [ ! -f "$MODPREFS" ] || ! /system/bin/grep -q 'PREFERENCE_KEY_IS_LOCATION_CONSENT_CHANGED_BY_USER' "$MODPREFS" 2>/dev/null || ! /system/bin/grep -q 'PREFERENCE_KEY_IS_LOCATION_GRANTED_EXPLICATLY' "$MODPREFS" 2>/dev/null; then
+        /system/bin/am force-stop "$PKG" >/dev/null 2>&1
+        sleep 1
+        mkdir -p "$APPDIR/shared_prefs"
+        chown "$RUID:$RUID" "$APPDIR/shared_prefs" 2>/dev/null
+        chmod 771 "$APPDIR/shared_prefs" 2>/dev/null
+        if [ -f "$MODPREFS" ]; then
+            /system/bin/awk '
+                /PREFERENCE_KEY_IS_LOCATION_CONSENT_CHANGED_BY_USER|PREFERENCE_KEY_IS_LOCATION_GRANTED_EXPLICATLY/ { next }
+                /<\/map>/ {
+                    print "    <boolean name=\"com.google.android.settings.intelligence.modules.routines.impl.util.PREFERENCE_KEY_IS_LOCATION_CONSENT_CHANGED_BY_USER\" value=\"true\" />"
+                    print "    <boolean name=\"com.google.android.settings.intelligence.modules.routines.impl.util.PREFERENCE_KEY_IS_LOCATION_GRANTED_EXPLICATLY\" value=\"true\" />"
+                }
+                { print }
+            ' "$MODPREFS" > "$MODPREFS.tmp"
+        else
+            cat > "$MODPREFS.tmp" <<'XML'
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="com.google.android.settings.intelligence.modules.routines.impl.util.ENABLE_ROUTINE_INFERENCE" value="true" />
+    <boolean name="com.google.android.settings.intelligence.modules.routines.impl.util.PREFERENCE_KEY_IS_LOCATION_CONSENT_CHANGED_BY_USER" value="true" />
+    <boolean name="com.google.android.settings.intelligence.modules.routines.impl.util.PREFERENCE_KEY_IS_LOCATION_GRANTED_EXPLICATLY" value="true" />
+</map>
+XML
+        fi
+        chown "$RUID:$RUID" "$MODPREFS.tmp" 2>/dev/null
+        chmod 660 "$MODPREFS.tmp" 2>/dev/null
+        restorecon "$MODPREFS.tmp" 2>/dev/null
+        mv -f "$MODPREFS.tmp" "$MODPREFS"
+        restorecon "$MODPREFS" 2>/dev/null
+    fi
+    for c in RoutinesSettingsActivity RoutineEditActivity ChooseWifiActivity; do
+        /system/bin/pm enable "$PKG/$PKG.modules.routines.impl.settings.$c" >/dev/null 2>&1
+    done
+}
+
+setup_rules_flags
+
 wait_for_setup_wizard_done() {
     # Changing theme/nav overlays while Setup Wizard's illustration video is
     # active relaunches its activity and blocks in MediaPlayer.release() on the
@@ -175,11 +266,21 @@ wait_for_setup_wizard_done() {
     return 1
 }
 
+# Locale-aware Camera launcher title (Camera Go -> Camera / Kamera).
+CAM_LABEL='Camera'
+SYS_LOC=$(getprop persist.sys.locale 2>/dev/null)
+[ -n "$SYS_LOC" ] || SYS_LOC=$(getprop ro.product.locale 2>/dev/null)
+case "$SYS_LOC" in
+    tr-*|tr_*|*_TR*) CAM_LABEL='Kamera' ;;
+esac
+
 if [ ! -f "$MARKER" ]; then
     # Keep native 1080x1920 resolution (no display size/density override)
 
     # Disable the rotate-suggestion button globally (0 = off, 1 = on)
     settings put secure show_rotation_suggestions 0 2>/dev/null
+    settings put system accelerometer_rotation 0 2>/dev/null
+    settings put secure lockdown_in_power_menu 1 2>/dev/null
 
     # Config-changing first-boot work must wait until SetupWizard exits:
     # force-stopping Gboard or changing overlays while its illustration video
@@ -220,7 +321,7 @@ if [ ! -f "$MARKER" ]; then
             LUID=$(stat -c %u:%g "$LDB" 2>/dev/null)
             /system/bin/am force-stop com.google.android.apps.nexuslauncher 2>/dev/null
             sleep 1
-            if /system/bin/sqlite3 "$LDB" <<'SQL'
+            if /system/bin/sqlite3 "$LDB" <<SQL
 BEGIN;
 DELETE FROM favorites WHERE container=-101;
 INSERT INTO favorites (_id,title,intent,container,screen,cellX,cellY,spanX,spanY,itemType,appWidgetId,profileId,rank,options) VALUES
@@ -228,7 +329,7 @@ INSERT INTO favorites (_id,title,intent,container,screen,cellX,cellY,spanX,spanY
 (2,'Messages','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.apps.messaging/.ui.ConversationListActivity;end',-101,1,1,0,1,1,0,-1,0,1,0),
 (3,'Clock','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.deskclock/com.android.deskclock.DeskClock;end',-101,2,2,0,1,1,0,-1,0,2,0),
 (4,'Chrome','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.android.chrome/com.google.android.apps.chrome.Main;end',-101,3,3,0,1,1,0,-1,0,3,0),
-(5,'Camera Go','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.apps.cameralite/.capture.CaptureActivity;end',-101,4,4,0,1,1,0,-1,0,4,0);
+(5,'$CAM_LABEL','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.apps.cameralite/.capture.CaptureActivity;end',-101,4,4,0,1,1,0,-1,0,4,0);
 COMMIT;
 SQL
             then
@@ -271,15 +372,25 @@ fi
 CAM_LDB=/data/data/com.google.android.apps.nexuslauncher/databases/launcher.db
 if [ -f "$CAM_LDB" ] && [ -x /system/bin/sqlite3 ]; then
     CAM_HAS=$(/system/bin/sqlite3 "$CAM_LDB" "SELECT COUNT(*) FROM favorites WHERE container=-101 AND intent LIKE '%com.google.android.apps.cameralite%';" 2>/dev/null)
+    if [ "$CAM_HAS" = "1" ]; then
+        CAM_TITLE=$(/system/bin/sqlite3 "$CAM_LDB" "SELECT title FROM favorites WHERE container=-101 AND intent LIKE '%com.google.android.apps.cameralite%' LIMIT 1;" 2>/dev/null)
+        if [ "$CAM_TITLE" != "$CAM_LABEL" ]; then
+            CAM_TUID=$(stat -c %u:%g "$CAM_LDB" 2>/dev/null)
+            /system/bin/am force-stop com.google.android.apps.nexuslauncher 2>/dev/null
+            sleep 1
+            /system/bin/sqlite3 "$CAM_LDB" "UPDATE favorites SET title='$CAM_LABEL' WHERE container=-101 AND intent LIKE '%com.google.android.apps.cameralite%';" 2>/dev/null
+            [ -n "$CAM_TUID" ] && chown "$CAM_TUID" "$CAM_LDB" "$CAM_LDB-journal" 2>/dev/null
+        fi
+    fi
     if [ "$CAM_HAS" != "1" ]; then
         CAM_LUID=$(stat -c %u:%g "$CAM_LDB" 2>/dev/null)
         /system/bin/am force-stop com.google.android.apps.nexuslauncher 2>/dev/null
         sleep 1
-        if /system/bin/sqlite3 "$CAM_LDB" <<'SQL'
+        if /system/bin/sqlite3 "$CAM_LDB" <<SQL
 BEGIN;
 DELETE FROM favorites WHERE container=-101 AND (intent LIKE '%com.android.camera2%' OR intent LIKE '%com.google.android.apps.cameralite%');
 INSERT INTO favorites (title,intent,container,screen,cellX,cellY,spanX,spanY,itemType,appWidgetId,profileId,rank,options) VALUES
-('Camera Go','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.apps.cameralite/.capture.CaptureActivity;end',-101,4,4,0,1,1,0,-1,0,4,0);
+('$CAM_LABEL','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.apps.cameralite/.capture.CaptureActivity;end',-101,4,4,0,1,1,0,-1,0,4,0);
 COMMIT;
 SQL
         then
@@ -308,6 +419,12 @@ mkdir -p /data/system_ce/0/recent_tasks
 chown system system /data/system_ce/0/recent_tasks
 chmod 700 /data/system_ce/0/recent_tasks
 restorecon /data/system_ce/0/recent_tasks 2>/dev/null
+
+# Enable GMS feature entry points themed by ShamrockGmsOverlay so Quick Share
+# and Chromebook rows are reachable from Google Settings.
+pm enable com.google.android.gms/.nearby.sharing.main.MainActivity >/dev/null 2>&1
+pm enable com.google.android.gms/.nearby.sharing.main.SettingsMainActivity >/dev/null 2>&1
+pm enable com.google.android.gms/.auth.proximity.multidevice.SettingsMaterialNextActivity >/dev/null 2>&1
 
 for d in /sys/devices/system/cpu/cpu0/core_ctl /sys/devices/system/cpu/cpu4/core_ctl; do
     [ -d "$d" ] && echo 1 > "$d/disable" 2>/dev/null

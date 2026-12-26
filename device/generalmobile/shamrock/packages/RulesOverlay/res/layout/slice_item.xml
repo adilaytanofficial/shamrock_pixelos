@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="4dp"
+    android:minHeight="64dp"
+    android:gravity="center_vertical"
+    android:paddingStart="40dp"
+    android:paddingEnd="40dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp"
+    android:background="@*com.google.android.settings.intelligence:drawable/rounded_border">
+
+    <include layout="@*com.google.android.settings.intelligence:layout/search_icon_view" />
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1">
+
+        <androidx.slice.widget.SliceView
+            android:id="@*com.google.android.settings.intelligence:id/slice_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@*com.google.android.settings.intelligence:style/SliceViewStyle" />
+
+        <include layout="@*com.google.android.settings.intelligence:layout/search_breadcrumb_view" />
+    </LinearLayout>
+</LinearLayout>

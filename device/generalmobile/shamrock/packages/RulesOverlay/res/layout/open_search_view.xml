@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+   >
+
+    <View
+        android:id="@*com.google.android.settings.intelligence:id/open_search_view_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:alpha="0.0" />
+
+    <com.google.android.libraries.material.internal.ClippableRoundedCornerLayout
+        android:id="@*com.google.android.settings.intelligence:id/open_search_view_root"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:id="@*com.google.android.settings.intelligence:id/open_search_view_background"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#ff1f1f1f">
+
+            <View
+                android:id="@*com.google.android.settings.intelligence:id/open_search_view_status_bar_spacer"
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <FrameLayout
+                android:id="@*com.google.android.settings.intelligence:id/open_search_view_toolbar_container"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="#ff1f1f1f">
+
+                <View
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="23dp"
+                    android:background="@*com.google.android.settings.intelligence:drawable/design_fab_background"
+                    android:backgroundTint="#ff393939" />
+
+                <android.support.v7.widget.Toolbar
+                    android:layout_gravity="end"
+                    android:id="@*com.google.android.settings.intelligence:id/open_search_view_dummy_toolbar"
+                    android:visibility="gone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@*com.google.android.settings.intelligence:style/Widget.GoogleMaterial.OpenSearchView.Toolbar" />
+
+                <android.support.v7.widget.Toolbar
+                    android:id="@*com.google.android.settings.intelligence:id/open_search_view_toolbar"
+                    android:clipChildren="false"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:background="@android:color/transparent"
+                    android:elevation="0dp"
+                    style="@*com.google.android.settings.intelligence:style/Widget.GoogleMaterial.OpenSearchView.Toolbar">
+
+                    <LinearLayout
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp">
+
+                        <TextView
+                            android:id="@*com.google.android.settings.intelligence:id/open_search_view_search_prefix"
+                            android:visibility="gone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@*com.google.android.settings.intelligence:style/Widget.GoogleMaterial.OpenSearchView.Prefix" />
+
+                        <EditText
+                            android:id="@*com.google.android.settings.intelligence:id/open_search_view_edit_text"
+                            android:background="@null"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:inputType="textNoSuggestions"
+                            android:privateImeOptions="nm"
+                            android:imeOptions="actionSearch|flagNoExtractUi"
+                            android:textDirection="firstStrong"
+                            android:textSize="20sp"
+                            android:fontFamily="google-sans"
+                            android:textColor="#ffe8eaed"
+                            android:textColorHint="#ff9aa0a6" />
+
+                        <ImageButton
+                            android:id="@*com.google.android.settings.intelligence:id/open_search_view_clear_button"
+                            android:background="?android:attr/selectableItemBackgroundBorderless"
+                            android:padding="12dp"
+                            android:visibility="gone"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:layout_marginEnd="6dp"
+                            android:contentDescription="@*com.google.android.settings.intelligence:string/opensearchview_clear_text_content_description"
+                            android:src="@*com.google.android.settings.intelligence:drawable/quantum_ic_clear_vd_theme_24"
+                            android:tint="#ffbdbdbd" />
+                    </LinearLayout>
+                </android.support.v7.widget.Toolbar>
+            </FrameLayout>
+
+            <View
+                android:id="@*com.google.android.settings.intelligence:id/open_search_view_divider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#ff2f3033" />
+
+            <com.google.android.libraries.material.internal.TouchObserverFrameLayout
+                android:id="@*com.google.android.settings.intelligence:id/open_search_view_content_container"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#ff1f1f1f" />
+        </LinearLayout>
+    </com.google.android.libraries.material.internal.ClippableRoundedCornerLayout>
+</merge>
