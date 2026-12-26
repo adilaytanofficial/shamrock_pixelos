@@ -578,8 +578,9 @@ service qcom-sh /vendor/bin/init.qcom.sh
     group root system radio
     oneshot
 
-# FM radio: libfmjni starts this and waits for vendor.hw.fm.init=1
-service vendor.fm /vendor/bin/sh -c "echo 1 > /sys/module/radio_iris_transport/parameters/fmsmd_set && setprop vendor.hw.fm.init 1"
+# FM radio: libfmjni starts this and waits for vendor.hw.fm.init=1. Open the SMD channel only once
+# per boot: a second write of 1 makes the driver drop its handle and every FM command times out.
+service vendor.fm /vendor/bin/sh -c "getprop vendor.fm.smd | grep -q 1 || { echo 1 > /sys/module/radio_iris_transport/parameters/fmsmd_set && setprop vendor.fm.smd 1; }; setprop vendor.hw.fm.init 1"
     class late_start
     user system
     group system
