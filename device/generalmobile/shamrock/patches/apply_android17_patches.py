@@ -378,6 +378,11 @@ def patch_charging_animation():
     if old in a: a = a.replace(old, '            params.height = WindowManager.LayoutParams.MATCH_PARENT;\n            params.width = WindowManager.LayoutParams.MATCH_PARENT;\n            params.format = PixelFormat.TRANSLUCENT;', 1)
     old2 = '            params.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE\n                    | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE\n                    | WindowManager.LayoutParams.FLAG_DIM_BEHIND;'
     if old2 in a: a = a.replace(old2, '            params.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE\n                    | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE\n                    | WindowManager.LayoutParams.FLAG_DIM_BEHIND\n                    | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN\n                    | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS;', 1)
+    # Draw above the navigation bar so the gesture handle does not show over the animation.
+    nav_old = "params.type = WindowManager.LayoutParams.TYPE_KEYGUARD_DIALOG;"
+    nav_new = ("params.type = WindowManager.LayoutParams.TYPE_NAVIGATION_BAR_PANEL;\n"
+               "            params.setFitInsetsTypes(0);")
+    if nav_old in a: a = a.replace(nav_old, nav_new, 1)
     if "params.dimAmount = .3f;" in a: a = a.replace("params.dimAmount = .3f;", "params.dimAmount = 0f;", 1)
     open(anim_path, "w").write(a)
 

@@ -198,3 +198,6 @@ persist.usb.hvdcp.detect=true
 persist.sys.usb.config=adb
 persist.service.adb.enable=1
 sys.usb.configfs=0
+
+# Hardware composition: CAF HWC keeps MDP composition off unless this is set
+persist.hwc.mdpcomp.enable=true

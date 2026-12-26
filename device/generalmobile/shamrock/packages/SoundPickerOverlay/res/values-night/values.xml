@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Black window behind the gesture handle, matching the screen. -->
+    <style name="Theme.Base" parent="@*com.google.android.soundpicker:style/Theme.AppCompat.DayNight">
+        <item name="android:alertDialogTheme">@*com.google.android.soundpicker:style/Theme.AlertDialog</item>
+        <item name="android:actionBarStyle">@*com.google.android.soundpicker:style/Theme.ActionBar</item>
+        <item name="android:statusBarColor">@*com.google.android.soundpicker:color/status_bar_color</item>
+        <item name="android:navigationBarColor">@*com.google.android.soundpicker:color/navigation_bar_color</item>
+        <item name="android:colorEdgeEffect">@*com.google.android.soundpicker:color/color_edge_effect</item>
+        <item name="android:windowLightStatusBar">@*com.google.android.soundpicker:bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@*com.google.android.soundpicker:bool/light_system_bars</item>
+        <item name="*com.google.android.soundpicker:actionBarTheme">@*com.google.android.soundpicker:style/Theme.ActionBar</item>
+        <item name="*com.google.android.soundpicker:colorAccent">@*com.google.android.soundpicker:color/blue_accent</item>
+        <item name="*com.google.android.soundpicker:colorControlNormal">@*com.google.android.soundpicker:color/color_control_normal</item>
+        <item name="*com.google.android.soundpicker:colorPrimaryDark">@*com.google.android.soundpicker:color/color_primary_dark</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+    <!-- White app bar title and icons; accent stays blue elsewhere. -->
+    <style name="Theme.ActionBar" parent="@*com.google.android.soundpicker:style/Widget.AppCompat.ActionBar">
+        <item name="android:textColorPrimary">@android:color/white</item>
+        <item name="android:actionMenuTextAppearance">@*com.google.android.soundpicker:style/ActionBarMenuTextAppearance</item>
+        <item name="android:actionMenuTextColor">@*com.google.android.soundpicker:color/save_selector</item>
+        <item name="android:fontFamily">@*com.google.android.soundpicker:font/google_sans_medium</item>
+        <item name="android:colorControlNormal">@android:color/white</item>
+        <item name="*com.google.android.soundpicker:colorControlNormal">@android:color/white</item>
+        <item name="*com.google.android.soundpicker:colorPrimary">@*com.google.android.soundpicker:color/action_bar_color</item>
+        <item name="*com.google.android.soundpicker:popupTheme">@*com.google.android.soundpicker:style/Theme.Popup</item>
+    </style>
+</resources>
