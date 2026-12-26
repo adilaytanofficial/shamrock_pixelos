@@ -382,34 +382,6 @@ def patch_qs_tiles():
             print(f"[shamrock-a17] patched {fn}", file=sys.stderr)
 
 
-FM = os.path.join(ROOT, "packages/apps/FMRadio")
-FM_ASSETS = os.path.join(ROOT, "device/generalmobile/shamrock/patches/android17_assets/fmradio")
-
-
-def patch_fmradio_icon():
-    for rel in (
-        "res/drawable/ic_launcher_background.xml",
-        "res/drawable/ic_launcher_foreground.xml",
-        "res/mipmap-anydpi-v26/ic_launcher.xml",
-    ):
-        src = os.path.join(FM_ASSETS, rel)
-        dst = os.path.join(FM, rel)
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        data = open(src, "rb").read()
-        if not os.path.isfile(dst) or open(dst, "rb").read() != data:
-            open(dst, "wb").write(data)
-            print(f"[shamrock-a17] copied FMRadio asset {rel}", file=sys.stderr)
-    manifest = os.path.join(FM, "AndroidManifest.xml")
-    data = open(manifest).read()
-    if 'android:icon="@drawable/ic_launcher"' in data:
-        data = data.replace('android:icon="@drawable/ic_launcher"',
-                            'android:icon="@mipmap/ic_launcher"', 1)
-        open(manifest, "w").write(data)
-        print("[shamrock-a17] patched FMRadio manifest icon", file=sys.stderr)
-    elif 'android:icon="@mipmap/ic_launcher"' not in data:
-        print("[shamrock-a17] WARN FMRadio manifest icon patch failed", file=sys.stderr)
-
-
 def patch_power_menu_centering():
     grid_content = '<?xml version="1.0" encoding="utf-8"?>\n<LinearLayout\n    xmlns:android="http://schemas.android.com/apk/res/android"\n    xmlns:app="http://schemas.android.com/apk/res-auto"\n    android:id="@+id/global_actions_container"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent"\n    android:orientation="vertical"\n    android:gravity="center">\n\n  <com.android.systemui.globalactions.GlobalActionsFlatLayout\n      android:id="@id/global_actions_view"\n      android:layout_width="wrap_content"\n      android:layout_height="wrap_content"\n      android:layout_gravity="center"\n      android:layout_marginStart="@dimen/global_actions_side_margin"\n      android:orientation="vertical"\n      android:theme="@style/qs_theme"\n      android:clipChildren="false"\n      android:clipToPadding="false">\n\n    <GridLayout\n        android:id="@android:id/list"\n        android:layout_width="wrap_content"\n        android:layout_height="wrap_content"\n        android:layout_gravity="center_horizontal"\n        android:columnCount="2"\n        android:orientation="horizontal"\n        android:useDefaultMargins="false">\n\n      <RelativeLayout\n          android:id="@+id/global_actions_overflow_button"\n          android:layout_width="0dp"\n          android:layout_height="0dp"\n          android:visibility="gone" />\n    </GridLayout>\n  </com.android.systemui.globalactions.GlobalActionsFlatLayout>\n\n  <androidx.constraintlayout.widget.ConstraintLayout\n      android:id="@+id/global_actions_lock_message_container"\n      android:layout_width="match_parent"\n      android:layout_height="match_parent"\n      android:visibility="gone">\n    <TextView\n        android:id="@+id/global_actions_lock_message"\n        style="@style/TextAppearance.Control.Title"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:layout_marginHorizontal="@dimen/global_actions_side_margin"\n        android:drawablePadding="12dp"\n        android:gravity="center"\n        android:text="@string/global_action_lock_message"\n        app:layout_constraintBottom_toBottomOf="parent"\n        app:layout_constraintTop_toTopOf="parent"\n        app:layout_constraintVertical_bias="0.35"/>\n  </androidx.constraintlayout.widget.ConstraintLayout>\n\n  <com.android.systemui.globalactions.MinHeightScrollView\n      android:id="@+id/global_actions_scroll"\n      android:layout_width="match_parent"\n      android:layout_height="match_parent"\n      android:orientation="vertical"\n      android:visibility="gone"\n      android:scrollbars="none">\n\n    <LinearLayout\n        android:id="@+id/global_actions_grid_root"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:clipChildren="false"\n        android:orientation="vertical"\n        android:clipToPadding="false">\n\n      <FrameLayout\n          android:id="@+id/global_actions_wallet"\n          android:layout_width="match_parent"\n          android:layout_height="wrap_content"/>\n\n      <LinearLayout\n          android:id="@+id/global_actions_controls"\n          android:layout_width="match_parent"\n          android:layout_height="wrap_content"\n          android:orientation="vertical"/>\n\n    </LinearLayout>\n  </com.android.systemui.globalactions.MinHeightScrollView>\n</LinearLayout>\n'
     item_content = '<?xml version="1.0" encoding="utf-8"?>\n<com.android.systemui.globalactions.GlobalActionsItem\n    xmlns:android="http://schemas.android.com/apk/res/android"\n    android:layout_width="112dp"\n    android:layout_height="wrap_content"\n    android:layout_margin="4dp"\n    android:gravity="center_horizontal"\n    android:orientation="vertical"\n    android:paddingTop="6dp"\n    android:paddingBottom="6dp"\n    android:background="@android:color/transparent"\n    android:stateListAnimator="@anim/control_state_list_animator">\n    <FrameLayout\n        android:layout_width="72dp"\n        android:layout_height="72dp">\n        <ImageView\n            android:id="@*android:id/icon"\n            android:layout_width="36dp"\n            android:layout_height="36dp"\n            android:layout_gravity="center"\n            android:scaleType="centerInside"\n            android:tint="#FFFFFFFF" />\n    </FrameLayout>\n    <TextView\n        android:id="@*android:id/message"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:layout_marginTop="8dp"\n        android:singleLine="true"\n        android:ellipsize="end"\n        android:textSize="12sp"\n        android:fontFamily="google-sans-medium"\n        android:gravity="center"\n        android:textColor="#FFFFFFFF"\n        android:maxLines="1" />\n</com.android.systemui.globalactions.GlobalActionsItem>\n'
@@ -576,7 +548,6 @@ def main():
     patch_volte_icon()
     patch_hide_lte_label()
     patch_qs_tiles()
-    patch_fmradio_icon()
     patch_power_menu_centering()
     patch_charging_animation()
     patch_color_fade()

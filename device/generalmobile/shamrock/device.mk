@@ -215,11 +215,6 @@ PRODUCT_PACKAGES += \
     libbt-vendor \
     libbthost_if
 
-# FM Radio (QCOM Iris /dev/radio0 V4L2)
-PRODUCT_PACKAGES += \
-    FMRadio \
-    libfmjni
-
 # Dolby Atmos control app/service
 PRODUCT_PACKAGES += \
     DolbyAtmos
