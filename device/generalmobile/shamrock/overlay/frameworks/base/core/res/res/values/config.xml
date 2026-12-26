@@ -606,4 +606,6 @@
     <!-- Device supports Sustained Performance Mode-->
     <bool name="config_sustainedPerformanceModeSupported">false</bool>
 
+    <string name="config_bodyFontFamily" translatable="false">google-sans-text</string>
+    <string name="config_bodyFontFamilyMedium" translatable="false">google-sans-text-medium</string>
 </resources>

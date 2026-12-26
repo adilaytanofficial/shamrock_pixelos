@@ -23,3 +23,55 @@ if os.path.isfile(FONTS_XML):
 else:
     print("[shamrock-fonts] ERROR: fonts.xml missing", file=sys.stderr)
     sys.exit(1)
+
+# --- Same UI fonts as the reference phone, and no fonts nothing uses ----------------------
+def edit(path, func, label):
+    full = os.path.join(ROOT, path)
+    if not os.path.isfile(full):
+        print(f"[shamrock-fonts] WARN: missing {path}", file=sys.stderr)
+        return
+    old = open(full, encoding="utf-8").read()
+    new = func(old)
+    if new != old:
+        open(full, "w", encoding="utf-8").write(new)
+        print(f"[shamrock-fonts] {label}", file=sys.stderr)
+
+
+THEME_FAMILIES = ("arbutus-slab", "lustria", "lato", "rubik", "zilla-slab-medium", "karla",
+                  "fraunces", "big-shoulders-text", "barlow")
+THEME_FILES = r"(?:ArbutusSlab|Lustria|Lato|Rubik|ZillaSlab|Karla|Fraunces|BigShouldersText|Barlow)-\w+\.ttf"
+
+
+def customization(data):
+    with open(os.path.join(os.path.dirname(__file__), "google_sans_text.xml"), encoding="utf-8") as f:
+        text_family = f.read().rstrip("\n")
+    data = re.sub(r'[ \t]*<family [^>]*name="google-sans-text">.*?</family>',
+                  lambda _: text_family, data, count=1, flags=re.S)
+    for name in THEME_FAMILIES:
+        data = re.sub(r'[ \t]*<family(-list)? [^>]*name="%s">.*?</family(-list)?>\n' % name,
+                      "", data, flags=re.S)
+    return data
+
+
+def drop_modules(data, pattern):
+    """Remove the matching entries from PRODUCT_PACKAGES lists, then any list left empty."""
+    data = re.sub(r"^[ \t]*(?:%s)[ \t]*\\?\n" % pattern, "", data, flags=re.M)
+    data = re.sub(r"\\\n(?=[ \t]*\n|\Z)", "\n", data)
+    return re.sub(r"(?:^#[^\n]*\n)?^PRODUCT_PACKAGES \+= \\?\n(?=\n|\Z)\n?", "", data, flags=re.M)
+
+
+edit("vendor/aosp/fonts/fonts_customization.xml", customization, "customization: reference fonts")
+edit("vendor/aosp/config/fonts.mk",
+     lambda d: drop_modules(d, THEME_FILES + r"|GoogleSans-(?:Bold|BoldItalic|Medium|MediumItalic)\.ttf"),
+     "dropped unused product fonts")
+edit("vendor/aosp/config/rro_overlays.mk",
+     lambda d: drop_modules(d, r"Font\w+Overlay"), "dropped font style overlays")
+edit("frameworks/base/packages/overlays/Android.mk",
+     lambda d: drop_modules(d, "FontNotoSerifSourceOverlay"), "dropped Noto Serif style overlay")
+edit("external/roboto-fonts/fonts.mk",
+     lambda d: drop_modules(d, r"Roboto-(?!Regular)\w+\.ttf"), "dropped static Roboto files")
+edit("external/noto-fonts/fonts.mk",
+     lambda d: drop_modules(d, r"NotoSansJavanese-Regular\.otf"), "dropped unreferenced Javanese font")
+edit("frameworks/base/data/fonts/Android.mk",
+     lambda d: d.replace("DroidSans-Bold.ttf,Roboto-Bold.ttf", "DroidSans-Bold.ttf,Roboto-Regular.ttf"),
+     "DroidSans-Bold -> Roboto-Regular")

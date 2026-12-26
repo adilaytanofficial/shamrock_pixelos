@@ -3680,37 +3680,6 @@ def apply_round5_fixes():
     }""",
         "app counter progress callback")
 
-    replace_source("packages/apps/Settings/src/com/android/settings/applications/AllAppsInfoPreferenceController.java",
-        """        mPreference.setVisible(true);
-        // Show total number of installed apps as See all's summary.
-        new InstalledAppCounter(mContext, InstalledAppCounter.IGNORE_INSTALL_REASON,
-                mContext.getPackageManager()) {
-            @Override
-            protected void onCountComplete(int num) {
-                mPreference.setSummary(mContext.getString(R.string.apps_summary, num));
-            }
-        }.execute();""",
-        """        mPreference.setVisible(true);
-        // Shamrock: show the count while it is being loaded asynchronously.
-        mPreference.setSummary(mContext.getString(R.string.apps_summary, 0));
-        new InstalledAppCounter(mContext, InstalledAppCounter.IGNORE_INSTALL_REASON,
-                mContext.getPackageManager()) {
-            @Override
-            protected void onCountProgress(int num) {
-                if (mPreference != null) {
-                    mPreference.setSummary(mContext.getString(R.string.apps_summary, num));
-                }
-            }
-
-            @Override
-            protected void onCountComplete(int num) {
-                if (mPreference != null) {
-                    mPreference.setSummary(mContext.getString(R.string.apps_summary, num));
-                }
-            }
-        }.execute();""",
-        "app info async live app count")
-
     replace_source("packages/apps/Settings/src/com/android/settings/applications/RecentAppsPreferenceController.java",
         """        new InstalledAppCounter(mContext, InstalledAppCounter.IGNORE_INSTALL_REASON,
                 mContext.getPackageManager()) {
@@ -4297,6 +4266,26 @@ import java.util.Map;""",
     # so resource IDs stay aligned with already-parsed package state after APK updates.
 
 
+def apply_apps_screen():
+    """Apps screen: no recently opened list; "All apps" row with a fast app count."""
+    assets = os.path.join(ROOT, "device/generalmobile/shamrock/patches/settings_assets/apps")
+    base = "packages/apps/Settings/"
+    applications = base + "src/com/android/settings/applications/"
+    for name, directory in (
+            ("app_and_notification.xml", base + "res/xml/"),
+            ("AppAndNotificationDashboardFragment.java", applications),
+            ("AllAppsInfoPreferenceController.java", applications)):
+        with open(os.path.join(assets, name), "rb") as src:
+            data = src.read()
+        target = os.path.join(ROOT, directory + name)
+        with open(target, "rb") as dst:
+            if dst.read() == data:
+                continue
+        with open(target, "wb") as dst:
+            dst.write(data)
+        print(f"[shamrock-settings] updated apps screen {name}", file=sys.stderr)
+
+
 def main():
     path = os.path.join(ROOT, SETTINGS_HOMEPAGE)
     if not os.path.isfile(path):
@@ -4358,6 +4347,7 @@ def main():
     apply_round4_fixes()
     apply_round5_fixes()
     apply_round6_fixes()
+    apply_apps_screen()
     patch_search_slice_pairs()
     return 0
 
