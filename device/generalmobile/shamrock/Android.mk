@@ -28,6 +28,17 @@ include $(LOCAL_PATH)/prebuilt/updated_apps/Android.mk
 LOCAL_PATH := $(DEVICE_LOCAL_PATH)
 include $(LOCAL_PATH)/prebuilt/camera_go/Android.mk
 LOCAL_PATH := $(DEVICE_LOCAL_PATH)
+include $(CLEAR_VARS)
+LOCAL_MODULE := ShamrockTrichromeLibrary
+LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_CLASS := APPS
+LOCAL_MODULE_SUFFIX := $(COMMON_ANDROID_PACKAGE_SUFFIX)
+LOCAL_SRC_FILES := prebuilt/trichrome/TrichromeLibrary.apk
+LOCAL_CERTIFICATE := PRESIGNED
+LOCAL_PRODUCT_MODULE := true
+LOCAL_DEX_PREOPT := false
+include $(BUILD_PREBUILT)
+
 include $(call all-makefiles-under,$(LOCAL_PATH))
 LOCAL_PATH := $(DEVICE_LOCAL_PATH)
 
@@ -43,7 +54,7 @@ LOCAL_SRC_FILES := prebuilt/overlay/$(1).apk
 LOCAL_MODULE_PATH := $$(TARGET_OUT_PRODUCT)/overlay
 include $$(BUILD_PREBUILT)
 endef
-$(foreach o,ShamrockRulesOverlay ShamrockGmsOverlay ShamrockGearheadOverlay ShamrockCameraLabelOverlay ShamrockFilesLabelOverlay ShamrockBackIconOverlay,\
+$(foreach o,ShamrockRulesOverlay ShamrockGmsOverlay ShamrockGearheadOverlay ShamrockCameraLabelOverlay ShamrockFilesLabelOverlay ShamrockBackIconOverlay ShamrockSetupWizardOverlay ShamrockPixelSetupWizardOverlay,\
     $(eval $(call shamrock-prebuilt-overlay,$(o))))
 
 include $(CLEAR_VARS)

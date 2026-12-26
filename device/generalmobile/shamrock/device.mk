@@ -113,7 +113,9 @@ PRODUCT_PACKAGES += \
     ShamrockGearheadOverlay \
     ShamrockCameraLabelOverlay \
     ShamrockFilesLabelOverlay \
-    ShamrockBackIconOverlay
+    ShamrockBackIconOverlay \
+    ShamrockSetupWizardOverlay \
+    ShamrockPixelSetupWizardOverlay
 
 #Soong
 PRODUCT_BOARD_PLATFORM := msm8952
@@ -1124,3 +1126,7 @@ PRODUCT_COPY_FILES += \
 
 # Inherit vendor
 $(call inherit-product, vendor/generalmobile/shamrock/shamrock-vendor.mk)
+
+# WebView's 32-bit native library lives in TrichromeLibrary (Google sign-in needs it)
+$(shell /bin/bash $(LOCAL_PATH)/prebuilt/trichrome/prepare.sh)
+PRODUCT_PACKAGES += ShamrockTrichromeLibrary

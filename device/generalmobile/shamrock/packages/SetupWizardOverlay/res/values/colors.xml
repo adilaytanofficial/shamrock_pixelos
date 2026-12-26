@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SetupDesign (Glif) dark screens: same surface, card and accent colours as the other overlays. -->
+    <color name="sud_glif_background_color_dark">#ff1f1f1f</color>
+    <color name="sud_color_background_dark">#ff1f1f1f</color>
+    <color name="sud_navbar_bg_dark">#ff1f1f1f</color>
+    <color name="sud_glif_v3_nav_bar_color_dark">#ff1f1f1f</color>
+    <color name="sud_glif_edit_text_bg_dark_color">#ff393939</color>
+    <color name="sud_glif_v3_dialog_background_color_dark">#ff393939</color>
+    <color name="sud_color_accent_dark">#ff8ab4f8</color>
+    <color name="sud_color_accent_glif_dark">#ff8ab4f8</color>
+    <color name="sud_link_color_dark">#ff8ab4f8</color>
+    <color name="sud_progress_bar_color_dark">#ff8ab4f8</color>
+</resources>

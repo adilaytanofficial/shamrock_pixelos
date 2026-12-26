@@ -307,5 +307,20 @@ def main():
     return 1 if FAILED else 0
 
 
+
+
+def patch_setup_theme():
+    # The first-boot wizard shipped in the light theme; the Shamrock overlays style the dark one.
+    path = "vendor/aosp/config/common.mk"
+    try:
+        src = open(path).read()
+    except OSError:
+        return
+    old = "setupwizard.theme=glif_v3_light "
+    if old in src:
+        open(path, "w").write(src.replace(old, "setupwizard.theme=glif_v3 "))
+
+patch_setup_theme()
+
 if __name__ == "__main__":
     sys.exit(main())

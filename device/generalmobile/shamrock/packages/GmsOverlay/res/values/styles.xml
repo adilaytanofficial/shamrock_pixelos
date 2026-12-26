@@ -10,8 +10,8 @@
         <item name="android:textColorPrimary">#ffe2e2e2</item>
         <item name="android:textColorSecondary">#ffc6c6c6</item>
         <item name="android:colorAccent">#ff8ab4f8</item>
-        <item name="android:colorPrimary">#ff1f1f1f</item>
-        <item name="android:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="android:colorPrimary">@*com.google.android.gms:color/gm3_ref_palette_neutral10</item>
+        <item name="android:colorPrimaryDark">@*com.google.android.gms:color/gm3_ref_palette_neutral10</item>
         <item name="android:colorControlActivated">#ff8ab4f8</item>
         <item name="*com.google.android.gms:colorSurface">#ff1f1f1f</item>
         <item name="*com.google.android.gms:colorSurfaceContainer">#ff1f1f1f</item>
@@ -19,7 +19,7 @@
         <item name="*com.google.android.gms:colorSurfaceContainerHighest">#ff393939</item>
         <item name="*com.google.android.gms:colorOnSurface">#ffe2e2e2</item>
         <item name="*com.google.android.gms:colorOnSurfaceVariant">#ffc6c6c6</item>
-        <item name="*com.google.android.gms:colorPrimary">#ff8ab4f8</item>
+        <item name="*com.google.android.gms:colorPrimary">@*com.google.android.gms:color/gm_ref_palette_blue300</item>
         <item name="*com.google.android.gms:colorOnPrimary">#ff1f1f1f</item>
         <item name="*com.google.android.gms:colorPrimaryContainer">#ff393939</item>
         <item name="*com.google.android.gms:colorOnPrimaryContainer">#ffe2e2e2</item>
@@ -55,8 +55,8 @@
         <item name="android:textColorSecondary">#ffc6c6c6</item>
         <item name="android:textColorTertiary">#ffc6c6c6</item>
         <item name="android:colorAccent">#ff8ab4f8</item>
-        <item name="android:colorPrimary">#ff1f1f1f</item>
-        <item name="android:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="android:colorPrimary">@*com.google.android.gms:color/gm3_ref_palette_neutral10</item>
+        <item name="android:colorPrimaryDark">@*com.google.android.gms:color/gm3_ref_palette_neutral10</item>
         <item name="android:colorControlActivated">#ff8ab4f8</item>
         <item name="android:listDivider">@android:color/transparent</item>
         <item name="*com.google.android.gms:preferenceTheme">@*com.google.android.gms:style/PreferenceTheme.SettingsLib</item>
@@ -74,8 +74,8 @@
         <item name="android:textColorPrimary">#ffe2e2e2</item>
         <item name="android:textColorSecondary">#ffc6c6c6</item>
         <item name="android:colorAccent">#ff8ab4f8</item>
-        <item name="android:colorPrimary">#ff1f1f1f</item>
-        <item name="android:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="android:colorPrimary">@*com.google.android.gms:color/gm3_ref_palette_neutral10</item>
+        <item name="android:colorPrimaryDark">@*com.google.android.gms:color/gm3_ref_palette_neutral10</item>
         <item name="android:colorControlNormal">@*com.google.android.gms:color/settingslib_materialColorOutline</item>
         <item name="android:colorControlActivated">#ff8ab4f8</item>
         <item name="android:alertDialogTheme">@*com.google.android.gms:style/Theme.AlertDialog.SettingsLib</item>
@@ -93,8 +93,8 @@
         <item name="android:textColorPrimary">#ffe2e2e2</item>
         <item name="android:textColorSecondary">#ffc6c6c6</item>
         <item name="android:colorAccent">#ff8ab4f8</item>
-        <item name="android:colorPrimary">#ff1f1f1f</item>
-        <item name="android:colorPrimaryDark">#ff1f1f1f</item>
+        <item name="android:colorPrimary">@*com.google.android.gms:color/gm3_ref_palette_neutral10</item>
+        <item name="android:colorPrimaryDark">@*com.google.android.gms:color/gm3_ref_palette_neutral10</item>
         <item name="android:colorControlActivated">#ff8ab4f8</item>
         <item name="*com.google.android.gms:multideviceMaterialButton">@*com.google.android.gms:style/Widget.GoogleMaterial3.Button.TonalButton</item>
         <item name="*com.google.android.gms:multideviceMaterialButtonThemeOverlay">@*com.google.android.gms:style/ThemeOverlay.MultideviceMaterialButton.WithFocusRings</item>
