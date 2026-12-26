@@ -173,7 +173,7 @@ BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_ARCH := arm64
 
 # Kernel: prebuilt/kernel is generated from the source tree by ./build_kernel.sh
-# (shamrock_defconfig + prebuilt/dtb/shamrock.dtb). See docs/kernel.md.
+# (shamrock_defconfig + prebuilt/dtb/shamrock.dtb). See docs/WORKLOG.md (technical notes).
 TARGET_KERNEL_SOURCE := kernel/generalmobile/shamrock-108
 TARGET_KERNEL_CONFIG := shamrock_defconfig
 TARGET_KERNEL_VERSION := 3.10
