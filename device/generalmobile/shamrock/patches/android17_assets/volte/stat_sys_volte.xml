@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="27dp"
+    android:height="15dp"
+    android:viewportWidth="36"
+    android:viewportHeight="20">
+    <!-- The extra 6 units on the right keep the label apart from the signal bars. -->
+    <group android:translateY="0">
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round"
+            android:strokeLineJoin="round" android:pathData="M1,6.5 L3.5,13.5 L6,6.5" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8"
+            android:pathData="M7.2,11.2 a2.3,2.3 0 1,0 4.6,0 a2.3,2.3 0 1,0 -4.6,0" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round"
+            android:strokeLineJoin="round" android:pathData="M14,6.5 V13.5 H17.3" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round"
+            android:pathData="M19,6.5 H23.8 M21.4,6.5 V13.5" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round"
+            android:strokeLineJoin="round" android:pathData="M29,6.5 H25.8 V13.5 H29 M25.8,10 H28.4" />
+    </group>
+</vector>
