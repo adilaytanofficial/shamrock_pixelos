@@ -116,7 +116,8 @@ PRODUCT_PACKAGES += \
     ShamrockBackIconOverlay \
     ShamrockSetupWizardOverlay \
     ShamrockPixelSetupWizardOverlay \
-    ShamrockSoundPickerOverlay
+    ShamrockSoundPickerOverlay \
+    ShamrockCalculatorOverlay
 
 #Soong
 PRODUCT_BOARD_PLATFORM := msm8952

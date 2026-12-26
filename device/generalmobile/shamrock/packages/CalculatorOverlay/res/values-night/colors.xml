@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The starting window drew a white status bar; use the app's own dark surface. -->
+    <color name="status_bar_color">#ff131314</color>
+    <color name="nav_bar_color">#ff131314</color>
+</resources>
