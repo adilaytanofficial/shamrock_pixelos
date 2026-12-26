@@ -411,6 +411,20 @@ LIGHT_COLORS = {
 }
 
 
+SLICE_PROVIDER = "packages/apps/Settings/src/com/android/settings/search/SettingsSearchIndexablesProvider.java"
+
+
+def patch_search_slice_pairs():
+    """intent/wifi_calling has no slice data: search shows it as an empty card."""
+    patch_text(SLICE_PROVIDER, [(
+        "        for (Uri uri : sliceUris) {\n            cursor.newRow()\n",
+        "        for (Uri uri : sliceUris) {\n"
+        "            if (\"wifi_calling\".equals(uri.getLastPathSegment())) {\n"
+        "                continue;\n"
+        "            }\n"
+        "            cursor.newRow()\n")], "search slice pairs")
+
+
 def patch_text(path, replacements, label):
     full = os.path.join(ROOT, path)
     if not os.path.isfile(full):
@@ -4344,6 +4358,7 @@ def main():
     apply_round4_fixes()
     apply_round5_fixes()
     apply_round6_fixes()
+    patch_search_slice_pairs()
     return 0
 
 

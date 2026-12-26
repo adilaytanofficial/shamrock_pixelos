@@ -443,7 +443,7 @@ pm enable com.google.android.gms/.nearby.sharing.main.SettingsMainActivity >/dev
 pm enable com.google.android.gms/.auth.proximity.multidevice.SettingsMaterialNextActivity >/dev/null 2>&1
 # Disable Google Settings launcher entry to hide "Google Ayarları" from app drawer
 # while preserving Settings > Google tile and deep links (GoogleSettingsLink/GoogleSettingsIALink)
-pm disable-user --user 0 com.google.android.gms/.app.settings.GoogleSettingsActivity >/dev/null 2>&1
+pm disable --user 0 com.google.android.gms/.app.settings.GoogleSettingsActivity >/dev/null 2>&1
 
 for d in /sys/devices/system/cpu/cpu0/core_ctl /sys/devices/system/cpu/cpu4/core_ctl; do
     [ -d "$d" ] && echo 1 > "$d/disable" 2>/dev/null
