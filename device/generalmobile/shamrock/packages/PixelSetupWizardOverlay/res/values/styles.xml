@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The welcome screen has its own theme on a light base, whatever setupwizard.theme says. -->
+    <style name="WelcomeActivityTheme" parent="@*com.google.android.pixel.setupwizard:style/SudThemeGlifV3">
+        <item name="android:alertDialogTheme">@*com.google.android.pixel.setupwizard:style/AlertDialogTheme</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

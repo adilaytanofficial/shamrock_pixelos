@@ -11,4 +11,6 @@
     <color name="sud_color_accent_glif_dark">#ff8ab4f8</color>
     <color name="sud_link_color_dark">#ff8ab4f8</color>
     <color name="sud_progress_bar_color_dark">#ff8ab4f8</color>
+    <color name="welcome_start_button_bg_color">#ff8ab4f8</color>
+    <color name="welcome_start_button_bg_color_highlight">#ff669df6</color>
 </resources>
