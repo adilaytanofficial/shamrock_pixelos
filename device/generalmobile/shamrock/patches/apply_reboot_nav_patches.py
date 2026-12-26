@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Advanced reboot (developer option + power menu) and transparent gesture nav bar.
+"""Advanced reboot (developer option + power menu) and transparent gesture nav bar
+and no overscroll glow.
 
 Idempotent: every edit is skipped once its new text is already in the file.
 Exits non-zero if an anchor is missing.
@@ -286,10 +287,18 @@ def patch_nav_bar():
           "                    && !isGestureNavigation()\n")
 
 
+def patch_edge_effect():
+    """No overscroll glow anywhere: keep the animation state, skip the drawing."""
+    patch("frameworks/base/core/java/android/widget/EdgeEffect.java",
+          "        canvas.drawCircle(centerX, centerY, mRadius, mPaint);\n",
+          "        // shamrock: overscroll glow disabled, nothing is drawn.\n")
+
+
 def main():
     patch_power_menu()
     patch_developer_option()
     patch_nav_bar()
+    patch_edge_effect()
     for message in FAILED:
         print(f"[shamrock-reboot-nav] ERROR {message}", file=sys.stderr)
     return 1 if FAILED else 0

@@ -13,21 +13,41 @@
     android:paddingBottom="10dp"
     android:background="@*com.google.android.gms:drawable/common_account_rounded_dialog_background">
 
-    <LinearLayout
-        android:id="@*com.google.android.gms:id/icon_frame"
-        android:orientation="horizontal"
+    <!-- A row that reserves icon space but has no icon shows a generic one. The icon
+         frame covers it whenever it is visible; with the frame GONE it has no size. -->
+    <RelativeLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_vertical"
-        android:gravity="start|center_vertical">
+        android:layout_gravity="center_vertical">
 
-        <androidx.preference.internal.PreferenceImageView
-            android:id="@android:id/icon"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_marginEnd="12dp"
-            android:visibility="gone" />
-    </LinearLayout>
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_alignStart="@*com.google.android.gms:id/icon_frame"
+            android:layout_alignEnd="@*com.google.android.gms:id/icon_frame"
+            android:layout_alignTop="@*com.google.android.gms:id/icon_frame"
+            android:layout_alignBottom="@*com.google.android.gms:id/icon_frame"
+            android:paddingEnd="12dp"
+            android:src="@*com.google.android.gms:drawable/quantum_gm_ic_visibility_vd_theme_24"
+            android:tint="#ffc6c6c6"
+            android:importantForAccessibility="no" />
+
+        <LinearLayout
+            android:id="@*com.google.android.gms:id/icon_frame"
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#ff393939"
+            android:gravity="start|center_vertical">
+
+            <androidx.preference.internal.PreferenceImageView
+                android:id="@android:id/icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="12dp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </RelativeLayout>
 
     <LinearLayout
         android:orientation="vertical"
