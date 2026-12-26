@@ -386,6 +386,24 @@ def patch_charging_animation():
     if "params.dimAmount = .3f;" in a: a = a.replace("params.dimAmount = .3f;", "params.dimAmount = 0f;", 1)
     open(anim_path, "w").write(a)
 
+def patch_color_fade():
+    """Fade mode uses a colour layer with no buffers, so it must not get an EGL surface."""
+    path = os.path.join(os.environ.get("ANDROID_BUILD_TOP", os.getcwd()),
+                        "frameworks/base/services/core/java/com/android/server/display/ColorFade.java")
+    a = open(path).read()
+    old = "        // Prepare the surface for drawing.\n        if (!(createSurface() &&"
+    new = ("        // Fading only changes the alpha of a colour layer; there is nothing to render.\n"
+           "        if (mode == MODE_FADE) {\n"
+           "            if (!createSurface()) {\n"
+           "                return false;\n"
+           "            }\n"
+           "            mPrepared = true;\n"
+           "            return true;\n"
+           "        }\n\n") + old
+    if "Fading only changes the alpha" not in a and old in a:
+        open(path, "w").write(a.replace(old, new, 1))
+        print("[shamrock-a17] patched ColorFade fade mode", file=sys.stderr)
+
 def main():
     copy_assets()
     patch_wifi_icons()
@@ -395,6 +413,7 @@ def main():
     patch_fmradio_icon()
     patch_power_menu_centering()
     patch_charging_animation()
+    patch_color_fade()
     return 0
 
 if __name__ == "__main__":
