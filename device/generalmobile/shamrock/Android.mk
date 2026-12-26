@@ -43,7 +43,7 @@ LOCAL_SRC_FILES := prebuilt/overlay/$(1).apk
 LOCAL_MODULE_PATH := $$(TARGET_OUT_PRODUCT)/overlay
 include $$(BUILD_PREBUILT)
 endef
-$(foreach o,ShamrockRulesOverlay ShamrockGmsOverlay ShamrockGearheadOverlay ShamrockCameraLabelOverlay ShamrockFilesLabelOverlay,\
+$(foreach o,ShamrockRulesOverlay ShamrockGmsOverlay ShamrockGearheadOverlay ShamrockCameraLabelOverlay ShamrockFilesLabelOverlay ShamrockBackIconOverlay,\
     $(eval $(call shamrock-prebuilt-overlay,$(o))))
 
 include $(CLEAR_VARS)

@@ -111,7 +111,8 @@ PRODUCT_PACKAGES += \
     ShamrockGmsOverlay \
     ShamrockGearheadOverlay \
     ShamrockCameraLabelOverlay \
-    ShamrockFilesLabelOverlay
+    ShamrockFilesLabelOverlay \
+    ShamrockBackIconOverlay
 
 #Soong
 PRODUCT_BOARD_PLATFORM := msm8952
