@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wellbeing's resource names are obfuscated, so targets are numbers (idmap2 "id:" patch).
+     7f0d015d / 7f0d015e are the two icon+title+description row layouts. -->
+<overlay>
+    <!-- card background: replaces a plain rounded shape of the app, which the rows then use -->
+    <item target="id:7f08041b" value="@drawable/card" />
+    <item target="id:7f0d015d" value="@layout/row_card" />
+    <item target="id:7f0d015e" value="@layout/row_card_2" />
+    <!-- title+summary row, switch row, section divider -->
+    <item target="id:7f0d015f" value="@layout/row_plain" />
+    <item target="id:7f0d014e" value="@layout/row_switch" />
+    <item target="id:7f0d014f" value="@layout/row_gap" />
+</overlay>

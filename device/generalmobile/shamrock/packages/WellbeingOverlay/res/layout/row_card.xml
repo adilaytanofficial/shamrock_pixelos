@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@*com.google.android.apps.wellbeing:id/settings_icon_text_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginTop="8dp"
+    android:minHeight="72dp"
+    android:gravity="center_vertical"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp"
+    android:paddingEnd="20dp"
+    android:background="@*com.google.android.apps.wellbeing:id/usage_layout"
+    >
+    <ImageView
+        android:id="@*com.google.android.apps.wellbeing:id/icon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="20dp"
+        android:layout_centerVertical="true"
+        android:importantForAccessibility="no" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_toEndOf="@*com.google.android.apps.wellbeing:id/icon"
+        android:layout_centerVertical="true"
+        android:orientation="vertical">
+        <TextView
+            android:id="@*com.google.android.apps.wellbeing:id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#ffe2e2e2"
+            android:textSize="17sp"
+            android:fontFamily="google-sans" />
+        <TextView
+            android:id="@*com.google.android.apps.wellbeing:id/description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#ffc6c6c6"
+            android:textSize="14sp"
+            android:fontFamily="google-sans-text" />
+    </LinearLayout>
+</RelativeLayout>

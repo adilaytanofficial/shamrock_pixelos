@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginTop="8dp"
+    android:minHeight="72dp"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp"
+    android:background="@*com.google.android.apps.wellbeing:id/usage_layout"
+    android:clickable="true"
+    android:gravity="center_vertical"
+    android:orientation="vertical">
+    <TextView
+        android:id="@*com.google.android.apps.wellbeing:id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#ffe2e2e2"
+        android:textSize="17sp"
+        android:fontFamily="google-sans" />
+    <TextView
+        android:id="@*com.google.android.apps.wellbeing:id/summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#ffc6c6c6"
+        android:textSize="14sp"
+        android:fontFamily="google-sans-text" />
+</LinearLayout>

@@ -120,7 +120,8 @@ PRODUCT_PACKAGES += \
     ShamrockCalculatorOverlay \
     ShamrockIconsOverlay \
     ShamrockSettingsIconsOverlay \
-    ShamrockSystemUIIconsOverlay
+    ShamrockSystemUIIconsOverlay \
+    ShamrockWellbeingOverlay
 
 #Soong
 PRODUCT_BOARD_PLATFORM := msm8952
