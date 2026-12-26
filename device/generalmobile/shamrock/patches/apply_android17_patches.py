@@ -404,6 +404,21 @@ def patch_color_fade():
         open(path, "w").write(a.replace(old, new, 1))
         print("[shamrock-a17] patched ColorFade fade mode", file=sys.stderr)
 
+def patch_hidl_get_service_sleep():
+    """Without an enforced VINTF manifest every getService() slept 1 s (backlight off, app start)."""
+    path = os.path.join(os.environ.get("ANDROID_BUILD_TOP", os.getcwd()),
+                        "system/libhidl/transport/ServiceManagement.cpp")
+    a = open(path).read()
+    old = "    if (!kEnforceVintfManifest) {\n        ALOGE(\"getService: Potential race detected."
+    new = ("    // Declared services are waited for below, and graphics HALs are either passthrough\n"
+           "    // or absent, so only other undeclared services still need the grace period.\n"
+           "    if (!kEnforceVintfManifest && transport == Transport::EMPTY &&\n"
+           "        descriptor.find(\"android.hardware.graphics.\") != 0) {\n"
+           "        ALOGE(\"getService: Potential race detected.")
+    if old in a:
+        open(path, "w").write(a.replace(old, new, 1))
+        print("[shamrock-a17] patched HIDL getService sleep", file=sys.stderr)
+
 def main():
     copy_assets()
     patch_wifi_icons()
@@ -414,6 +429,7 @@ def main():
     patch_power_menu_centering()
     patch_charging_animation()
     patch_color_fade()
+    patch_hidl_get_service_sleep()
     return 0
 
 if __name__ == "__main__":
