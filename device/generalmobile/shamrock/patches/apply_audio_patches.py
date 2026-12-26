@@ -45,6 +45,20 @@ def main():
         ("AServiceManager_getService(kInstance.c_str()));",
          "AServiceManager_checkService(kInstance.c_str()));"),
     ], "non-blocking AIDL Power HAL lookup")
+    # Recorder apps take the FM tuner for an external microphone and select it,
+    # which records silence. Honour that choice only for the FM tuner source.
+    patch_file("frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp", [
+        ("            mAvailableInputDevices.getDeviceFromId(*selectedDeviceId);\n",
+         "            mAvailableInputDevices.getDeviceFromId(*selectedDeviceId);\n"
+         "    // Shamrock: the FM tuner is not a microphone.\n"
+         "    if (explicitRoutingDevice != nullptr &&\n"
+         "            explicitRoutingDevice->type() == AUDIO_DEVICE_IN_FM_TUNER &&\n"
+         "            attributes.source != AUDIO_SOURCE_FM_TUNER) {\n"
+         "        explicitRoutingDevice = nullptr;\n"
+         "        *selectedDeviceId = AUDIO_PORT_HANDLE_NONE;\n"
+         "        requestedDeviceId = AUDIO_PORT_HANDLE_NONE;\n"
+         "    }\n"),
+    ], "ignore FM tuner as an explicit microphone choice")
     return 0
 
 
