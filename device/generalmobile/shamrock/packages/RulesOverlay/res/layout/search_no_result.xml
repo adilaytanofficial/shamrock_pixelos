@@ -14,10 +14,10 @@
 
     <ImageView
         android:layout_gravity="center_horizontal"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@*com.google.android.settings.intelligence:drawable/empty_search_results"
-        android:tint="#ffbdbdbd"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:src="@*com.google.android.settings.intelligence:drawable/quantum_ic_search_vd_theme_24"
+        android:tint="#ff6f7378"
         android:contentDescription="@null" />
 
     <TextView

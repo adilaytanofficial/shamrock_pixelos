@@ -403,6 +403,17 @@ fi
 CAM_ICON_MARKER=/data/misc/shamrock_camgo_icon_v1
 # Invalidate stale Pixel Launcher icon cache for Files once after ROM update
 # so the ShamrockFilesLabelOverlay shows in hotseat and app drawer.
+# Settings search: group results under section labels, as on newer Pixels. The flag
+# file is created by the app itself, so on a fresh install this applies from the
+# next boot. Rewritten in place to keep the app's owner and SELinux label.
+SI_PREFS=/data/data/com.google.android.settings.intelligence/shared_prefs/SettingsGoogleIntelligenceSharedPrefFile.xml
+SI_FLAG=SearchGrouping__is_grouping_result_enabled
+if grep -q "</map>" $SI_PREFS 2>/dev/null && ! grep -q "$SI_FLAG\" value=\"true" $SI_PREFS; then
+    SI_REST=$(grep -v -e $SI_FLAG -e "</map>" $SI_PREFS)
+    printf '%s\n    <boolean name="%s" value="true" />\n</map>\n' "$SI_REST" $SI_FLAG > $SI_PREFS
+    am force-stop com.google.android.settings.intelligence
+fi
+
 FILES_ICON_MARKER=/data/misc/shamrock_files_icon_v1
 FILES_ICON_DB=/data/data/com.google.android.apps.nexuslauncher/databases/app_icons.db
 if [ ! -f "$FILES_ICON_MARKER" ] && [ -f "$FILES_ICON_DB" ] && [ -x /system/bin/sqlite3 ]; then

@@ -268,8 +268,11 @@ def patch_nav_bar():
           "    private int calculateNavigationBarColor() {\n",
           "    private boolean isGestureNavigation() {\n"
           "        // 2 == WindowManagerPolicyConstants.NAV_BAR_MODE_GESTURAL\n"
-          "        return getContext().getResources().getInteger(\n"
-          "                R.integer.config_navBarInteractionMode) == 2;\n"
+          "        // The keyboard keeps its own bar color, or the app shows through under it.\n"
+          "        return mWindow.getAttributes().type\n"
+          "                != android.view.WindowManager.LayoutParams.TYPE_INPUT_METHOD\n"
+          "                && getContext().getResources().getInteger(\n"
+          "                        R.integer.config_navBarInteractionMode) == 2;\n"
           "    }\n"
           "\n"
           "    private int calculateNavigationBarColor() {\n"

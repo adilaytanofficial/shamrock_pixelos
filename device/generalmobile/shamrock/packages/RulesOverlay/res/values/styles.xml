@@ -150,4 +150,17 @@
         <item name="*com.google.android.settings.intelligence:colorControlActivated">@*com.google.android.settings.intelligence:color/google_blue300</item>
         <item name="*com.google.android.settings.intelligence:colorControlNormal">@*com.google.android.settings.intelligence:color/google_grey400</item>
     </style>
+    <!-- Search section labels: the app applies these from code, over the layout attributes. -->
+    <style name="SearchCategoryNonTappableHeader">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">#ff8ab4f8</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">google-sans-medium</item>
+    </style>
+    <style name="SearchCategoryTappableHeader">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">#ff8ab4f8</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">google-sans-medium</item>
+    </style>
 </resources>
