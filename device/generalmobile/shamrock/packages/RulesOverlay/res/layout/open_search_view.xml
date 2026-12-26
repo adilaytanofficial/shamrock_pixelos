@@ -36,13 +36,7 @@
                 android:layout_height="56dp"
                 android:background="#ff1f1f1f">
 
-                <View
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    android:layout_gravity="start|center_vertical"
-                    android:layout_marginStart="23dp"
-                    android:background="@*com.google.android.settings.intelligence:drawable/design_fab_background"
-                    android:backgroundTint="#ff393939" />
+                
 
                 <android.support.v7.widget.Toolbar
                     android:layout_gravity="end"
@@ -104,11 +98,12 @@
                 </android.support.v7.widget.Toolbar>
             </FrameLayout>
 
+            <!-- OpenSearchView requires this id; keep it, but invisible. -->
             <View
                 android:id="@*com.google.android.settings.intelligence:id/open_search_view_divider"
                 android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="#ff2f3033" />
+                android:layout_height="0dp"
+                android:background="@android:color/transparent" />
 
             <com.google.android.libraries.material.internal.TouchObserverFrameLayout
                 android:id="@*com.google.android.settings.intelligence:id/open_search_view_content_container"

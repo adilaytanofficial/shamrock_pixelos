@@ -401,6 +401,22 @@ fi
 # Invalidate stale Pixel Launcher icon cache for Camera Go once after ROM update
 # so the Google Camera icon overlay shows in hotseat and app drawer.
 CAM_ICON_MARKER=/data/misc/shamrock_camgo_icon_v1
+# Invalidate stale Pixel Launcher icon cache for Files once after ROM update
+# so the ShamrockFilesLabelOverlay shows in hotseat and app drawer.
+FILES_ICON_MARKER=/data/misc/shamrock_files_icon_v1
+FILES_ICON_DB=/data/data/com.google.android.apps.nexuslauncher/databases/app_icons.db
+if [ ! -f "$FILES_ICON_MARKER" ] && [ -f "$FILES_ICON_DB" ] && [ -x /system/bin/sqlite3 ]; then
+    FI_LUID=$(stat -c %u:%g "$FILES_ICON_DB" 2>/dev/null)
+    FILES_ICON_HAS=$(/system/bin/sqlite3 "$FILES_ICON_DB" "SELECT COUNT(*) FROM icons WHERE componentName LIKE '%com.google.android.apps.nbu.files%';" 2>/dev/null)
+    if [ -n "$FILES_ICON_HAS" ] && [ "$FILES_ICON_HAS" != "0" ]; then
+        /system/bin/am force-stop com.google.android.apps.nexuslauncher 2>/dev/null
+        sleep 1
+        /system/bin/sqlite3 "$FILES_ICON_DB" "DELETE FROM icons WHERE componentName LIKE '%com.google.android.apps.nbu.files%';" 2>/dev/null
+        [ -n "$FI_LUID" ] && chown "$FI_LUID" "$FILES_ICON_DB" "$FILES_ICON_DB-journal" 2>/dev/null
+    fi
+    touch "$FILES_ICON_MARKER"
+    chmod 600 "$FILES_ICON_MARKER"
+fi
 CAM_ICON_DB=/data/data/com.google.android.apps.nexuslauncher/databases/app_icons.db
 if [ ! -f "$CAM_ICON_MARKER" ] && [ -f "$CAM_ICON_DB" ] && [ -x /system/bin/sqlite3 ]; then
     CI_LUID=$(stat -c %u:%g "$CAM_ICON_DB" 2>/dev/null)
@@ -425,6 +441,9 @@ restorecon /data/system_ce/0/recent_tasks 2>/dev/null
 pm enable com.google.android.gms/.nearby.sharing.main.MainActivity >/dev/null 2>&1
 pm enable com.google.android.gms/.nearby.sharing.main.SettingsMainActivity >/dev/null 2>&1
 pm enable com.google.android.gms/.auth.proximity.multidevice.SettingsMaterialNextActivity >/dev/null 2>&1
+# Disable Google Settings launcher entry to hide "Google Ayarları" from app drawer
+# while preserving Settings > Google tile and deep links (GoogleSettingsLink/GoogleSettingsIALink)
+pm disable-user --user 0 com.google.android.gms/.app.settings.GoogleSettingsActivity >/dev/null 2>&1
 
 for d in /sys/devices/system/cpu/cpu0/core_ctl /sys/devices/system/cpu/cpu4/core_ctl; do
     [ -d "$d" ] && echo 1 > "$d/disable" 2>/dev/null

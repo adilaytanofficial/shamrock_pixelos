@@ -30,6 +30,7 @@
     </style>
 
     <style name="Theme.GoogleMaterial3.DayNight.NoActionBar" parent="@*com.google.android.projection.gearhead:style/Theme.GoogleMaterial3.Dark.NoActionBar">
+        <item name="android:homeAsUpIndicator">@*com.google.android.projection.gearhead:drawable/abc_ic_ab_back_material</item>
         <item name="android:windowBackground">#ff1f1f1f</item>
         <item name="android:statusBarColor">#ff1f1f1f</item>
         <item name="android:navigationBarColor">#ff1f1f1f</item>

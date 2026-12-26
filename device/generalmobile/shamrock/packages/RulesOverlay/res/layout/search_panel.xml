@@ -26,7 +26,8 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="#ff1f1f1f"
-            android:scrollbars="none">
+            android:scrollbars="none"
+    android:overScrollMode="never">
 
             <LinearLayout
                 android:theme="@*com.google.android.settings.intelligence:style/Theme.Settings.Search"

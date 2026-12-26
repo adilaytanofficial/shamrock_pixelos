@@ -4,13 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="4dp"
-    android:minHeight="64dp"
+    android:minHeight="0dp"
     android:gravity="center_vertical"
-    android:paddingStart="40dp"
-    android:paddingEnd="40dp"
-    android:paddingTop="10dp"
-    android:paddingBottom="10dp"
-    android:background="@*com.google.android.settings.intelligence:drawable/rounded_border">
+    android:paddingStart="0dp"
+    android:paddingEnd="0dp"
+    android:paddingTop="0dp"
+    android:paddingBottom="0dp"
+    android:background="@android:color/transparent">
 
     <include layout="@*com.google.android.settings.intelligence:layout/search_icon_view" />
 
