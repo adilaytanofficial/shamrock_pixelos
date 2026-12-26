@@ -118,6 +118,7 @@ PRODUCT_PACKAGES += \
     ShamrockPixelSetupWizardOverlay \
     ShamrockSoundPickerOverlay \
     ShamrockCalculatorOverlay \
+    librtpshim_shamrock \
     ShamrockTelephonyOverlay \
     ShamrockIconsOverlay \
     ShamrockSettingsIconsOverlay \
