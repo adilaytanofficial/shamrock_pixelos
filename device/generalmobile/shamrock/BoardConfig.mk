@@ -172,8 +172,8 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_ARCH := arm64
 
-# Kernel: use the known-good prebuilt kernel. Building the source tree is
-# deferred (slow and the source-built images did not boot on this device).
+# Kernel: prebuilt/kernel is generated from the source tree by ./build_kernel.sh
+# (shamrock_defconfig + prebuilt/dtb/shamrock.dtb). See docs/kernel.md.
 TARGET_KERNEL_SOURCE := kernel/generalmobile/shamrock-108
 TARGET_KERNEL_CONFIG := shamrock_defconfig
 TARGET_KERNEL_VERSION := 3.10
