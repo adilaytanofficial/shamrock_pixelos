@@ -581,3 +581,12 @@ config SND_SOC_MSM_HDMI_CODEC_RX
 	help
 	HDMI audio drivers should be built only if the platform
         supports hdmi panel.
+
+# Board speaker amplifier. Without these symbols Kconfig silently drops the
+# defconfig lines and the loudspeaker stays off.
+config SPEAKER_EXT_PA
+	bool "External speaker amplifier (GPIO)"
+
+config SPEAKER_EXT_PA_AW8738
+	bool "External speaker amplifier is an AW8738"
+	depends on SPEAKER_EXT_PA
