@@ -244,6 +244,27 @@ def patch_signal_drawable():
         print("[shamrock-a17] patched SignalDrawable rounded bars", file=sys.stderr)
 
 
+def patch_turkish_ims_apns():
+    """IMS APN entries for the Turkish operators."""
+    p = os.path.join(ROOT, "vendor/aosp/prebuilt/common/etc/apns-conf.xml")
+    data = open(p, encoding="utf-8").read()
+    changed = False
+    for mnc, name in (("01", "Turkcell"), ("02", "Vodafone TR"), ("03", "Turk Telekom")):
+        if 'carrier="%s IMS"' % name in data:
+            continue
+        at = data.find('mcc="286" mnc="%s"' % mnc)
+        if at == -1:
+            continue
+        at = data.rindex("\n", 0, at) + 1
+        entry = ('  <apn carrier="%s IMS" mcc="286" mnc="%s" apn="ims" type="ims" '
+                 'protocol="IPV4V6" roaming_protocol="IPV4V6" />\n' % (name, mnc))
+        data = data[:at] + entry + data[at:]
+        changed = True
+    if changed:
+        open(p, "w", encoding="utf-8").write(data)
+        print("[shamrock-a17] added Turkish IMS APNs", file=sys.stderr)
+
+
 def patch_qs_tiles():
     base = os.path.join(SYS, "src/com/android/systemui/qs/tiles")
     repls = {
@@ -475,6 +496,7 @@ def main():
     patch_wifi_icons()
     patch_battery()
     patch_signal_drawable()
+    patch_turkish_ims_apns()
     patch_qs_tiles()
     patch_fmradio_icon()
     patch_power_menu_centering()

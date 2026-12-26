@@ -54,7 +54,7 @@ LOCAL_SRC_FILES := prebuilt/overlay/$(1).apk
 LOCAL_MODULE_PATH := $$(TARGET_OUT_PRODUCT)/overlay
 include $$(BUILD_PREBUILT)
 endef
-$(foreach o,ShamrockRulesOverlay ShamrockGmsOverlay ShamrockGearheadOverlay ShamrockCameraLabelOverlay ShamrockFilesLabelOverlay ShamrockBackIconOverlay ShamrockSetupWizardOverlay ShamrockPixelSetupWizardOverlay ShamrockSoundPickerOverlay ShamrockCalculatorOverlay ShamrockIconsOverlay ShamrockSettingsIconsOverlay ShamrockSystemUIIconsOverlay ShamrockWellbeingOverlay,\
+$(foreach o,ShamrockRulesOverlay ShamrockGmsOverlay ShamrockGearheadOverlay ShamrockCameraLabelOverlay ShamrockFilesLabelOverlay ShamrockBackIconOverlay ShamrockSetupWizardOverlay ShamrockPixelSetupWizardOverlay ShamrockSoundPickerOverlay ShamrockCalculatorOverlay ShamrockTelephonyOverlay ShamrockIconsOverlay ShamrockSettingsIconsOverlay ShamrockSystemUIIconsOverlay ShamrockWellbeingOverlay,\
     $(eval $(call shamrock-prebuilt-overlay,$(o))))
 
 include $(CLEAR_VARS)
@@ -105,11 +105,12 @@ $(DSP_MOUNT_POINT):
 
 IMS_LIBS := libimscamera_jni.so libimsmedia_jni.so
 IMS_SYMLINKS := $(addprefix $(TARGET_OUT_APPS_PRIVILEGED)/ims/lib/arm64/,$(notdir $(IMS_LIBS)))
-$(IMS_SYMLINKS): $(LOCAL_INSTALLED_MODULE)
-	@echo "IMS lib link: $@"
+# The JNI libraries that match ims.apk are the ones inside it; the loose blobs do not register.
+$(IMS_SYMLINKS): vendor/generalmobile/shamrock/proprietary/priv-app/ims/ims.apk
+	@echo "IMS lib extract: $@"
 	@mkdir -p $(dir $@)
-	@rm -rf $@
-	$(hide) ln -sf /system/product/lib64/$(notdir $@) $@
+	@rm -f $@
+	$(hide) unzip -p $< lib/arm64-v8a/$(notdir $@) > $@
 
 ALL_DEFAULT_INSTALLED_MODULES += $(IMS_SYMLINKS)
 
