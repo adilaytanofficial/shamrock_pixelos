@@ -180,6 +180,12 @@ def patch_battery():
                   '<dimen name="status_bar_battery_icon_height">14.0dp</dimen>', data)
     open(p, "w").write(data)
 
+SIGNAL_OLD_GEOMETRY = '        final float sx = w / 16f;\n        final float sy = h / 12f;\n'
+SIGNAL_NEW_GEOMETRY = '        // Android 17 draws these in 17x12; keep that shape inside any bounds.\n        final float dh = Math.min(h, w * 12f / 17f);\n        final float sx = dh * 17f / 12f / 16f;\n        final float sy = dh / 12f;\n        final float ox = (w - 16f * sx) / 2f;\n        final float oy = (h - dh) / 2f;\n'
+SIGNAL_OLD_RECT = '            final float l = lefts[i] * sx;\n            final float r = (lefts[i] + bw) * sx;\n            final float t = (12f - heights[i]) * sy;\n            final float b = 12f * sy;\n'
+SIGNAL_NEW_RECT = '            final float l = ox + lefts[i] * sx;\n            final float r = ox + (lefts[i] + bw) * sx;\n            final float t = oy + (12f - heights[i]) * sy;\n            final float b = oy + 12f * sy;\n'
+
+
 def patch_signal_drawable():
     p = os.path.join(ROOT, "frameworks/base/packages/SettingsLib/src/com/android/settingslib/graph/SignalDrawable.java")
     data = open(p).read()
@@ -219,8 +225,12 @@ def patch_signal_drawable():
             canvas.translate(w, 0);
             canvas.scale(-1.0f, 1.0f);
         }
-        final float sx = w / 16f;
-        final float sy = h / 12f;
+        // Android 17 draws these in 17x12; keep that shape inside any bounds.
+        final float dh = Math.min(h, w * 12f / 17f);
+        final float sx = dh * 17f / 12f / 16f;
+        final float sy = dh / 12f;
+        final float ox = (w - 16f * sx) / 2f;
+        final float oy = (h - dh) / 2f;
         final float[] heights = {5f, 7.5f, 10f, 12f};
         final float[] lefts = {0f, 4.5f, 9f, 13.5f};
         final float bw = 2.5f;
@@ -228,10 +238,10 @@ def patch_signal_drawable():
         if (lvl >= 10) lvl -= 10;
         lvl = Math.min(4, Math.max(0, lvl));
         for (int i = 0; i < 4; i++) {
-            final float l = lefts[i] * sx;
-            final float r = (lefts[i] + bw) * sx;
-            final float t = (12f - heights[i]) * sy;
-            final float b = 12f * sy;
+            final float l = ox + lefts[i] * sx;
+            final float r = ox + (lefts[i] + bw) * sx;
+            final float t = oy + (12f - heights[i]) * sy;
+            final float b = oy + 12f * sy;
             final float rad = (r - l) / 2f;
             canvas.drawRoundRect(l, t, r, b, rad, rad, i < lvl ? p : dim);
         }
@@ -263,6 +273,71 @@ def patch_turkish_ims_apns():
     if changed:
         open(p, "w", encoding="utf-8").write(data)
         print("[shamrock-a17] added Turkish IMS APNs", file=sys.stderr)
+
+
+def patch_signal_shape():
+    """Trees patched earlier: fix the bar shape and widen the icon to Android 17's 17dp."""
+    p = os.path.join(ROOT, "frameworks/base/packages/SettingsLib/src/com/android/settingslib/graph/SignalDrawable.java")
+    data = open(p).read()
+    new = data.replace(SIGNAL_OLD_GEOMETRY, SIGNAL_NEW_GEOMETRY).replace(SIGNAL_OLD_RECT, SIGNAL_NEW_RECT)
+    new = new.replace("""    public int getIntrinsicWidth() {
+        return mIntrinsicSize;""", """    public int getIntrinsicWidth() {
+        return mIntrinsicSize * 17 / 15;""")
+    if new != data:
+        open(p, "w").write(new)
+        print("[shamrock-a17] signal bars in Android 17 shape", file=sys.stderr)
+
+
+def patch_volte_icon():
+    """VoLTE status bar icon (SystemUI has none)."""
+    base = os.path.join(ROOT, "frameworks/base/packages/SystemUI")
+    assets = os.path.join(os.path.dirname(os.path.abspath(__file__)), "android17_assets/volte")
+    for name, target in (
+            ("VolteIconController.java", "src/com/android/systemui/statusbar/phone"),
+            ("stat_sys_volte.xml", "res/drawable")):
+        with open(os.path.join(assets, name), encoding="utf-8") as f:
+            data = f.read()
+        out = os.path.join(base, target, name)
+        if not os.path.isfile(out) or open(out, encoding="utf-8").read() != data:
+            open(out, "w", encoding="utf-8").write(data)
+    p = os.path.join(base, "src/com/android/systemui/statusbar/phone/PhoneStatusBarPolicy.java")
+    data = open(p, encoding="utf-8").read()
+    if "mVolteIconController" in data:
+        return
+    for old, new in (
+            ("    private final TelecomManager mTelecomManager;\n",
+             "    private final TelecomManager mTelecomManager;\n"
+             "    private final VolteIconController mVolteIconController;\n"),
+            ("            PrivacyItemController privacyItemController) {\n",
+             "            PrivacyItemController privacyItemController,\n"
+             "            VolteIconController volteIconController) {\n"
+             "        mVolteIconController = volteIconController;\n"),
+            ("        // listen for broadcasts\n",
+             "        mVolteIconController.init();\n\n        // listen for broadcasts\n")):
+        if old not in data:
+            print("[shamrock-a17] WARN VoLTE icon marker missing", file=sys.stderr)
+            return
+        data = data.replace(old, new, 1)
+    open(p, "w", encoding="utf-8").write(data)
+    print("[shamrock-a17] added VoLTE icon", file=sys.stderr)
+
+
+def patch_hide_lte_label():
+    """No "LTE" text next to the signal bars (the VoLTE icon already says it)."""
+    p = os.path.join(ROOT, "frameworks/base/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBarSignalPolicy.java")
+    data = open(p, encoding="utf-8").read()
+    old = "        state.typeId = statusType;\n"
+    new = ("        // Shamrock: no LTE label beside the signal bars.\n"
+           "        state.typeId = statusType == com.android.systemui.R.drawable.ic_lte_mobiledata\n"
+           "                || statusType == com.android.systemui.R.drawable.ic_lte_plus_mobiledata\n"
+           "                ? 0 : statusType;\n")
+    if new in data:
+        return
+    if old not in data:
+        print("[shamrock-a17] WARN mobile type marker missing", file=sys.stderr)
+        return
+    open(p, "w", encoding="utf-8").write(data.replace(old, new, 1))
+    print("[shamrock-a17] hid the LTE label", file=sys.stderr)
 
 
 def patch_qs_tiles():
@@ -497,6 +572,9 @@ def main():
     patch_battery()
     patch_signal_drawable()
     patch_turkish_ims_apns()
+    patch_signal_shape()
+    patch_volte_icon()
+    patch_hide_lte_label()
     patch_qs_tiles()
     patch_fmradio_icon()
     patch_power_menu_centering()
