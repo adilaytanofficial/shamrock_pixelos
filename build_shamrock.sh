@@ -50,6 +50,12 @@ lunch aosp_shamrock-userdebug
 mka $TARGET -j"$JOBS" 2>&1 | tee "$LOG"
 rc=${PIPESTATUS[0]}
 
+# The ROM zip gets the shamrock updater-script and the boot splash.
+if [ "$rc" = 0 ] && [ "$TARGET" = bacon ]; then
+    python3 device/generalmobile/shamrock/ota/make_zip.py 2>&1 | tee -a "$LOG"
+    rc=${PIPESTATUS[0]}
+fi
+
 echo
 if [ "$rc" -eq 0 ]; then
     echo "=== BUILD OK ($TARGET) ==="
