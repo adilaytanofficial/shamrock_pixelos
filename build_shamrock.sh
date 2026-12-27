@@ -35,6 +35,13 @@ export SKIP_ABI_CHECKS=true
 TARGET="${1:-bootimage}"
 JOBS="${2:-$(nproc)}"
 LOG="${3:-/mnt/pixelos/_tmpfix/build-$(date +%Y%m%d-%H%M%S).log}"
+
+# A full ROM carries the real date and time (zip name, updater-script, About phone).
+# Module builds keep the fixed ones above so that they stay fast.
+if [ "$TARGET" = bacon ]; then
+    export SHAMROCK_STATIC_VERSION=false
+    export BUILD_DATETIME="$(date +%s)"
+fi
 mkdir -p "$(dirname "$LOG")"
 
 echo "=== build_shamrock.sh ==="
