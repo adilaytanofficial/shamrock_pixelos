@@ -297,8 +297,19 @@ def patch_edge_effect():
           "        // shamrock: overscroll glow disabled, nothing is drawn.\n")
 
 
+def patch_shutdown_dialog():
+    """AOSP titles every reboot to recovery "Factory data reset", including the power menu's."""
+    patch(SYSUI + "/src/com/android/systemui/globalactions/GlobalActionsImpl.java",
+          "        } else if (reason != null && reason.equals(PowerManager.REBOOT_RECOVERY)) {\n"
+          "            return mContext.getString(R.string.reboot_to_reset_title);\n"
+          "        } else {\n",
+          "        } else {\n"
+          "            // Shamrock: recovery is reachable from the power menu; no factory reset title.\n")
+
+
 def main():
     patch_power_menu()
+    patch_shutdown_dialog()
     patch_developer_option()
     patch_nav_bar()
     patch_edge_effect()
