@@ -275,8 +275,14 @@ def patch_nav_bar():
           "                        R.integer.config_navBarInteractionMode) == 2;\n"
           "    }\n"
           "\n"
+          "    // Chrome does not draw under the bar; its own color matches its bottom\n"
+          "    // edge, transparency would show a second shade there.\n"
+          "    private boolean keepsOwnBarColor() {\n"
+          "        return \"com.android.chrome\".equals(getContext().getPackageName());\n"
+          "    }\n"
+          "\n"
           "    private int calculateNavigationBarColor() {\n"
-          "        if (isGestureNavigation()) {\n"
+          "        if (isGestureNavigation() && !keepsOwnBarColor()) {\n"
           "            return Color.TRANSPARENT;\n"
           "        }\n")
     patch(DECOR,
@@ -297,6 +303,23 @@ def patch_edge_effect():
           "        // shamrock: overscroll glow disabled, nothing is drawn.\n")
 
 
+def patch_setup_day_night():
+    """This setup wizard never answers isSuwDayNightEnabled, so it, Play and GMS
+    draw their setup screens light on a night-only system. Answer yes."""
+    patch("frameworks/base/core/java/android/content/ContentResolver.java",
+          "        Objects.requireNonNull(method, \"method\");\n\n        try {\n"
+          "            if (mWrapped != null) return mWrapped.call(authority, method, arg, extras);\n",
+          "        Objects.requireNonNull(method, \"method\");\n\n"
+          "        // shamrock: setup screens follow the system's night mode.\n"
+          "        if (\"isSuwDayNightEnabled\".equals(method)\n"
+          "                && \"com.google.android.setupwizard.partner\".equals(authority)) {\n"
+          "            final Bundle dayNight = new Bundle();\n"
+          "            dayNight.putBoolean(method, true);\n"
+          "            return dayNight;\n"
+          "        }\n\n        try {\n"
+          "            if (mWrapped != null) return mWrapped.call(authority, method, arg, extras);\n")
+
+
 def patch_shutdown_dialog():
     """AOSP titles every reboot to recovery "Factory data reset", including the power menu's."""
     patch(SYSUI + "/src/com/android/systemui/globalactions/GlobalActionsImpl.java",
@@ -307,9 +330,20 @@ def patch_shutdown_dialog():
           "            // Shamrock: recovery is reachable from the power menu; no factory reset title.\n")
 
 
+def patch_nav_bar_background():
+    path = os.path.join(ROOT, "frameworks/base/core/java/com/android/internal/policy/DecorView.java")
+    data = open(path, encoding="utf-8").read()
+    old = '            mBackgroundInsets = Insets.of(mLastLeftInset, 0, mLastRightInset, mLastBottomInset);\n'
+    new = '            // Shamrock: the gesture bar is forced transparent, so the window background\n            // has to reach under it; otherwise nothing is drawn there.\n            mBackgroundInsets = Insets.of(mLastLeftInset, 0, mLastRightInset,\n                    isGestureNavigation() && !keepsOwnBarColor() ? 0 : mLastBottomInset);\n'
+    if new not in data and old in data:
+        open(path, "w", encoding="utf-8").write(data.replace(old, new, 1))
+        print("[shamrock] window background reaches under the gesture bar", file=sys.stderr)
+
+
 def main():
     patch_power_menu()
     patch_shutdown_dialog()
+    patch_setup_day_night()
     patch_developer_option()
     patch_nav_bar()
     patch_edge_effect()
@@ -332,6 +366,8 @@ def patch_setup_theme():
         open(path, "w").write(src.replace(old, "setupwizard.theme=glif_v3 "))
 
 patch_setup_theme()
+patch_nav_bar_background()
+
 
 if __name__ == "__main__":
     sys.exit(main())

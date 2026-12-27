@@ -242,28 +242,26 @@ XML
 setup_rules_flags
 
 wait_for_setup_wizard_done() {
-    # Changing theme/nav overlays while Setup Wizard's illustration video is
-    # active relaunches its activity and blocks in MediaPlayer.release() on the
-    # still-busy mediaserver (ANR). Wait until Setup Wizard is no longer the
-    # resumed activity before applying those config-changing settings.
-    i=0
-    while [ "$i" -lt 900 ]; do
-        resumed=$(/system/bin/dumpsys activity activities 2>/dev/null | /system/bin/grep -m1 'ResumedActivity')
-        case "$resumed" in
-            *com.google.android.pixel.setupwizard*)
-                sleep 2
-                i=$((i + 2))
-                ;;
-            *ResumedActivity*)
-                return 0
-                ;;
-            *)
-                sleep 2
-                i=$((i + 2))
-                ;;
-        esac
+    # The wizard must be over: the launcher database does not exist before that,
+    # and changing overlays under its video relaunches it into an ANR.
+    until [ "$(settings get secure user_setup_complete)" = 1 ]; do
+        sleep 3
     done
-    return 1
+    sleep 5
+}
+
+# Gallery: skip the welcome sheet. Writing UserConsent accepts its terms,
+# including face grouping, on the owner's behalf.
+setup_gallery_welcome() {
+    APPDIR=/data/user/0/com.google.android.apps.photosgo
+    [ -d "$APPDIR" ] && [ ! -f "$APPDIR/files/UserConsent.pb" ] || return 0
+    mkdir -p "$APPDIR/files"
+    printf '\010\003\020\001' > "$APPDIR/files/UserConsent.pb"
+    printf '\010\001' > "$APPDIR/files/FirstTimeAppOpen.pb"
+    chown -R "$(stat -c %u:%g "$APPDIR")" "$APPDIR/files"
+    chmod 771 "$APPDIR/files"
+    chmod 600 "$APPDIR/files/UserConsent.pb" "$APPDIR/files/FirstTimeAppOpen.pb"
+    chcon -R "$(stat -c %C "$APPDIR")" "$APPDIR/files"
 }
 
 # Locale-aware Camera launcher title (Camera Go -> Camera / Kamera).
@@ -286,6 +284,7 @@ if [ ! -f "$MARKER" ]; then
     # force-stopping Gboard or changing overlays while its illustration video
     # is active triggers an activity relaunch and blocks MediaPlayer.release().
     if wait_for_setup_wizard_done; then
+        setup_gallery_welcome
         setup_gboard_turkish_q
 
         # Match LineageOS default theme: Roboto font, circle icon shape, default color/icon pack

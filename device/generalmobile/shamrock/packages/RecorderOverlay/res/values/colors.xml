@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The starting window was #121212 under a #1f1f1f status bar. -->
+    <color name="design_dark_default_color_background">#ff1f1f1f</color>
+    <color name="gm3_dark_default_color_background">#ff1f1f1f</color>
+</resources>

@@ -4297,6 +4297,51 @@ def patch_setup_dark_theme():
             "                        return R.style.%s;\n                    case" % light,
             "                        return R.style.%s; // shamrock: dark setup\n                    case" % dark,
             "dark setup theme for " + light)
+    # Vision settings and the other setup activities name a light theme in the manifest.
+    manifest = os.path.join(ROOT, "packages/apps/Settings/AndroidManifest.xml")
+    data = open(manifest, encoding="utf-8").read()
+    dark = re.sub(r'"@style/(GlifV3Theme|GlifV2Theme|GlifTheme)\.Light"', r'"@style/\1"', data)
+    if dark != data:
+        open(manifest, "w", encoding="utf-8").write(dark)
+        print("[shamrock-settings] updated dark setup activities", file=sys.stderr)
+    # Dialogs the wizard opens (Wi-Fi password and friends) ask for a light theme in code.
+    src = os.path.join(ROOT, "packages/apps/Settings/src")
+    for root, _, files in os.walk(src):
+        for name in files:
+            if not name.endswith(".java"):
+                continue
+            path = os.path.join(root, name)
+            data = open(path, encoding="utf-8").read()
+            if "R.style.SuwAlertDialogThemeCompat_Light" in data:
+                open(path, "w", encoding="utf-8").write(data.replace(
+                    "R.style.SuwAlertDialogThemeCompat_Light", "R.style.SuwAlertDialogThemeCompat"))
+                print("[shamrock-settings] updated dark dialog: " + name, file=sys.stderr)
+    # Sub pages opened from the wizard are forced white in code as well.
+    path = os.path.join(src, "com/android/settings/core/SettingsBaseActivity.java")
+    data = open(path, encoding="utf-8").read()
+    if "R.style.LightTheme_SubSettings_SetupWizard" in data:
+        open(path, "w", encoding="utf-8").write(data.replace(
+            "R.style.LightTheme_SubSettings_SetupWizard", "R.style.Theme_SubSettings"))
+        print("[shamrock-settings] updated dark wizard sub pages", file=sys.stderr)
+    # Lock choice during setup: the list dividers cut across the preference cards.
+    path = os.path.join(src, "com/android/settings/password/SetupChooseLockGeneric.java")
+    data = open(path, encoding="utf-8").read()
+    old = """            layout.setDividerItemDecoration(new SettingsDividerItemDecoration(getContext()));
+            layout.setDividerInset(getContext().getResources().getDimensionPixelSize(
+                    R.dimen.sud_items_glif_text_divider_inset));
+"""
+    new = """            // Shamrock: the preferences are cards, they take no dividers.
+            while (getListView().getItemDecorationCount() > 0) {
+                getListView().removeItemDecorationAt(0);
+            }
+"""
+    if old in data:
+        data = data.replace(old, new, 1).replace(
+            "import com.android.settings.SettingsPreferenceFragment;\n", "")
+        data = data.replace("import com.android.settingslib.widget.SettingsDividerItemDecoration;\n", "")
+        data = data.replace("import com.android.settings.SettingsDividerItemDecoration;\n", "")
+        open(path, "w", encoding="utf-8").write(data)
+        print("[shamrock-settings] updated setup lock list dividers", file=sys.stderr)
 
 
 def main():

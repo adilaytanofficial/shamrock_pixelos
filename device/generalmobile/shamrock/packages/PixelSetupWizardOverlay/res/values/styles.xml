@@ -11,4 +11,6 @@
     <style name="SudThemeGlifV2.Light" parent="@*com.google.android.pixel.setupwizard:style/SudThemeGlifV2" />
     <style name="SudThemeGlifV3.Light" parent="@*com.google.android.pixel.setupwizard:style/SudThemeGlifV3" />
     <style name="SudThemeMaterial.Light" parent="@*com.google.android.pixel.setupwizard:style/SudThemeMaterial" />
+    <!-- Dialogs, e.g. the language list: the welcome screen asks for the light one. -->
+    <style name="SudAlertDialogTheme.Light" parent="@*com.google.android.pixel.setupwizard:style/SudAlertDialogTheme" />
 </resources>

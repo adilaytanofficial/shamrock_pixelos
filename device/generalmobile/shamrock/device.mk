@@ -105,6 +105,8 @@ PRODUCT_PACKAGES += \
     ShamrockRulesOverlay \
     ShamrockGmsOverlay \
     ShamrockLauncherOverlay \
+    ShamrockRecorderOverlay \
+    ShamrockGalleryOverlay \
     ShamrockGearheadOverlay \
     ShamrockFilesLabelOverlay \
     ShamrockBackIconOverlay \

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window shows under the gesture bar. Black page and black bottom bar
+         leave no band there, on the grid and on a single photo alike. -->
+    <color name="google_dark_default_color_background">#ff000000</color>
+    <color name="home_navigation_bar_background">#ff000000</color>
+</resources>
