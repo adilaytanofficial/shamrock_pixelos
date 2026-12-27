@@ -47,3 +47,45 @@ for path in glob.glob(os.path.join(ROOT, "**", "*.mk"), recursive=True):
     if new != text:
         with open(path, "w") as f:
             f.write(new)
+
+# Camera recording: with an opaque input format the encoder read every queued frame as a
+# gralloc handle and rejected the camera's (fd, offset, size) handle with "Incorrect color
+# format". Camera frames (both camera metadata types) take the camera path instead.
+base = os.path.join(ROOT, "mm-video-v4l2/vidc/venc/src/omx_video_base.cpp")
+CAMERA = ("(media_buffer->buffer_type == kMetadataBufferTypeCameraSource ||\n"
+          "             media_buffer->buffer_type == kMetadataBufferTypeNativeHandleSource)")
+EDITS = (
+    ("    if (buffer->nFilledLen > 0 && handle) {\n",
+     "    if (buffer->nFilledLen > 0 && handle && !" + CAMERA + ") {\n"),
+    ("        /*Will enable to verify camcorder in current TIPS can be removed*/\n"
+     "        if (media_buffer->buffer_type == kMetadataBufferTypeCameraSource) {\n",
+     "        /*Will enable to verify camcorder in current TIPS can be removed*/\n"
+     "        if " + CAMERA + " {\n"),
+    ("        // Graphic-source meta-buffers queued with opaque color-format\n"
+     "        if (media_buffer->buffer_type == kMetadataBufferTypeGrallocSource) {\n",
+     "        // Graphic-source meta-buffers queued with opaque color-format\n"
+     "        if " + CAMERA + " {\n"
+     "            fd = media_buffer->meta_handle->data[0];\n"
+     "        } else if (media_buffer->buffer_type == kMetadataBufferTypeGrallocSource) {\n"),
+)
+with open(base) as f:
+    text = f.read()
+for old, new in EDITS:
+    if new not in text:
+        if text.count(old) != 1:
+            raise SystemExit("apply_media_patches: unexpected omx_video_base.cpp")
+        text = text.replace(old, new)
+        with open(base, "w") as f:
+            f.write(text)
+
+# The camera HAL records in NV21; the encoder assumed NV12 and swapped red and blue.
+v4l2 = os.path.join(ROOT, "mm-video-v4l2/vidc/venc/src/video_encoder_device_v4l2.cpp")
+ANCHOR = '                    DEBUG_PRINT_LOW("venc_empty_buf: camera buf: fd = %d filled %d of %d flag 0x%x",\n'
+NV21 = "                    m_sVenc_cfg.inputformat = V4L2_PIX_FMT_NV21; // shamrock camera order\n"
+with open(v4l2) as f:
+    text = f.read()
+if NV21 not in text:
+    if text.count(ANCHOR) != 1:
+        raise SystemExit("apply_media_patches: unexpected video_encoder_device_v4l2.cpp")
+    with open(v4l2, "w") as f:
+        f.write(text.replace(ANCHOR, NV21 + ANCHOR))
