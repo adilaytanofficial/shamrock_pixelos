@@ -6,11 +6,15 @@ package com.android.systemui.statusbar.phone;
 
 import android.content.Context;
 import android.os.Handler;
+import android.os.HandlerThread;
+import android.telephony.PhoneStateListener;
+import android.telephony.ServiceState;
+import android.telephony.SignalStrength;
 import android.telephony.SubscriptionManager;
-import android.telephony.ims.ImsException;
+import android.telephony.TelephonyManager;
 import android.telephony.ims.ImsMmTelManager;
 import android.telephony.ims.feature.MmTelFeature;
-import android.util.Log;
+import android.telephony.ims.stub.ImsRegistrationImplBase;
 
 import com.android.systemui.R;
 import com.android.systemui.dagger.qualifiers.Main;
@@ -19,21 +23,23 @@ import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
 
-/** Shamrock: status bar icon shown while voice calls go over LTE (VoLTE). */
+/**
+ * Shamrock: status bar icon shown while voice calls go over LTE (VoLTE).
+ *
+ * The state is queried, not subscribed: the vendor IMS service rebinds several times during boot
+ * and a capability callback registered in that window is silently dropped.
+ */
 public class VolteIconController {
-    private static final String TAG = "VolteIconController";
-    private static final long RETRY_MS = 10_000;
+    private static final long POLL_MS = 30_000;
+    private static final long SETTLE_MS = 2_000;
 
     private final Context mContext;
     private final StatusBarIconController mIconController;
     private final Executor mExecutor;
-    private final Handler mHandler = new Handler();
     private final String mSlot;
-    private final Runnable mRegister = this::register;
-
-    private int mSubId = SubscriptionManager.INVALID_SUBSCRIPTION_ID;
-    private ImsMmTelManager mManager;
-    private ImsMmTelManager.CapabilityCallback mCallback;
+    private final Runnable mRefresh = this::refresh;
+    private Handler mWorker;
+    private boolean mPending;
 
     @Inject
     public VolteIconController(Context context, StatusBarIconController iconController,
@@ -49,58 +55,51 @@ public class VolteIconController {
     public void init() {
         mIconController.setIcon(mSlot, R.drawable.stat_sys_volte, "VoLTE");
         mIconController.setIconVisibility(mSlot, false);
-        mContext.getSystemService(SubscriptionManager.class).addOnSubscriptionsChangedListener(
-                mExecutor, new SubscriptionManager.OnSubscriptionsChangedListener() {
-                    @Override
-                    public void onSubscriptionsChanged() {
-                        register();
-                    }
-                });
+        HandlerThread thread = new HandlerThread("volte-icon");
+        thread.start();
+        mWorker = new Handler(thread.getLooper());
+        mContext.getSystemService(TelephonyManager.class).listen(new PhoneStateListener() {
+            @Override
+            public void onServiceStateChanged(ServiceState state) {
+                schedule();
+            }
+
+            @Override
+            public void onSignalStrengthsChanged(SignalStrength strength) {
+                schedule();
+            }
+        }, PhoneStateListener.LISTEN_SERVICE_STATE | PhoneStateListener.LISTEN_SIGNAL_STRENGTHS);
+        mWorker.post(mRefresh);
     }
 
-    private void register() {
-        mHandler.removeCallbacks(mRegister);
+    /** Refreshes soon; events that arrive while one is pending are folded into it. */
+    private synchronized void schedule() {
+        if (mPending) {
+            return;
+        }
+        mPending = true;
+        mWorker.removeCallbacks(mRefresh);
+        mWorker.postDelayed(mRefresh, SETTLE_MS);
+    }
+
+    private void refresh() {
+        synchronized (this) {
+            mPending = false;
+        }
+        boolean volte = false;
         final int subId = SubscriptionManager.getDefaultVoiceSubscriptionId();
-        if (subId == mSubId && mCallback != null) {
-            return;
-        }
-        unregister();
-        if (!SubscriptionManager.isValidSubscriptionId(subId)) {
-            return;
-        }
-        final ImsMmTelManager manager = ImsMmTelManager.createForSubscriptionId(subId);
-        final ImsMmTelManager.CapabilityCallback callback =
-                new ImsMmTelManager.CapabilityCallback() {
-                    @Override
-                    public void onCapabilitiesStatusChanged(
-                            MmTelFeature.MmTelCapabilities capabilities) {
-                        mIconController.setIconVisibility(mSlot, capabilities.isCapable(
-                                MmTelFeature.MmTelCapabilities.CAPABILITY_TYPE_VOICE));
-                    }
-                };
-        try {
-            manager.registerMmTelCapabilityCallback(mExecutor, callback);
-            mManager = manager;
-            mCallback = callback;
-            mSubId = subId;
-        } catch (ImsException | RuntimeException e) {
-            // The IMS service is not up yet.
-            Log.w(TAG, "IMS callback not registered: " + e.getMessage());
-            mHandler.postDelayed(mRegister, RETRY_MS);
-        }
-    }
-
-    private void unregister() {
-        mIconController.setIconVisibility(mSlot, false);
-        if (mManager != null) {
+        if (SubscriptionManager.isValidSubscriptionId(subId)) {
             try {
-                mManager.unregisterMmTelCapabilityCallback(mCallback);
+                volte = ImsMmTelManager.createForSubscriptionId(subId).isAvailable(
+                        MmTelFeature.MmTelCapabilities.CAPABILITY_TYPE_VOICE,
+                        ImsRegistrationImplBase.REGISTRATION_TECH_LTE);
             } catch (RuntimeException e) {
-                Log.w(TAG, "IMS callback not unregistered: " + e.getMessage());
+                // The IMS service is not up yet; the next poll asks again.
             }
         }
-        mManager = null;
-        mCallback = null;
-        mSubId = SubscriptionManager.INVALID_SUBSCRIPTION_ID;
+        final boolean visible = volte;
+        mExecutor.execute(() -> mIconController.setIconVisibility(mSlot, visible));
+        mWorker.removeCallbacks(mRefresh);
+        mWorker.postDelayed(mRefresh, POLL_MS);
     }
 }
