@@ -35,14 +35,14 @@ if new != text:
 # Vendor modules see no platform headers unless they are declared.
 EXTRA = ("LOCAL_HEADER_LIBRARIES += libutils_headers liblog_headers libcutils_headers media_plugin_headers "
          "libnativebase_headers libhardware_headers\n"
-         "LOCAL_CFLAGS += -include pthread.h\n")
+         "LOCAL_CFLAGS += -include pthread.h -include unistd.h\n")
 
 for path in glob.glob(os.path.join(ROOT, "**", "*.mk"), recursive=True):
     if "mm-video-legacy" in path or path.endswith("venc.mk") or "/test" in path:
         continue
     with open(path) as f:
         text = f.read()
-    new = re.sub(r"(?m)^(?<!\n)(include[ \t]+\$\(BUILD_(?:SHARED|STATIC)_LIBRARY\))",
+    new = re.sub(r"(?m)^(include[ \t]+\$\(BUILD_(?:SHARED|STATIC)_LIBRARY\))",
                  lambda m: m.group(1) if EXTRA in text else EXTRA + m.group(1), text)
     if new != text:
         with open(path, "w") as f:
