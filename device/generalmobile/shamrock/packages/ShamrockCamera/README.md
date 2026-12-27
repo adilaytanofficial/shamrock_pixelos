@@ -2,6 +2,6 @@
 
 Camera Go 2.5.376972576 (stock `CameraGo.apk`) yeniden paketlenmiş hali. APK depoda tutulmaz.
 
-`classes-dex.patch` (`baksmali` çıktısına uygulanır): çekim şablonu 4/5 -> PREVIEW, gece modu gizli,
+`classes-dex.patch` (`baksmali` çıktısına uygulanır): çekim şablonu 4/5 -> PREVIEW, gece modu ve HDR kapalı (LEGACY kamerada çalışmıyor),
 ön kamerada rötuş yerine flaş düğmesi, paket adından üretilen adresler.
 `pack.py`: paket adı, sürüm, uygulama adı ve ikon. `build.sh`: derle, hizala, platform anahtarıyla imzala.

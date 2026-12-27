@@ -10,6 +10,32 @@
      iput-boolean p1, p0, Lcom/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1;->val$isNightModeEnabled:Z
  
      iput-boolean p2, p0, Lcom/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1;->val$isLtmEnabledAndValid:Z
+--- a/com/google/android/apps/cameralite/camera/CameraConfigUtils.smali
++++ b/com/google/android/apps/cameralite/camera/CameraConfigUtils.smali
+@@ -116,6 +116,11 @@
+ .method public static isHdrEnabled(Lcom/google/android/apps/cameralite/camera/CameraConfigData$HdrMode;)Z
+     .registers 2
+ 
++    # shamrock: HDR needs more than a LEGACY camera and closes it
++    const/4 v0, 0x0
++
++    return v0
++
+     sget-object v0, Lcom/google/android/apps/cameralite/camera/CameraConfigData$HdrMode;->HDR_ON:Lcom/google/android/apps/cameralite/camera/CameraConfigData$HdrMode;
+ 
+     invoke-virtual {p0, v0}, Lcom/google/android/apps/cameralite/camera/CameraConfigData$HdrMode;->equals(Ljava/lang/Object;)Z
+@@ -128,6 +133,11 @@
+ .method public static isHdrEnabledForMode(Lcom/google/android/apps/cameralite/camera/CameraConfigData$CameraMode;)Z
+     .registers 2
+ 
++    # shamrock: HDR needs more than a LEGACY camera and closes it
++    const/4 v0, 0x0
++
++    return v0
++
+     sget-object v0, Lcom/google/android/apps/cameralite/camera/CameraConfigData$CameraMode;->PHOTO:Lcom/google/android/apps/cameralite/camera/CameraConfigData$CameraMode;
+ 
+     invoke-virtual {p0, v0}, Lcom/google/android/apps/cameralite/camera/CameraConfigData$CameraMode;->equals(Ljava/lang/Object;)Z
 --- a/com/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer.smali
 +++ b/com/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer.smali
 @@ -705,7 +705,7 @@
