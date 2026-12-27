@@ -1,15 +1,3 @@
---- a/com/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1.smali
-+++ b/com/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1.smali
-@@ -19,6 +19,9 @@
- .method public constructor <init>(ZZDDZ)V
-     .registers 8
- 
-+    # shamrock: night mode needs a non-LEGACY camera, hide it
-+    const/4 p1, 0x0
-+
-     iput-boolean p1, p0, Lcom/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1;->val$isNightModeEnabled:Z
- 
-     iput-boolean p2, p0, Lcom/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1;->val$isLtmEnabledAndValid:Z
 --- a/com/google/android/apps/cameralite/camera/CameraConfigUtils.smali
 +++ b/com/google/android/apps/cameralite/camera/CameraConfigUtils.smali
 @@ -116,6 +116,11 @@
@@ -24,29 +12,6 @@
      sget-object v0, Lcom/google/android/apps/cameralite/camera/CameraConfigData$HdrMode;->HDR_ON:Lcom/google/android/apps/cameralite/camera/CameraConfigData$HdrMode;
  
      invoke-virtual {p0, v0}, Lcom/google/android/apps/cameralite/camera/CameraConfigData$HdrMode;->equals(Ljava/lang/Object;)Z
-@@ -128,6 +133,11 @@
- .method public static isHdrEnabledForMode(Lcom/google/android/apps/cameralite/camera/CameraConfigData$CameraMode;)Z
-     .registers 2
- 
-+    # shamrock: HDR needs more than a LEGACY camera and closes it
-+    const/4 v0, 0x0
-+
-+    return v0
-+
-     sget-object v0, Lcom/google/android/apps/cameralite/camera/CameraConfigData$CameraMode;->PHOTO:Lcom/google/android/apps/cameralite/camera/CameraConfigData$CameraMode;
- 
-     invoke-virtual {p0, v0}, Lcom/google/android/apps/cameralite/camera/CameraConfigData$CameraMode;->equals(Ljava/lang/Object;)Z
---- a/com/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer.smali
-+++ b/com/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer.smali
-@@ -705,7 +705,7 @@
-     :pswitch_6c
-     iget-boolean p1, p0, Lcom/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer;->isCaptureIntent:Z
- 
--    if-eqz p1, :cond_b4
-+    # shamrock: front camera has a real LED, show the flash button instead of retouch
- 
-     iget-object p1, p0, Lcom/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer;->quickSettingIconStore:Lcom/google/android/apps/cameralite/toplayout/QuickSettingIconStore;
- 
 --- a/com/google/android/apps/cameralite/common/Constants.smali
 +++ b/com/google/android/apps/cameralite/common/Constants.smali
 @@ -45,7 +45,7 @@
@@ -58,6 +23,18 @@
  
      const/4 v3, 0x0
  
+--- a/com/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1.smali
++++ b/com/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1.smali
+@@ -19,6 +19,9 @@
+ .method public constructor <init>(ZZDDZ)V
+     .registers 8
+ 
++    # shamrock: night mode needs a non-LEGACY camera, hide it
++    const/4 p1, 0x0
++
+     iput-boolean p1, p0, Lcom/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1;->val$isNightModeEnabled:Z
+ 
+     iput-boolean p2, p0, Lcom/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1;->val$isLtmEnabledAndValid:Z
 --- a/com/google/android/apps/cameralite/systemfeedback/PopupDialogFragmentPeer_EventDispatch$2.smali
 +++ b/com/google/android/apps/cameralite/systemfeedback/PopupDialogFragmentPeer_EventDispatch$2.smali
 @@ -83,7 +83,7 @@
@@ -69,6 +46,38 @@
  
      packed-switch v0, :pswitch_data_112
  
+--- a/com/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer.smali
++++ b/com/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer.smali
+@@ -705,7 +705,7 @@
+     :pswitch_6c
+     iget-boolean p1, p0, Lcom/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer;->isCaptureIntent:Z
+ 
+-    if-eqz p1, :cond_b4
++    # shamrock: front camera has a real LED, show the flash button instead of retouch
+ 
+     iget-object p1, p0, Lcom/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer;->quickSettingIconStore:Lcom/google/android/apps/cameralite/toplayout/QuickSettingIconStore;
+ 
+@@ -1514,6 +1514,20 @@
+ .method final setHdrMode(Lcom/google/android/apps/cameralite/camera/CameraConfigData$HdrMode;)V
+     .registers 9
+ 
++    sget-object v0, Lcom/google/android/apps/cameralite/camera/CameraConfigData$HdrMode;->HDR_ON:Lcom/google/android/apps/cameralite/camera/CameraConfigData$HdrMode;
++
++    if-ne p1, v0, :shamrock_hdr_off
++
++    const/4 v0, 0x1
++
++    goto :shamrock_hdr_set
++
++    :shamrock_hdr_off
++    const/4 v0, 0x0
++
++    :shamrock_hdr_set
++    sput-boolean v0, Lorg/shamrock/Hdr;->on:Z
++
+     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+ 
+     sget-object v0, Lcom/google/android/apps/cameralite/camera/CameraConfigData$HdrMode;->HDR_MODE_UNSPECIFIED:Lcom/google/android/apps/cameralite/camera/CameraConfigData$HdrMode;
 --- a/com/google/android/libraries/camera/framework/android/AndroidCameraDevice.smali
 +++ b/com/google/android/libraries/camera/framework/android/AndroidCameraDevice.smali
 @@ -39,6 +39,14 @@
@@ -86,3 +95,71 @@
      iget-object v1, p0, Lcom/google/android/libraries/camera/framework/android/AndroidCameraDevice;->cameraDevice:Landroid/hardware/camera2/CameraDevice;
  
      invoke-virtual {v1, p1}, Landroid/hardware/camera2/CameraDevice;->createCaptureRequest(I)Landroid/hardware/camera2/CaptureRequest$Builder;
+--- a/com/google/android/libraries/camera/framework/android/AndroidCaptureRequestBuilder.smali
++++ b/com/google/android/libraries/camera/framework/android/AndroidCaptureRequestBuilder.smali
+@@ -27,6 +27,8 @@
+ 
+     iget-object v1, p0, Lcom/google/android/libraries/camera/framework/android/AndroidCaptureRequestBuilder;->builder:Landroid/hardware/camera2/CaptureRequest$Builder;
+ 
++    invoke-static {v1}, Lorg/shamrock/Hdr;->apply(Landroid/hardware/camera2/CaptureRequest$Builder;)V
++
+     invoke-virtual {v1}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
+ 
+     move-result-object v1
+--- /dev/null
++++ b/org/shamrock/Hdr.smali
+@@ -0,0 +1,54 @@
++.class public final Lorg/shamrock/Hdr;
++.super Ljava/lang/Object;
++
++# The HDR button drives the camera HAL's own "hdr" scene mode.
++.field public static volatile on:Z
++
++.method public static apply(Landroid/hardware/camera2/CaptureRequest$Builder;)V
++    .registers 5
++
++    sget-boolean v0, Lorg/shamrock/Hdr;->on:Z
++    if-eqz v0, :off
++
++    # leave video recording alone
++    sget-object v0, Landroid/hardware/camera2/CaptureRequest;->CONTROL_CAPTURE_INTENT:Landroid/hardware/camera2/CaptureRequest$Key;
++    invoke-virtual {p0, v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++    move-result-object v0
++    const/4 v1, 0x3
++    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    move-result-object v1
++    invoke-virtual {v1, v0}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-nez v0, :off
++
++    const/4 v0, 0x2
++    const/16 v1, 0x12
++    goto :set
++
++    :off
++    # only undo what we set earlier on a reused builder
++    sget-object v0, Landroid/hardware/camera2/CaptureRequest;->CONTROL_SCENE_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
++    invoke-virtual {p0, v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++    move-result-object v0
++    const/16 v1, 0x12
++    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    move-result-object v1
++    invoke-virtual {v1, v0}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0, :done
++    const/4 v0, 0x1
++    const/4 v1, 0x0
++
++    :set
++    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    move-result-object v0
++    sget-object v2, Landroid/hardware/camera2/CaptureRequest;->CONTROL_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
++    invoke-virtual {p0, v2, v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    move-result-object v1
++    sget-object v2, Landroid/hardware/camera2/CaptureRequest;->CONTROL_SCENE_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
++    invoke-virtual {p0, v2, v1}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++
++    :done
++    return-void
++.end method
