@@ -47,7 +47,6 @@ PRODUCT_COPY_FILES += \
 
 # Keep original PixelOS app icons, scaled to the LOS 88px icon size
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/etc/shamrock-icons.sql:$(TARGET_COPY_OUT_VENDOR)/etc/shamrock-icons.sql
 
 # Debug: allow adb without RSA authorization (LOS parity)
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.adb.secure=0
@@ -269,8 +268,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/hal/lib/libhwbinder.so:$(TARGET_COPY_OUT_VENDOR)/lib/libhwbinder.so \
     $(LOCAL_PATH)/prebuilt/hal/lib/libhidlbase.so:$(TARGET_COPY_OUT_VENDOR)/lib/libhidlbase.so \
     $(LOCAL_PATH)/prebuilt/hal/lib/libminijail.so:$(TARGET_COPY_OUT_VENDOR)/lib/libminijail.so \
-    $(LOCAL_PATH)/prebuilt/bin/shamrock-warmup.sh:$(TARGET_COPY_OUT_VENDOR)/bin/shamrock-warmup.sh \
-    $(LOCAL_PATH)/prebuilt/etc/init/shamrock-warmup.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/shamrock-warmup.rc \
     $(LOCAL_PATH)/prebuilt/hal/bin/wpa_supplicant:$(TARGET_COPY_OUT_VENDOR)/bin/hw/wpa_supplicant \
     $(LOCAL_PATH)/prebuilt/vendor/lib64/libbfqio.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libbfqio.so \
     $(LOCAL_PATH)/prebuilt/vendor/lib64/libscale.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libscale.so \
@@ -1123,3 +1120,7 @@ PRODUCT_PACKAGES += \
 # Digital Wellbeing without a launcher icon
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sysconfig/shamrock-component-overrides.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/shamrock-component-overrides.xml
+
+# One-time setup of a fresh data partition and the every-boot kernel knobs.
+PRODUCT_PACKAGES += \
+    shamrock-firstboot

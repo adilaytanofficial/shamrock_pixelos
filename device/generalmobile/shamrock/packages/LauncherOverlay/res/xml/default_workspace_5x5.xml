@@ -15,9 +15,9 @@
         launcher:x="1"
         launcher:y="0" />
     <favorite
-        launcher:className="com.android.vending.AssetBrowserActivity"
+        launcher:className="com.android.deskclock.DeskClock"
         launcher:container="-101"
-        launcher:packageName="com.android.vending"
+        launcher:packageName="com.google.android.deskclock"
         launcher:screen="2"
         launcher:x="2"
         launcher:y="0" />

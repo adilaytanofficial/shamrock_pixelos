@@ -1,6 +1,7 @@
 subdirs = [
     "light",
     "packages/DolbyAtmos",
+    "firstboot",
 ]
 
 cc_defaults {

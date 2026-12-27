@@ -1,0 +1,8 @@
+cc_binary {
+    name: "shamrock-firstboot",
+    system_ext_specific: true,
+    srcs: ["shamrock-firstboot.cpp"],
+    cflags: ["-Wall", "-Werror", "-Wno-unused-parameter"],
+    shared_libs: ["libbase", "liblog", "libselinux"],
+    init_rc: ["shamrock-firstboot.rc"],
+}

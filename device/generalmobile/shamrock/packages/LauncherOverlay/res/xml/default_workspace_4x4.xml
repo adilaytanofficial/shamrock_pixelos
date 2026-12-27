@@ -15,18 +15,25 @@
         launcher:x="1"
         launcher:y="0" />
     <favorite
+        launcher:className="com.android.deskclock.DeskClock"
+        launcher:container="-101"
+        launcher:packageName="com.google.android.deskclock"
+        launcher:screen="2"
+        launcher:x="2"
+        launcher:y="0" />
+    <favorite
         launcher:className="com.google.android.apps.chrome.Main"
         launcher:container="-101"
         launcher:packageName="com.android.chrome"
-        launcher:screen="2"
-        launcher:x="2"
+        launcher:screen="3"
+        launcher:x="3"
         launcher:y="0" />
     <favorite
         launcher:className="com.google.android.apps.cameralite.capture.CaptureActivity"
         launcher:container="-101"
         launcher:packageName="com.shamrock.camera"
-        launcher:screen="3"
-        launcher:x="3"
+        launcher:screen="4"
+        launcher:x="4"
         launcher:y="0" />
     <favorite
         launcher:className="com.google.android.maps.MapsActivity"
