@@ -161,3 +161,15 @@ service ppd /vendor/bin/mm-pp-dpps
 on property:sys.boot_completed=1
     # Fix zram priority
     exec - root root -- /vendor/bin/sh -c "swapoff /dev/block/zram0; swapon -p 32758 /dev/block/zram0"
+
+# shamrock: with two SIMs the RIL maps both slots to modem stack 0, so the card
+# in slot 2 is seen but its subscription is never activated (NOT_READY).
+on property:ro.persistent_properties.ready=true
+    setprop persist.vendor.radio.stack_id_1 1
+    setprop persist.vendor.radio.msim.stackid_1 1
+
+on property:persist.vendor.radio.stack_id_1=0
+    setprop persist.vendor.radio.stack_id_1 1
+
+on property:persist.vendor.radio.msim.stackid_1=0
+    setprop persist.vendor.radio.msim.stackid_1 1
