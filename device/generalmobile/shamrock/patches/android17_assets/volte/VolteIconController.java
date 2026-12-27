@@ -16,15 +16,19 @@ import android.telephony.ims.ImsMmTelManager;
 import android.telephony.ims.feature.MmTelFeature;
 import android.telephony.ims.stub.ImsRegistrationImplBase;
 
-import com.android.systemui.R;
 import com.android.systemui.dagger.qualifiers.Main;
 
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
 
 /**
- * Shamrock: status bar icon shown while voice calls go over LTE (VoLTE).
+ * Shamrock: tracks which subscriptions carry voice over LTE, so that each mobile signal icon can
+ * draw its own VoLTE label.
  *
  * The state is queried, not subscribed: the vendor IMS service rebinds several times during boot
  * and a capability callback registered in that window is silently dropped.
@@ -33,28 +37,34 @@ public class VolteIconController {
     private static final long POLL_MS = 30_000;
     private static final long SETTLE_MS = 2_000;
 
+    /** Main thread only. */
+    private static final Set<Integer> sVolteSubs = new HashSet<>();
+    private static final Set<Runnable> sListeners =
+            Collections.newSetFromMap(new WeakHashMap<Runnable, Boolean>());
+
     private final Context mContext;
-    private final StatusBarIconController mIconController;
     private final Executor mExecutor;
-    private final String mSlot;
     private final Runnable mRefresh = this::refresh;
     private Handler mWorker;
     private boolean mPending;
 
     @Inject
-    public VolteIconController(Context context, StatusBarIconController iconController,
-            @Main Executor executor) {
+    public VolteIconController(Context context, @Main Executor executor) {
         mContext = context;
-        mIconController = iconController;
         mExecutor = executor;
-        // The CDMA roaming indicator slot is unused and sits next to the signal bars.
-        mSlot = context.getResources().getString(
-                com.android.internal.R.string.status_bar_cdma_eri);
+    }
+
+    /** Main thread. The listener is held weakly. */
+    public static void addListener(Runnable listener) {
+        sListeners.add(listener);
+    }
+
+    /** Main thread. */
+    public static boolean isVolte(int subId) {
+        return sVolteSubs.contains(subId);
     }
 
     public void init() {
-        mIconController.setIcon(mSlot, R.drawable.stat_sys_volte, "VoLTE");
-        mIconController.setIconVisibility(mSlot, false);
         HandlerThread thread = new HandlerThread("volte-icon");
         thread.start();
         mWorker = new Handler(thread.getLooper());
@@ -86,19 +96,30 @@ public class VolteIconController {
         synchronized (this) {
             mPending = false;
         }
-        boolean volte = false;
-        final int subId = SubscriptionManager.getDefaultVoiceSubscriptionId();
-        if (SubscriptionManager.isValidSubscriptionId(subId)) {
+        final Set<Integer> volte = new HashSet<>();
+        for (int slot = 0; slot < 2; slot++) {
+            final int[] ids = SubscriptionManager.getSubId(slot);
+            if (ids == null || ids.length == 0
+                    || !SubscriptionManager.isValidSubscriptionId(ids[0])) {
+                continue;
+            }
             try {
-                volte = ImsMmTelManager.createForSubscriptionId(subId).isAvailable(
+                if (ImsMmTelManager.createForSubscriptionId(ids[0]).isAvailable(
                         MmTelFeature.MmTelCapabilities.CAPABILITY_TYPE_VOICE,
-                        ImsRegistrationImplBase.REGISTRATION_TECH_LTE);
+                        ImsRegistrationImplBase.REGISTRATION_TECH_LTE)) {
+                    volte.add(ids[0]);
+                }
             } catch (RuntimeException e) {
                 // The IMS service is not up yet; the next poll asks again.
             }
         }
-        final boolean visible = volte;
-        mExecutor.execute(() -> mIconController.setIconVisibility(mSlot, visible));
+        mExecutor.execute(() -> {
+            sVolteSubs.clear();
+            sVolteSubs.addAll(volte);
+            for (Runnable listener : new HashSet<>(sListeners)) {
+                listener.run();
+            }
+        });
         mWorker.removeCallbacks(mRefresh);
         mWorker.postDelayed(mRefresh, POLL_MS);
     }

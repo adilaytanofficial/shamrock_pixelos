@@ -322,6 +322,72 @@ def patch_volte_icon():
     print("[shamrock-a17] added VoLTE icon", file=sys.stderr)
 
 
+def patch_volte_per_sim():
+    """Each mobile signal icon carries its own VoLTE label, with a gap between two SIMs."""
+    base = os.path.join(ROOT, "frameworks/base/packages/SystemUI")
+    edits = (
+        ("res/layout/status_bar_mobile_signal_group.xml", "@+id/mobile_volte", (
+            ('        android:gravity="center_vertical"\n        android:orientation="horizontal" >\n',
+             '        android:gravity="center_vertical"\n        android:orientation="horizontal"\n'
+             '        android:paddingStart="4dp" >\n'),
+            ('        <FrameLayout\n            android:layout_width="wrap_content"\n'
+             '            android:layout_height="wrap_content"\n'
+             '            android:layout_gravity="center_vertical">\n',
+             '        <ImageView\n            android:id="@+id/mobile_volte"\n'
+             '            android:layout_width="wrap_content"\n'
+             '            android:layout_height="wrap_content"\n'
+             '            android:layout_gravity="center_vertical"\n'
+             '            android:src="@drawable/stat_sys_volte"\n'
+             '            android:contentDescription="VoLTE"\n'
+             '            android:visibility="gone" />\n'
+             '        <FrameLayout\n            android:layout_width="wrap_content"\n'
+             '            android:layout_height="wrap_content"\n'
+             '            android:layout_gravity="center_vertical">\n'))),
+        ("src/com/android/systemui/statusbar/StatusBarMobileView.java", "mMobileVolte", (
+            ("import com.android.systemui.plugins.DarkIconDispatcher.DarkReceiver;\n",
+             "import com.android.systemui.plugins.DarkIconDispatcher.DarkReceiver;\n"
+             "import com.android.systemui.statusbar.phone.VolteIconController;\n"),
+            ("    private View mMobileRoamingSpace;\n",
+             "    private View mMobileRoamingSpace;\n"
+             "    private ImageView mMobileVolte;\n"
+             "    private final Runnable mVolteListener = this::bindVolte;\n"),
+            ("        mMobileDrawable = new SignalDrawable(getContext());\n",
+             "        mMobileVolte = findViewById(R.id.mobile_volte);\n"
+             "        VolteIconController.addListener(mVolteListener);\n\n"
+             "        mMobileDrawable = new SignalDrawable(getContext());\n"),
+            ("            initViewState();\n", "            initViewState();\n            bindVolte();\n"),
+            ("            requestLayout = updateState(state.copy());\n",
+             "            requestLayout = updateState(state.copy());\n            bindVolte();\n"),
+            ("    private void initViewState() {\n",
+             "    private void bindVolte() {\n"
+             "        int visibility = mState != null && VolteIconController.isVolte(mState.subId)\n"
+             "                ? View.VISIBLE : View.GONE;\n"
+             "        if (mMobileVolte.getVisibility() != visibility) {\n"
+             "            mMobileVolte.setVisibility(visibility);\n"
+             "            requestLayout();\n"
+             "        }\n"
+             "    }\n\n"
+             "    private void initViewState() {\n"),
+            ("        mMobileRoaming.setImageTintList(color);\n",
+             "        mMobileRoaming.setImageTintList(color);\n"
+             "        mMobileVolte.setImageTintList(color);\n"),
+            ("        mMobileRoaming.setImageTintList(list);\n",
+             "        mMobileRoaming.setImageTintList(list);\n"
+             "        mMobileVolte.setImageTintList(list);\n"))))
+    for rel, marker, replacements in edits:
+        p = os.path.join(base, rel)
+        data = open(p, encoding="utf-8").read()
+        if marker in data:
+            continue
+        for old, new in replacements:
+            if data.count(old) != 1:
+                print("[shamrock-a17] WARN VoLTE per SIM marker missing in " + rel, file=sys.stderr)
+                return
+            data = data.replace(old, new, 1)
+        open(p, "w", encoding="utf-8").write(data)
+        print("[shamrock-a17] VoLTE label per SIM: " + rel, file=sys.stderr)
+
+
 def patch_hide_lte_label():
     """No "LTE" text next to the signal bars (the VoLTE icon already says it)."""
     p = os.path.join(ROOT, "frameworks/base/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBarSignalPolicy.java")
@@ -565,6 +631,7 @@ def main():
     patch_turkish_ims_apns()
     patch_signal_shape()
     patch_volte_icon()
+    patch_volte_per_sim()
     patch_hide_lte_label()
     patch_qs_tiles()
     patch_power_menu_centering()
