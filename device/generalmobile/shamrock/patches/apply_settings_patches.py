@@ -474,7 +474,8 @@ def patch_style_block(path, style_name, new_block, label):
         return
     with open(full, "r", encoding="utf-8") as f:
         data = f.read()
-    pat = re.compile(r'(<style\s+name="' + re.escape(style_name) + r'"[^>]*>).*?(</style>)', re.S)
+    # Swallow the indentation before the tag: new_block brings its own, and it piled up every run.
+    pat = re.compile(r'[ \t]*(<style\s+name="' + re.escape(style_name) + r'"[^>]*>).*?(</style>)', re.S)
     if pat.search(data):
         new_data = pat.sub(lambda m: new_block, data, count=1)
     else:

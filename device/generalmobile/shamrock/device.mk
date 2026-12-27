@@ -2,17 +2,9 @@
 # Sync updated prebuilt base APKs into vendor/gapps sources (item 12)
 $(shell /bin/bash $(LOCAL_PATH)/prebuilt/updated_apps/prepare.sh)
 # Keep the split-classloader linker namespace fix in the local framework tree
-$(shell python3 $(LOCAL_PATH)/patches/apply_framework_patches.py)
+$(shell python3 $(LOCAL_PATH)/patches/run_patches.py)
 # Remove the Settings homepage suggestion/contextual card area (item 12)
-$(shell python3 $(LOCAL_PATH)/patches/apply_settings_patches.py)
-$(shell python3 $(LOCAL_PATH)/patches/apply_audio_patches.py)
-$(shell python3 $(LOCAL_PATH)/patches/apply_external_apps_patches.py)
 # Android 17 variable Roboto system fonts
-$(shell python3 $(LOCAL_PATH)/patches/apply_font_patches.py)
-$(shell python3 $(LOCAL_PATH)/patches/apply_android17_patches.py)
-$(shell python3 $(LOCAL_PATH)/patches/apply_reboot_nav_patches.py)
-$(shell python3 $(LOCAL_PATH)/patches/apply_telephony_patches.py)
-$(shell python3 $(LOCAL_PATH)/patches/apply_media_patches.py)
 
 # Do not pull the old GApps GalleryGo APPS module via its Gallery2 override;
 # the updated GalleryGo base is installed as a prebuilt ETC module instead.

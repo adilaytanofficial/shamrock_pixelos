@@ -1,25 +1,36 @@
 #!/usr/bin/env python3
-"""Do not power the radio off when the RIL connects during a cold boot."""
+"""Do not power the radio off the first time the RIL of a SIM slot connects."""
 import os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 PATH = os.path.join(ROOT, "frameworks/opt/telephony/src/java/com/android/internal/telephony/RadioIndication.java")
 
-OLD = """        // Initial conditions
+PRISTINE = """        // Initial conditions
         mRil.setRadioPower(false, null);
 """
-# qcril takes 5 s to answer this even though the radio is already off at cold boot, and the two
-# SIM slots are served one after the other. Keep it for a phone process or rild restart later on.
-NEW = """        // Initial conditions
+OLD_PATCH = """        // Initial conditions
         if (android.os.SystemProperties.getBoolean("sys.boot_completed", false)) {
             mRil.setRadioPower(false, null);
         }
 """
+# qcril takes 5 s to answer this even though the radio is already off at boot, and the two SIM
+# slots are served one after the other. Keep it for a rild restart later on. The RIL connects
+# after sys.boot_completed on this phone, so the boot property cannot tell the two cases apart.
+NEW = """        // Initial conditions
+        if (mShamrockRilConnectedBefore) {
+            mRil.setRadioPower(false, null);
+        }
+        mShamrockRilConnectedBefore = true;
+"""
+SIGNATURE = "    public void rilConnected(int indicationType) {\n"
+FIELD = "    private boolean mShamrockRilConnectedBefore;\n\n"
 
 data = open(PATH).read()
 if NEW not in data:
-    if OLD not in data:
+    found = OLD_PATCH if OLD_PATCH in data else PRISTINE
+    if found not in data or SIGNATURE not in data:
         print("[shamrock-telephony] RadioIndication.java: pattern not found", file=sys.stderr)
     else:
-        open(PATH, "w").write(data.replace(OLD, NEW, 1))
+        data = data.replace(found, NEW, 1).replace(SIGNATURE, FIELD + SIGNATURE, 1)
+        open(PATH, "w").write(data)
         print("[shamrock-telephony] patched RadioIndication.java", file=sys.stderr)
