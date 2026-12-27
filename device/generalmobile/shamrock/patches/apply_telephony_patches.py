@@ -34,3 +34,28 @@ if NEW not in data:
         data = data.replace(found, NEW, 1).replace(SIGNATURE, FIELD + SIGNATURE, 1)
         open(PATH, "w").write(data)
         print("[shamrock-telephony] patched RadioIndication.java", file=sys.stderr)
+
+# With one SIM inserted the modem reports an incoming SMS on the empty slot too (its
+# acknowledge fails with MODEM_ERR), so the message was stored twice. A slot without a card
+# cannot receive SMS: ignore the report.
+SMS_OLD = """        SmsMessage sms = SmsMessage.newFromCMT(pduArray);
+        if (mRil.mGsmSmsRegistrant != null) {
+"""
+SMS_NEW = """        // The empty slot has no subscription while the other one does.
+        if (android.telephony.SubscriptionManager.getSubId(mRil.mPhoneId) == null
+                && android.telephony.SubscriptionManager.getSubId(1 - mRil.mPhoneId) != null) {
+            mRil.riljLog("shamrock: ignoring SMS reported on the empty slot");
+            return;
+        }
+
+        SmsMessage sms = SmsMessage.newFromCMT(pduArray);
+        if (mRil.mGsmSmsRegistrant != null) {
+"""
+
+data = open(PATH).read()
+if SMS_NEW not in data:
+    if data.count(SMS_OLD) != 1:
+        print("[shamrock-telephony] RadioIndication.java: newSms pattern not found", file=sys.stderr)
+    else:
+        open(PATH, "w").write(data.replace(SMS_OLD, SMS_NEW, 1))
+        print("[shamrock-telephony] patched RadioIndication.java newSms", file=sys.stderr)
