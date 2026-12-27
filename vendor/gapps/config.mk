@@ -27,7 +27,6 @@ endif
 # Live Wallpapers
 ifeq ($(TARGET_INCLUDE_LIVE_WALLPAPERS),true)
 PRODUCT_PACKAGES += \
-    PixelLiveWallpaperPrebuilt \
     PixelWallpapers2020
 endif
 
@@ -52,7 +51,6 @@ PRODUCT_PACKAGES += \
     PrebuiltGoogleTelemetryTvp \
     SoundAmplifierPrebuilt \
     SoundPickerPrebuilt \
-    Tycho \
     VZWAPNLib \
     WebViewGoogle-Stub \
     talkback
@@ -60,7 +58,6 @@ PRODUCT_PACKAGES += \
 # product/priv-app
 PRODUCT_PACKAGES += \
     AmbientSensePrebuilt \
-    AndroidMigratePrebuilt \
     AppDirectedSMSService \
     CarrierLocation \
     CarrierServices \
@@ -111,7 +108,6 @@ PRODUCT_PACKAGES += \
 # system_ext/priv-app
 PRODUCT_PACKAGES += \
     CarrierSetup \
-    CbrsNetworkMonitor \
     GoogleFeedback \
     GoogleOneTimeInitializer \
     GoogleServicesFramework \
