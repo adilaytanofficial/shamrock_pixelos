@@ -538,6 +538,25 @@ def patch_qs_header_color():
             open(path, "w").write(data.replace(old, new))
             print("[shamrock-a17] patched " + name, file=sys.stderr)
 
+def patch_status_bar_spacing():
+    """Bring Wi-Fi and location close to the battery."""
+    edit(os.path.join(SYS, "src/com/android/systemui/statusbar/phone/PhoneStatusBarPolicy.java"),
+         "static final int LOCATION_STATUS_ICON_ID = PrivacyType.TYPE_LOCATION.getIconId();",
+         "static final int LOCATION_STATUS_ICON_ID = R.drawable.stat_sys_location_narrow;")
+    edit(os.path.join(SYS, "res/values/dimens.xml"),
+         '<dimen name="signal_cluster_battery_padding">6dp</dimen>',
+         '<dimen name="signal_cluster_battery_padding">4dp</dimen>')
+
+def edit(path, old, new):
+    data = open(path).read()
+    if new in data:
+        return
+    if old not in data:
+        print(f"[shamrock-a17] pattern not found in {path}: {old}", file=sys.stderr)
+        return
+    open(path, "w").write(data.replace(old, new, 1))
+    print(f"[shamrock-a17] patched {os.path.basename(path)}", file=sys.stderr)
+
 def main():
     copy_assets()
     patch_wifi_icons()
@@ -554,6 +573,7 @@ def main():
     patch_hidl_get_service_sleep()
     patch_idmap_id_targets()
     patch_qs_header_color()
+    patch_status_bar_spacing()
     return 0
 
 if __name__ == "__main__":
