@@ -1133,3 +1133,7 @@ $(call inherit-product, vendor/generalmobile/shamrock/shamrock-vendor.mk)
 # WebView's 32-bit native library lives in TrichromeLibrary (Google sign-in needs it)
 $(shell /bin/bash $(LOCAL_PATH)/prebuilt/trichrome/prepare.sh)
 PRODUCT_PACKAGES += ShamrockTrichromeLibrary
+
+# Digital Wellbeing without a launcher icon
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/sysconfig/shamrock-component-overrides.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/shamrock-component-overrides.xml

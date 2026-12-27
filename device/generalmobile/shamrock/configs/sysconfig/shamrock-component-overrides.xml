@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <!-- Digital Wellbeing stays reachable from Settings, without an icon in the app drawer. -->
+    <component-override package="com.google.android.apps.wellbeing">
+        <component class="com.google.android.apps.wellbeing.settings.LauncherActivity" enabled="false" />
+    </component-override>
+</config>
