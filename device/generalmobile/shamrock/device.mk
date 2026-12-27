@@ -110,8 +110,6 @@ PRODUCT_PACKAGES += \
     ShamrockGearheadOverlay \
     ShamrockFilesLabelOverlay \
     ShamrockBackIconOverlay \
-    ShamrockSetupWizardOverlay \
-    ShamrockPixelSetupWizardOverlay \
     ShamrockSoundPickerOverlay \
     ShamrockCalculatorOverlay \
     ShamrockTelephonyOverlay \

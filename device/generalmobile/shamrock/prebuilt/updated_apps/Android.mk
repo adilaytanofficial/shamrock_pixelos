@@ -702,3 +702,14 @@ LOCAL_MODULE_CLASS := ETC
 LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/priv-app/RecorderPrebuilt
 LOCAL_MODULE_SUFFIX := .apk
 include $(BUILD_PREBUILT)
+
+# Android Auto base APK, copied byte for byte (no dexpreopt: /system is nearly full).
+include $(CLEAR_VARS)
+LOCAL_MODULE := shamrock_Android_Auto_com_google_android_projection_gearhead_AndroidAutoStubPrebuilt
+LOCAL_MODULE_TAGS := optional
+LOCAL_SRC_FILES := Android_Auto_com.google.android.projection.gearhead/base.apk
+LOCAL_MODULE_STEM := AndroidAutoStubPrebuilt
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/priv-app/AndroidAutoStubPrebuilt
+LOCAL_MODULE_SUFFIX := .apk
+include $(BUILD_PREBUILT)

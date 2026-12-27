@@ -340,6 +340,19 @@ def patch_nav_bar_background():
         print("[shamrock] window background reaches under the gesture bar", file=sys.stderr)
 
 
+def patch_no_setup_wizard():
+    # The ROM boots as an already set up phone: AOSP Provision replaces the wizards.
+    for path, names in (("vendor/gapps/config.mk", ("SetupWizardPrebuilt", "PixelSetupWizard")),
+                        ("vendor/aosp/config/rro_overlays.mk", ("PixelSetupWizardAodOverlay",))):
+        full = os.path.join(ROOT, path)
+        data = open(full, encoding="utf-8").read()
+        new = "".join(line for line in data.splitlines(True)
+                      if line.strip().rstrip("\\").strip() not in names)
+        if new != data:
+            open(full, "w", encoding="utf-8").write(new)
+            print("[shamrock] removed the setup wizard from " + path, file=sys.stderr)
+
+
 def main():
     patch_power_menu()
     patch_shutdown_dialog()
@@ -367,6 +380,7 @@ def patch_setup_theme():
 
 patch_setup_theme()
 patch_nav_bar_background()
+patch_no_setup_wizard()
 
 
 if __name__ == "__main__":

@@ -81,7 +81,6 @@ PRODUCT_PACKAGES += \
     SCONE \
     ScribePrebuilt \
     SettingsIntelligenceGooglePrebuilt \
-    SetupWizardPrebuilt \
     Showcase \
     SprintDM \
     SprintHM \
@@ -118,7 +117,6 @@ PRODUCT_PACKAGES += \
     GoogleServicesFramework \
     grilservice \
     NexusLauncherRelease \
-    PixelSetupWizard \
     RilConfigService \
     StorageManagerGoogle \
     TurboAdapter \
