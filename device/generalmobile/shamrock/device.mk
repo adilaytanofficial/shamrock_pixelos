@@ -19,18 +19,6 @@ PRODUCT_COPY_FILES += \
 # Native libraries for extractNativeLibs=true updated app prebuilts (GalleryGo / Recorder)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/updated_apps/Gallery_com.google.android.apps.photosgo/extracted/lib/arm64/libnative.so:$(TARGET_COPY_OUT_PRODUCT)/app/GalleryGo/lib/arm64/libnative.so \
-    $(LOCAL_PATH)/prebuilt/updated_apps/Recorder_com.google.android.apps.recorder/extracted/lib/arm64/libAppDataSearch.so:$(TARGET_COPY_OUT_PRODUCT)/priv-app/RecorderPrebuilt/lib/arm64/libAppDataSearch.so \
-    $(LOCAL_PATH)/prebuilt/updated_apps/Recorder_com.google.android.apps.recorder/extracted/lib/arm64/libandroidx.graphics.path.so:$(TARGET_COPY_OUT_PRODUCT)/priv-app/RecorderPrebuilt/lib/arm64/libandroidx.graphics.path.so \
-    $(LOCAL_PATH)/prebuilt/updated_apps/Recorder_com.google.android.apps.recorder/extracted/lib/arm64/libc2pajni.so:$(TARGET_COPY_OUT_PRODUCT)/priv-app/RecorderPrebuilt/lib/arm64/libc2pajni.so \
-    $(LOCAL_PATH)/prebuilt/updated_apps/Recorder_com.google.android.apps.recorder/extracted/lib/arm64/libdatastore_shared_counter.so:$(TARGET_COPY_OUT_PRODUCT)/priv-app/RecorderPrebuilt/lib/arm64/libdatastore_shared_counter.so \
-    $(LOCAL_PATH)/prebuilt/updated_apps/Recorder_com.google.android.apps.recorder/extracted/lib/arm64/libdeepclu_jni.so:$(TARGET_COPY_OUT_PRODUCT)/priv-app/RecorderPrebuilt/lib/arm64/libdeepclu_jni.so \
-    $(LOCAL_PATH)/prebuilt/updated_apps/Recorder_com.google.android.apps.recorder/extracted/lib/arm64/libicing.so:$(TARGET_COPY_OUT_PRODUCT)/priv-app/RecorderPrebuilt/lib/arm64/libicing.so \
-    $(LOCAL_PATH)/prebuilt/updated_apps/Recorder_com.google.android.apps.recorder/extracted/lib/arm64/libnouns_extractor_jni.so:$(TARGET_COPY_OUT_PRODUCT)/priv-app/RecorderPrebuilt/lib/arm64/libnouns_extractor_jni.so \
-    $(LOCAL_PATH)/prebuilt/updated_apps/Recorder_com.google.android.apps.recorder/extracted/lib/arm64/libpairipcore.so:$(TARGET_COPY_OUT_PRODUCT)/priv-app/RecorderPrebuilt/lib/arm64/libpairipcore.so \
-    $(LOCAL_PATH)/prebuilt/updated_apps/Recorder_com.google.android.apps.recorder/extracted/lib/arm64/libresampler.so:$(TARGET_COPY_OUT_PRODUCT)/priv-app/RecorderPrebuilt/lib/arm64/libresampler.so \
-    $(LOCAL_PATH)/prebuilt/updated_apps/Recorder_com.google.android.apps.recorder/extracted/lib/arm64/libsynonym_table_jni.so:$(TARGET_COPY_OUT_PRODUCT)/priv-app/RecorderPrebuilt/lib/arm64/libsynonym_table_jni.so \
-    $(LOCAL_PATH)/prebuilt/updated_apps/Recorder_com.google.android.apps.recorder/extracted/lib/arm64/libtags_extractor_jni.so:$(TARGET_COPY_OUT_PRODUCT)/priv-app/RecorderPrebuilt/lib/arm64/libtags_extractor_jni.so \
-    $(LOCAL_PATH)/prebuilt/updated_apps/Recorder_com.google.android.apps.recorder/extracted/lib/arm64/libtensorflowlite_jni.so:$(TARGET_COPY_OUT_PRODUCT)/priv-app/RecorderPrebuilt/lib/arm64/libtensorflowlite_jni.so
 
 # Screen density
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
@@ -105,7 +93,6 @@ PRODUCT_PACKAGES += \
     ShamrockRulesOverlay \
     ShamrockGmsOverlay \
     ShamrockLauncherOverlay \
-    ShamrockRecorderOverlay \
     ShamrockGalleryOverlay \
     ShamrockGearheadOverlay \
     ShamrockFilesLabelOverlay \

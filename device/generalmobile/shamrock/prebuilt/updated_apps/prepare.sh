@@ -41,7 +41,6 @@ extract_arm64_libs() {
 }
 
 extract_arm64_libs Gallery_com.google.android.apps.photosgo
-extract_arm64_libs Recorder_com.google.android.apps.recorder
 
 G=vendor/gapps/product/packages
 sync_base Android_Accessibility_Suite_com.google.android.marvin.talkback "$G/apps/talkback/talkback.apk"

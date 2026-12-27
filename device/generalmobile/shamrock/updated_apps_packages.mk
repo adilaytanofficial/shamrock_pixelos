@@ -62,9 +62,6 @@ PRODUCT_PACKAGES += \
     shamrock_Messages_com_google_android_apps_messaging_split_config_en \
     shamrock_Messages_com_google_android_apps_messaging_split_config_tr \
     shamrock_Messages_com_google_android_apps_messaging_split_config_xxhdpi \
-    shamrock_Recorder_com_google_android_apps_recorder_split_config_en \
-    shamrock_Recorder_com_google_android_apps_recorder_split_config_tr \
-    shamrock_Recorder_com_google_android_apps_recorder_split_config_xxhdpi \
     shamrock_Speech_Recognition_and_Synthesis_from_Google_com_google_android_tts_split_config_arm64_v8a \
     shamrock_Speech_Recognition_and_Synthesis_from_Google_com_google_android_tts_split_config_en \
     shamrock_Speech_Recognition_and_Synthesis_from_Google_com_google_android_tts_split_config_tr \
@@ -72,4 +69,3 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     shamrock_Gallery_com_google_android_apps_photosgo_base \
-    shamrock_Recorder_com_google_android_apps_recorder_base
