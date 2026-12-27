@@ -351,6 +351,20 @@ def patch_no_setup_wizard():
         if new != data:
             open(full, "w", encoding="utf-8").write(new)
             print("[shamrock] removed the setup wizard from " + path, file=sys.stderr)
+    # SystemUI toggles the wizard's AOD overlay at start and crashes if it is not installed.
+    full = os.path.join(ROOT, "frameworks/base/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBar.java")
+    data = open(full, encoding="utf-8").read()
+    old = """        boolean aodAvailable = mContext.getResources().getBoolean(
+                    com.android.internal.R.bool.config_dozeAlwaysOnDisplayAvailable);
+        try{
+            mOverlayManager.setEnabled("com.google.android.pixel.setupwizard.overlay.aod",
+                aodAvailable, mLockscreenUserManager.getCurrentUserId());
+        } catch (RemoteException ignored) {
+        }
+"""
+    if old in data:
+        open(full, "w", encoding="utf-8").write(data.replace(old, "", 1))
+        print("[shamrock] SystemUI no longer toggles the wizard overlay", file=sys.stderr)
 
 
 def main():
