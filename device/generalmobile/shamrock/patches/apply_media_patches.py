@@ -10,7 +10,7 @@ import re
 TOP = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 ROOT = os.path.join(TOP, "hardware/qcom/media/msm8974")
 MODULES = ("libOmxCore", "libmm-omxcore", "libstagefrighthw", "libc2dcolorconvert",
-           "libOmxVdec")
+           "libOmxVdec", "libOmxVenc")
 
 for path in glob.glob(os.path.join(ROOT, "**", "*.mk"), recursive=True):
     with open(path) as f:
@@ -23,13 +23,13 @@ for path in glob.glob(os.path.join(ROOT, "**", "*.mk"), recursive=True):
         with open(path, "w") as f:
             f.write(new)
 
-# The encoder links libgui and so cannot move to /vendor; decoding does not need it.
-vidc = os.path.join(ROOT, "mm-video-v4l2/vidc/Android.mk")
-with open(vidc) as f:
+# The encoder links libgui without using it, which would keep it out of /vendor.
+venc = os.path.join(ROOT, "mm-video-v4l2/vidc/venc.mk")
+with open(venc) as f:
     text = f.read()
-new = text.replace(" $(LOCAL_PATH)/venc.mk", "")
+new = text.replace("libc2dcolorconvert libdl libgui", "libc2dcolorconvert libdl")
 if new != text:
-    with open(vidc, "w") as f:
+    with open(venc, "w") as f:
         f.write(new)
 
 # Vendor modules see no platform headers unless they are declared.
@@ -38,7 +38,7 @@ EXTRA = ("LOCAL_HEADER_LIBRARIES += libutils_headers liblog_headers libcutils_he
          "LOCAL_CFLAGS += -include pthread.h -include unistd.h\n")
 
 for path in glob.glob(os.path.join(ROOT, "**", "*.mk"), recursive=True):
-    if "mm-video-legacy" in path or path.endswith("venc.mk") or "/test" in path:
+    if "mm-video-legacy" in path or "/test" in path:
         continue
     with open(path) as f:
         text = f.read()

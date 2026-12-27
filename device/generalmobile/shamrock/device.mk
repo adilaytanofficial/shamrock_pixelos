@@ -12,6 +12,7 @@ $(shell python3 $(LOCAL_PATH)/patches/apply_font_patches.py)
 $(shell python3 $(LOCAL_PATH)/patches/apply_android17_patches.py)
 $(shell python3 $(LOCAL_PATH)/patches/apply_reboot_nav_patches.py)
 $(shell python3 $(LOCAL_PATH)/patches/apply_telephony_patches.py)
+$(shell python3 $(LOCAL_PATH)/patches/apply_media_patches.py)
 
 # Do not pull the old GApps GalleryGo APPS module via its Gallery2 override;
 # the updated GalleryGo base is installed as a prebuilt ETC module instead.
@@ -379,7 +380,6 @@ PRODUCT_PACKAGES += \
     libOmxQcelp13Enc \
     libOmxSwVencHevc \
     libOmxVdec \
-    libOmxVenc \
     libstagefrighthw
 
 # Protobuf
@@ -1133,6 +1133,14 @@ $(call inherit-product, vendor/generalmobile/shamrock/shamrock-vendor.mk)
 # WebView's 32-bit native library lives in TrichromeLibrary (Google sign-in needs it)
 $(shell /bin/bash $(LOCAL_PATH)/prebuilt/trichrome/prepare.sh)
 PRODUCT_PACKAGES += ShamrockTrichromeLibrary
+
+# Hardware video codecs (Venus, 3.10 kernel)
+PRODUCT_PACKAGES += \
+    libOmxCore \
+    libOmxVdec \
+    libOmxVenc \
+    libc2dcolorconvert \
+    libstagefrighthw
 
 # Digital Wellbeing without a launcher icon
 PRODUCT_COPY_FILES += \

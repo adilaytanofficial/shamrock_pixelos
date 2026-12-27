@@ -24,6 +24,15 @@ ifneq ($(filter shamrock,$(TARGET_DEVICE)),)
 include hardware/qcom/audio/Android.mk
 LOCAL_PATH := $(DEVICE_LOCAL_PATH)
 
+# Hardware video codecs (OMX for Venus). The msm8974 tree is the one written for the 3.10 kernel.
+# Only the headers of the msm8952 display tree, matching the prebuilt msm8952 gralloc.
+include $(CLEAR_VARS)
+LOCAL_MODULE := display_headers
+LOCAL_EXPORT_C_INCLUDE_DIRS := $(addprefix hardware/qcom-caf/msm8952/display/,libgralloc libcopybit libqdutils libqservice)
+include $(BUILD_HEADER_LIBRARY)
+include hardware/qcom/media/Android.mk
+LOCAL_PATH := $(DEVICE_LOCAL_PATH)
+
 include $(LOCAL_PATH)/prebuilt/updated_apps/Android.mk
 LOCAL_PATH := $(DEVICE_LOCAL_PATH)
 include $(LOCAL_PATH)/prebuilt/camera_go/Android.mk
