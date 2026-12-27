@@ -89,3 +89,31 @@ if NV21 not in text:
         raise SystemExit("apply_media_patches: unexpected video_encoder_device_v4l2.cpp")
     with open(v4l2, "w") as f:
         f.write(text.replace(ANCHOR, NV21 + ANCHOR))
+
+# Photo apps lock the preview to 30 fps, which caps exposure at 33 ms and leaves
+# the picture nearly black indoors. Let exposure control slow down when the app
+# is not recording.
+import os as _os
+_p = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../../../..",
+                   "hardware/interfaces/camera/device/1.0/default/CameraDevice.cpp")
+with open(_p) as _f:
+    _s = _f.read()
+if "shamrock: variable preview fps" not in _s:
+    _old = """    if (mDevice->ops->set_parameters) {
+        return getHidlStatus(mDevice->ops->set_parameters(mDevice, params.c_str()));
+    }
+"""
+    _new = """    if (mDevice->ops->set_parameters) {
+        // shamrock: variable preview fps outside recording
+        std::string fixed(params.c_str());
+        const std::string locked = "preview-fps-range=30000,30000";
+        const size_t at = fixed.find(locked);
+        if (at != std::string::npos && fixed.find("recording-hint=true") == std::string::npos) {
+            fixed.replace(at, locked.size(), "preview-fps-range=7000,30000");
+        }
+        return getHidlStatus(mDevice->ops->set_parameters(mDevice, fixed.c_str()));
+    }
+"""
+    assert _old in _s, "CameraDevice.cpp setParameters not found"
+    with open(_p, "w") as _f:
+        _f.write(_s.replace(_old, _new))
