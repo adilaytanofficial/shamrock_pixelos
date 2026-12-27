@@ -10198,7 +10198,7 @@
 		};
 
 		flashlight {
-			compatible = "qcom,leds-back-gpio-flash";
+			compatible = "qcom,leds-gpio-flash";
 			status = "okay";
 			pinctrl-names = "flash_default", "flash_sleep";
 			pinctrl-0 = <0x137>;

@@ -329,7 +329,7 @@ INSERT INTO favorites (_id,title,intent,container,screen,cellX,cellY,spanX,spanY
 (2,'Messages','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.apps.messaging/.ui.ConversationListActivity;end',-101,1,1,0,1,1,0,-1,0,1,0),
 (3,'Clock','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.deskclock/com.android.deskclock.DeskClock;end',-101,2,2,0,1,1,0,-1,0,2,0),
 (4,'Chrome','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.android.chrome/com.google.android.apps.chrome.Main;end',-101,3,3,0,1,1,0,-1,0,3,0),
-(5,'$CAM_LABEL','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.apps.cameralite/.capture.CaptureActivity;end',-101,4,4,0,1,1,0,-1,0,4,0);
+(5,'$CAM_LABEL','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.shamrock.camera/com.google.android.apps.cameralite.capture.CaptureActivity;end',-101,4,4,0,1,1,0,-1,0,4,0);
 COMMIT;
 SQL
             then
@@ -371,14 +371,14 @@ fi
 # removal restore the same fixed dock layout.
 CAM_LDB=/data/data/com.google.android.apps.nexuslauncher/databases/launcher.db
 if [ -f "$CAM_LDB" ] && [ -x /system/bin/sqlite3 ]; then
-    CAM_HAS=$(/system/bin/sqlite3 "$CAM_LDB" "SELECT COUNT(*) FROM favorites WHERE container=-101 AND intent LIKE '%com.google.android.apps.cameralite%';" 2>/dev/null)
+    CAM_HAS=$(/system/bin/sqlite3 "$CAM_LDB" "SELECT COUNT(*) FROM favorites WHERE container=-101 AND intent LIKE '%com.shamrock.camera%';" 2>/dev/null)
     if [ "$CAM_HAS" = "1" ]; then
-        CAM_TITLE=$(/system/bin/sqlite3 "$CAM_LDB" "SELECT title FROM favorites WHERE container=-101 AND intent LIKE '%com.google.android.apps.cameralite%' LIMIT 1;" 2>/dev/null)
+        CAM_TITLE=$(/system/bin/sqlite3 "$CAM_LDB" "SELECT title FROM favorites WHERE container=-101 AND intent LIKE '%com.shamrock.camera%' LIMIT 1;" 2>/dev/null)
         if [ "$CAM_TITLE" != "$CAM_LABEL" ]; then
             CAM_TUID=$(stat -c %u:%g "$CAM_LDB" 2>/dev/null)
             /system/bin/am force-stop com.google.android.apps.nexuslauncher 2>/dev/null
             sleep 1
-            /system/bin/sqlite3 "$CAM_LDB" "UPDATE favorites SET title='$CAM_LABEL' WHERE container=-101 AND intent LIKE '%com.google.android.apps.cameralite%';" 2>/dev/null
+            /system/bin/sqlite3 "$CAM_LDB" "UPDATE favorites SET title='$CAM_LABEL' WHERE container=-101 AND intent LIKE '%com.shamrock.camera%';" 2>/dev/null
             [ -n "$CAM_TUID" ] && chown "$CAM_TUID" "$CAM_LDB" "$CAM_LDB-journal" 2>/dev/null
         fi
     fi
@@ -390,7 +390,7 @@ if [ -f "$CAM_LDB" ] && [ -x /system/bin/sqlite3 ]; then
 BEGIN;
 DELETE FROM favorites WHERE container=-101 AND (intent LIKE '%com.android.camera2%' OR intent LIKE '%com.google.android.apps.cameralite%');
 INSERT INTO favorites (title,intent,container,screen,cellX,cellY,spanX,spanY,itemType,appWidgetId,profileId,rank,options) VALUES
-('$CAM_LABEL','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.google.android.apps.cameralite/.capture.CaptureActivity;end',-101,4,4,0,1,1,0,-1,0,4,0);
+('$CAM_LABEL','#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.shamrock.camera/com.google.android.apps.cameralite.capture.CaptureActivity;end',-101,4,4,0,1,1,0,-1,0,4,0);
 COMMIT;
 SQL
         then
@@ -400,7 +400,7 @@ SQL
 fi
 # Invalidate stale Pixel Launcher icon cache for Camera Go once after ROM update
 # so the Google Camera icon overlay shows in hotseat and app drawer.
-CAM_ICON_MARKER=/data/misc/shamrock_camgo_icon_v1
+CAM_ICON_MARKER=/data/misc/shamrock_camera_icon_v1
 # Invalidate stale Pixel Launcher icon cache for Files once after ROM update
 # so the ShamrockFilesLabelOverlay shows in hotseat and app drawer.
 # Settings search: group results under section labels, as on newer Pixels. The flag
@@ -431,11 +431,11 @@ fi
 CAM_ICON_DB=/data/data/com.google.android.apps.nexuslauncher/databases/app_icons.db
 if [ ! -f "$CAM_ICON_MARKER" ] && [ -f "$CAM_ICON_DB" ] && [ -x /system/bin/sqlite3 ]; then
     CI_LUID=$(stat -c %u:%g "$CAM_ICON_DB" 2>/dev/null)
-    CAM_ICON_HAS=$(/system/bin/sqlite3 "$CAM_ICON_DB" "SELECT COUNT(*) FROM icons WHERE componentName LIKE '%com.google.android.apps.cameralite%';" 2>/dev/null)
+    CAM_ICON_HAS=$(/system/bin/sqlite3 "$CAM_ICON_DB" "SELECT COUNT(*) FROM icons WHERE componentName LIKE '%com.shamrock.camera%';" 2>/dev/null)
     if [ -n "$CAM_ICON_HAS" ] && [ "$CAM_ICON_HAS" != "0" ]; then
         /system/bin/am force-stop com.google.android.apps.nexuslauncher 2>/dev/null
         sleep 1
-        /system/bin/sqlite3 "$CAM_ICON_DB" "DELETE FROM icons WHERE componentName LIKE '%com.google.android.apps.cameralite%';" 2>/dev/null
+        /system/bin/sqlite3 "$CAM_ICON_DB" "DELETE FROM icons WHERE componentName LIKE '%com.shamrock.camera%';" 2>/dev/null
         [ -n "$CI_LUID" ] && chown "$CI_LUID" "$CAM_ICON_DB" "$CAM_ICON_DB-journal" 2>/dev/null
     fi
     touch "$CAM_ICON_MARKER"

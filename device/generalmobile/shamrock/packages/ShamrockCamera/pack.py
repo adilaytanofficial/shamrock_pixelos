@@ -9,14 +9,14 @@ edit(y, lambda s: re.sub(r'renameManifestPackage: .*', 'renameManifestPackage: c
 edit(y, lambda s: re.sub(r"versionCode: .*", "versionCode: '1'", s))
 edit(y, lambda s: re.sub(r"versionName: .*", "versionName: 1.0.0", s))
 edit(dec + '/AndroidManifest.xml', lambda s: s.replace('authorities="com.google.android.apps.cameralite.', 'authorities="com.shamrock.camera.'))
-for f in glob.glob(ov + '/CameraGoIconOverlay/res/mipmap-*/ic_launcher_foreground.png'):
+for f in glob.glob(ov + '/icon/mipmap-*/ic_launcher_foreground.png'):
     shutil.copy(f, dec + '/res/' + os.path.basename(os.path.dirname(f)) + '/')
 done = 0
 for f in glob.glob(dec + '/res/values*/strings.xml'):
     q = os.path.basename(os.path.dirname(f))
-    src = ov + '/CameraGoLabelOverlay/res/' + q + '/strings.xml'
+    src = ov + '/labels/' + q + '/strings.xml'
     if not os.path.exists(src):
-        src = ov + '/CameraGoLabelOverlay/res/values/strings.xml' if q == 'values' else None
+        src = ov + '/labels/values/strings.xml' if q == 'values' else None
     s = open(f, encoding='utf-8').read()
     if src and 'name="app_name">' in s:
         label = re.search(r'name="app_name">([^<]*)<', open(src, encoding='utf-8').read()).group(1)
@@ -33,3 +33,14 @@ for f in glob.glob(dec + '/res/**/*.xml', recursive=True):
 for f in glob.glob(dec + '/res/*/$*'):
     os.rename(f, os.path.join(os.path.dirname(f), 'x_' + os.path.basename(f)[1:])); n += 1
 print('renamed', n)
+# in-app texts still name the old app
+g = 0
+for f in glob.glob(dec + '/res/values*/strings.xml'):
+    s = open(f, encoding='utf-8').read()
+    if 'Camera Go' not in s: continue
+    if os.path.basename(os.path.dirname(f)).startswith('values-tr'):
+        s = re.sub(r"Camera Go(?=\\?')", 'Kamera', s).replace('Camera Go', 'Kamera')
+    else:
+        s = s.replace('Camera Go', 'Camera')
+    open(f, 'w', encoding='utf-8').write(s); g += 1
+print('texts', g)
