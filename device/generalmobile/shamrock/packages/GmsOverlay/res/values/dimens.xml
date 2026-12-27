@@ -3,4 +3,7 @@
     <dimen name="common_account_dialog_background_corner_radius">16dp</dimen>
     <dimen name="common_account_dialog_background_padding_sides">16dp</dimen>
     <dimen name="abc_action_bar_elevation_material">0dp</dimen>
+    <!-- Account popup: its background is tinted for this elevation (computed in code), which made
+         it a different colour from the cards inside it. -->
+    <dimen name="m3_sys_elevation_level2">0dp</dimen>
 </resources>
