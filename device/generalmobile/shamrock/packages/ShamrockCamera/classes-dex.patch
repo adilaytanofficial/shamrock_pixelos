@@ -1,0 +1,62 @@
+--- a/com/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1.smali
++++ b/com/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1.smali
+@@ -19,6 +19,9 @@
+ .method public constructor <init>(ZZDDZ)V
+     .registers 8
+ 
++    # shamrock: night mode needs a non-LEGACY camera, hide it
++    const/4 p1, 0x0
++
+     iput-boolean p1, p0, Lcom/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1;->val$isNightModeEnabled:Z
+ 
+     iput-boolean p2, p0, Lcom/google/android/apps/cameralite/nightmode/NightModeFeatureConfig$NightModeFeatureConfigFactory$1;->val$isLtmEnabledAndValid:Z
+--- a/com/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer.smali
++++ b/com/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer.smali
+@@ -705,7 +705,7 @@
+     :pswitch_6c
+     iget-boolean p1, p0, Lcom/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer;->isCaptureIntent:Z
+ 
+-    if-eqz p1, :cond_b4
++    # shamrock: front camera has a real LED, show the flash button instead of retouch
+ 
+     iget-object p1, p0, Lcom/google/android/apps/cameralite/toplayout/TopLayoutFragmentPeer;->quickSettingIconStore:Lcom/google/android/apps/cameralite/toplayout/QuickSettingIconStore;
+ 
+--- a/com/google/android/apps/cameralite/common/Constants.smali
++++ b/com/google/android/apps/cameralite/common/Constants.smali
+@@ -45,7 +45,7 @@
+ 
+     new-array v1, v0, [Ljava/lang/Object;
+ 
+-    const-string v2, "com.google.android.apps.cameralite"
++    const-string v2, "com.shamrock.camera"
+ 
+     const/4 v3, 0x0
+ 
+--- a/com/google/android/apps/cameralite/systemfeedback/PopupDialogFragmentPeer_EventDispatch$2.smali
++++ b/com/google/android/apps/cameralite/systemfeedback/PopupDialogFragmentPeer_EventDispatch$2.smali
+@@ -83,7 +83,7 @@
+     :goto_24
+     add-int/lit8 v0, v0, -0x2
+ 
+-    const-string v3, "com.google.android.apps.cameralite"
++    const-string v3, "com.shamrock.camera"
+ 
+     packed-switch v0, :pswitch_data_112
+ 
+--- a/com/google/android/libraries/camera/framework/android/AndroidCameraDevice.smali
++++ b/com/google/android/libraries/camera/framework/android/AndroidCameraDevice.smali
+@@ -39,6 +39,14 @@
+     :try_start_0
+     new-instance v0, Lcom/google/android/libraries/camera/framework/android/AndroidCaptureRequestBuilder;
+ 
++    # shamrock: the camera is LEGACY (HAL1); templates 4/5 are rejected, use PREVIEW
++    const/4 v1, 0x4
++
++    if-lt p1, v1, :shamrock_template_ok
++
++    const/4 p1, 0x1
++
++    :shamrock_template_ok
+     iget-object v1, p0, Lcom/google/android/libraries/camera/framework/android/AndroidCameraDevice;->cameraDevice:Landroid/hardware/camera2/CameraDevice;
+ 
+     invoke-virtual {v1, p1}, Landroid/hardware/camera2/CameraDevice;->createCaptureRequest(I)Landroid/hardware/camera2/CaptureRequest$Builder;
