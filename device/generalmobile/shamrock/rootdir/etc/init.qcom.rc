@@ -568,9 +568,9 @@ on property:vendor.radio.atfwd.start=false
     stop vendor.atfwd
 
 service loc_launcher /vendor/bin/loc_launcher
+    # starts as root and drops to gps itself, so that it can give its helpers their groups
     class late_start
-    user gps
-    group gps
+    group gps inet net_raw qcom_diag net_admin wifi
 
 service qcom-sh /vendor/bin/init.qcom.sh
     class late_start
