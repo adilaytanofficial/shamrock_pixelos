@@ -111,6 +111,15 @@ if "shamrock: variable preview fps" not in _s:
         if (at != std::string::npos && fixed.find("recording-hint=true") == std::string::npos) {
             fixed.replace(at, locked.size(), "preview-fps-range=7000,30000");
         }
+        // shamrock: exposure control will not arm the LED while exposure is locked
+        const std::string aeLocked = "auto-exposure-lock=true";
+        const size_t lockAt = fixed.find(aeLocked);
+        const bool wantsFlash = fixed.find("flash-mode=on") != std::string::npos ||
+                                fixed.find("flash-mode=auto") != std::string::npos;
+        if (wantsFlash && lockAt != std::string::npos) {
+            fixed.replace(lockAt, aeLocked.size(), "auto-exposure-lock=false");
+            ALOGI("shamrock: AE unlocked for flash");
+        }
         return getHidlStatus(mDevice->ops->set_parameters(mDevice, fixed.c_str()));
     }
 """
