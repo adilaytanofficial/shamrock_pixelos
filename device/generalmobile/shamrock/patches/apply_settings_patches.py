@@ -4287,6 +4287,18 @@ def apply_apps_screen():
         print(f"[shamrock-settings] updated apps screen {name}", file=sys.stderr)
 
 
+def patch_setup_dark_theme():
+    """The wizard asks for its light themes on first boot; keep Settings' setup pages dark."""
+    path = "packages/apps/Settings/src/com/android/settings/SetupWizardUtils.java"
+    for light, dark in (("GlifV3Theme_Light", "GlifV3Theme"), ("GlifV2Theme_Light", "GlifV2Theme"),
+                        ("GlifTheme_Light", "GlifTheme")):
+        replace_source(
+            path,
+            "                        return R.style.%s;\n                    case" % light,
+            "                        return R.style.%s; // shamrock: dark setup\n                    case" % dark,
+            "dark setup theme for " + light)
+
+
 def main():
     path = os.path.join(ROOT, SETTINGS_HOMEPAGE)
     if not os.path.isfile(path):
@@ -4350,6 +4362,7 @@ def main():
     apply_round6_fixes()
     apply_apps_screen()
     patch_search_slice_pairs()
+    patch_setup_dark_theme()
     return 0
 
 

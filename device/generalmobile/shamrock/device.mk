@@ -104,6 +104,7 @@ PRODUCT_ENFORCE_RRO_TARGETS := \
 PRODUCT_PACKAGES += \
     ShamrockRulesOverlay \
     ShamrockGmsOverlay \
+    ShamrockLauncherOverlay \
     ShamrockGearheadOverlay \
     ShamrockFilesLabelOverlay \
     ShamrockBackIconOverlay \

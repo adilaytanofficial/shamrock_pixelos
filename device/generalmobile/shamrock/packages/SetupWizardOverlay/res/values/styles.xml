@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The wizard draws its light themes when it reports no day/night support (first boot),
+         whatever the system theme is: point them at the dark ones. -->
+    <style name="SudThemeGlif.Light" parent="@*com.google.android.setupwizard:style/SudThemeGlif" />
+    <style name="SudThemeGlifV2.Light" parent="@*com.google.android.setupwizard:style/SudThemeGlifV2" />
+    <style name="SudThemeGlifV3.Light" parent="@*com.google.android.setupwizard:style/SudThemeGlifV3" />
+    <style name="SudThemeMaterial.Light" parent="@*com.google.android.setupwizard:style/SudThemeMaterial" />
+</resources>

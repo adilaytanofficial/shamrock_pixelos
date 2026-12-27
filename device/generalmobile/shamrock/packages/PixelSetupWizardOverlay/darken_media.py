@@ -26,12 +26,14 @@ def video(src, dst):
                                      'stream=width,height', '-of', 'csv=p=0', src], text=True)
     w, h = map(int, probe.strip().split(',')[:2])
     if os.path.basename(src) == 'welcome_bg.mp4':
-        w, h = 528, 1088
+        w, h = 928, 1904  # the decoder's portrait limit is 1088x1920 at 30 fps
+    elif os.path.basename(src).startswith('progress_'):
+        w, h = 704, 704  # size on screen; lighter to decode while first boot is busy
     dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', src, '-vf', 'fps=30,scale=%d:%d' % (w, h),
                             '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (w, h),
                             '-r', '30', '-i', '-', '-an', '-c:v', 'libx264', '-profile:v', 'main', '-level', '4.0',
-                            '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst],
+                            '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst],
                            stdin=subprocess.PIPE)
     while True:
         buf = dec.stdout.read(w * h * 3)
