@@ -11,6 +11,7 @@ $(shell python3 $(LOCAL_PATH)/patches/apply_external_apps_patches.py)
 $(shell python3 $(LOCAL_PATH)/patches/apply_font_patches.py)
 $(shell python3 $(LOCAL_PATH)/patches/apply_android17_patches.py)
 $(shell python3 $(LOCAL_PATH)/patches/apply_reboot_nav_patches.py)
+$(shell python3 $(LOCAL_PATH)/patches/apply_telephony_patches.py)
 
 # Do not pull the old GApps GalleryGo APPS module via its Gallery2 override;
 # the updated GalleryGo base is installed as a prebuilt ETC module instead.
