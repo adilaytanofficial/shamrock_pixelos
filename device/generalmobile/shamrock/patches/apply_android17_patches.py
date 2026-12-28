@@ -66,6 +66,76 @@ def patch_wifi_activity():
         elif new not in data:
             print(f"[shamrock-a17] WARN pattern missing {rel}", file=sys.stderr)
 
+def patch_activity_arrows():
+    """Wi-Fi: mini arrows in the icon's corner. Mobile: arrows right of the signal.
+    The active direction is solid, the other one dim."""
+    def edit(rel, change):
+        path = os.path.join(SYS, rel)
+        data = open(path).read()
+        new = change(data)
+        if new != data:
+            open(path, "w").write(new)
+            print(f"[shamrock-a17] patched activity arrows in {rel}", file=sys.stderr)
+
+    def image(name, src, size):
+        extra = ('android:layout_height="@dimen/status_bar_wifi_signal_size"\n'
+                 '                    android:layout_width="@dimen/status_bar_wifi_signal_size"'
+                 if size == "wifi" else
+                 'android:layout_height="wrap_content"\n'
+                 '                    android:layout_width="wrap_content"\n'
+                 '                    android:layout_gravity="center_vertical"')
+        return (f'                <ImageView\n                    android:id="@+id/{name}"\n'
+                f'                    {extra}\n                    android:src="@drawable/{src}"\n'
+                f'                    android:visibility="gone" />\n')
+
+    block = re.compile(r'[ \t]*<FrameLayout\s+android:id="@\+id/inout_container".*?</FrameLayout>\n', re.S)
+
+    def wifi(data):
+        if "ic_sb_wifi_in" in data:
+            return data
+        data, n = block.subn("", data, count=1)
+        signal = re.compile(r'(android:id="@\+id/wifi_signal".*?/>\n)', re.S)
+        arrows = ('            <FrameLayout\n                android:id="@+id/inout_container"\n'
+                  '                android:layout_width="wrap_content"\n'
+                  '                android:layout_height="wrap_content">\n'
+                  + image("wifi_in", "ic_sb_wifi_in", "wifi")
+                  + image("wifi_out", "ic_sb_wifi_out", "wifi")
+                  + '            </FrameLayout>\n')
+        data, m = signal.subn(lambda x: x.group(1) + arrows, data, count=1)
+        assert n == 1 and m == 1, "wifi layout changed"
+        return data
+
+    def mobile(data):
+        if "ic_sb_data_in" in data:
+            return data
+        data, n = block.subn("", data, count=1)
+        arrows = ('        <FrameLayout\n            android:id="@+id/inout_container"\n'
+                  '            android:layout_width="wrap_content"\n'
+                  '            android:layout_height="17dp"\n'
+                  '            android:paddingStart="2dp"\n'
+                  '            android:layout_gravity="center_vertical">\n'
+                  + image("mobile_in", "ic_sb_data_in", "data")
+                  + image("mobile_out", "ic_sb_data_out", "data")
+                  + '        </FrameLayout>\n')
+        end = "    </com.android.keyguard.AlphaOptimizedLinearLayout>"
+        assert n == 1 and end in data, "mobile layout changed"
+        return data.replace(end, arrows + end, 1)
+
+    def view(data):
+        pattern = re.compile(
+            r"mIn\.setVisibility\((\w+)\.activityIn \? View\.VISIBLE : View\.GONE\);\n"
+            r"([ \t]+)mOut\.setVisibility\(\w+\.activityOut \? View\.VISIBLE : View\.GONE\);")
+        return pattern.sub(lambda m: (
+            "mIn.setVisibility(View.VISIBLE);\n"
+            f"{m[2]}mOut.setVisibility(View.VISIBLE);\n"
+            f"{m[2]}mIn.setImageAlpha({m[1]}.activityIn ? 255 : 90);\n"
+            f"{m[2]}mOut.setImageAlpha({m[1]}.activityOut ? 255 : 90);"), data)
+
+    edit("res/layout/status_bar_wifi_group.xml", wifi)
+    edit("res/layout/status_bar_mobile_signal_group.xml", mobile)
+    for name in ("StatusBarWifiView", "StatusBarMobileView"):
+        edit(f"src/com/android/systemui/statusbar/{name}.java", view)
+
 def patch_battery():
     p = os.path.join(ROOT, "frameworks/base/packages/SettingsLib/src/com/android/settingslib/graph/ThemedBatteryDrawable.kt")
     data = open(p).read()
@@ -644,6 +714,7 @@ def main():
     copy_assets()
     patch_wifi_icons()
     patch_wifi_activity()
+    patch_activity_arrows()
     patch_battery()
     patch_signal_drawable()
     patch_turkish_ims_apns()
