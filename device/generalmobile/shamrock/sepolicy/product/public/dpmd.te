@@ -1,0 +1,2 @@
+type dpmd, domain;
+type dpmd_exec, exec_type, system_file_type, file_type;

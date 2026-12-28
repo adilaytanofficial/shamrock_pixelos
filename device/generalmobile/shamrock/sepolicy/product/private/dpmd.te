@@ -1,0 +1,2 @@
+typeattribute dpmd coredomain;
+init_daemon_domain(dpmd)

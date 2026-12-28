@@ -1,0 +1,1 @@
+/(system/product|product)/bin/dpmd u:object_r:dpmd_exec:s0

@@ -1,0 +1,15 @@
+com.qualcomm.qti.dpm.api::IdpmQmi u:object_r:qti_dpmqmi_hwservice:s0
+com.qualcomm.qti.uceservice::IUceService u:object_r:qti_uce_hwservice:s0
+com.qualcomm.qti.wifidisplayhal::IHDCPSession u:object_r:qti_wfd_hwservice:s0
+vendor.display.color::IDisplayColor u:object_r:qti_display_color_hwservice:s0
+vendor.qti.data.factory::IFactory u:object_r:qti_data_factory_hwservice:s0
+vendor.qti.hardware.cryptfshw::ICryptfsHw u:object_r:qti_cryptfshw_hwservice:s0
+vendor.qti.hardware.fm::IFmHci u:object_r:qti_fm_hwservice:s0
+vendor.qti.hardware.perf::IPerf u:object_r:qti_perf_hwservice:s0
+vendor.qti.hardware.radio.am::IQcRilAudio u:object_r:qti_ril_audio_hwservice:s0
+vendor.qti.hardware.radio.qcrilhook::IQtiOemHook u:object_r:qti_oemhook_hwservice:s0
+vendor.qti.hardware.slmadapter::ISlmAdapter u:object_r:qti_slm_hwservice:s0
+com.qualcomm.qti.wifidisplayhal::IDSManager u:object_r:qti_idsmanager_hwservice:s0
+vendor.display.postproc::IDisplayPostproc u:object_r:qti_idisplaypostproc_hwservice:s0
+vendor.qti.hardware.radio.ims::IImsRadio u:object_r:qti_iimsradio_hwservice:s0
+vendor.qti.hardware.radio.uim_remote_server::IUimRemoteServiceServer u:object_r:qti_iuimremoteserviceserver_hwservice:s0

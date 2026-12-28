@@ -1,0 +1,471 @@
+# Rules for the denials collected with audit=1 (28 Dec). Grants that AOSP neverallow
+# rules forbid are left out; processes still running as init are not covered.
+
+allow adsprpcd qdsp_device:chr_file { getattr ioctl open read write };
+allow adsprpcd vendor_file:dir { read };
+
+allow atfwd self:socket { create read write };
+
+allow bootanim userspace_reboot_exported_prop:file { getattr open read };
+
+allow cnd diag_device:chr_file { getattr ioctl open read write };
+allow cnd hal_wifi_supplicant_default:unix_dgram_socket { sendto };
+allow cnd hidl_base_hwservice:hwservice_manager { add };
+allow cnd hidl_manager_hwservice:hwservice_manager { find };
+allow cnd hwservicemanager:binder { call transfer };
+allow cnd hwservicemanager_prop:file { getattr open read };
+allow cnd proc_meminfo:file { getattr open read };
+allow cnd qmuxd:unix_stream_socket { connectto };
+allow cnd qti_data_factory_hwservice:hwservice_manager { add };
+allow cnd qti_slm_hwservice:hwservice_manager { find };
+allow cnd radio:binder { call };
+allow cnd self:socket { create read write };
+allow cnd self:udp_socket { create };
+allow cnd socket_device:dir { add_name write };
+allow cnd socket_device:sock_file { create write };
+allow cnd sysfs:dir { open read };
+allow cnd sysfs:file { getattr open read };
+allow cnd vendor_data_file:dir { read };
+allow cnd vendor_data_file:file { getattr ioctl lock open read write };
+
+allow dpmqmimgr hidl_base_hwservice:hwservice_manager { add };
+allow dpmqmimgr qti_dpmqmi_hwservice:hwservice_manager { add };
+allow dpmqmimgr self:socket { read write };
+allow dpmqmimgr socket_device:sock_file { create write };
+allow dpmqmimgr sysfs:dir { open read };
+allow dpmqmimgr sysfs:file { open read };
+allow dpmqmimgr vendor_file:dir { read };
+
+allow flipendo vendor_display_notch_prop:file { read };
+
+allow fsck userdata_block_device:blk_file { ioctl open read write };
+
+allow gmscore_app adbd_prop:file { getattr open read };
+allow gmscore_app hal_memtrack_default:binder { call };
+allow gmscore_app system_adbd_prop:file { getattr open read };
+allow gmscore_app vendor_display_notch_prop:file { read };
+
+allow hal_audio_default audio_device:chr_file { getattr ioctl open read write };
+allow hal_audio_default hal_perf_qti:binder { call };
+allow hal_audio_default qti_perf_hwservice:hwservice_manager { find };
+allow hal_audio_default qti_power_vndservice:service_manager { find };
+
+allow hal_bluetooth_default mnt_vendor_file:file { open read };
+allow hal_bluetooth_default qti_fm_hwservice:hwservice_manager { find };
+
+allow hal_camera_default camera_device:chr_file { getattr ioctl open read write };
+allow hal_camera_default gpu_device:chr_file { getattr ioctl open read write };
+allow hal_camera_default hal_graphics_mapper_hwservice:hwservice_manager { find };
+allow hal_camera_default hal_perf_qti:binder { call };
+allow hal_camera_default init:unix_dgram_socket { sendto };
+allow hal_camera_default mm_qcamerad:unix_dgram_socket { sendto };
+allow hal_camera_default qti_display_vndservice:service_manager { find };
+allow hal_camera_default qti_perf_hwservice:hwservice_manager { find };
+allow hal_camera_default vendor_data_file:sock_file { write };
+allow hal_camera_default vndbinder_device:chr_file { getattr ioctl open read write };
+
+allow hal_cryptfshw_qti hidl_base_hwservice:hwservice_manager { add };
+allow hal_cryptfshw_qti hwservicemanager:binder { call transfer };
+allow hal_cryptfshw_qti hwservicemanager_prop:file { getattr open read };
+allow hal_cryptfshw_qti qti_cryptfshw_hwservice:hwservice_manager { add };
+allow hal_cryptfshw_qti vendor_file:dir { read };
+
+allow hal_display_color_qti hidl_base_hwservice:hwservice_manager { add };
+allow hal_display_color_qti hwservicemanager:binder { call transfer };
+allow hal_display_color_qti hwservicemanager_prop:file { getattr open read };
+allow hal_display_color_qti qti_display_color_hwservice:hwservice_manager { add };
+allow hal_display_color_qti vendor_file:dir { read };
+allow hal_display_color_qti vndbinder_device:chr_file { getattr ioctl open read write };
+
+allow hal_gatekeeper_default tee_device:chr_file { getattr ioctl open read write };
+
+allow hal_gnss_default diag_device:chr_file { getattr ioctl open read write };
+allow hal_gnss_default hal_health_default:binder { call transfer };
+allow hal_gnss_default loc_launcher:unix_dgram_socket { sendto };
+allow hal_gnss_default pm_service:binder { call transfer };
+allow hal_gnss_default qmuxd:unix_stream_socket { connectto };
+allow hal_gnss_default qti_per_mgr_vndservice:service_manager { find };
+allow hal_gnss_default self:socket { create read write };
+allow hal_gnss_default socket_device:dir { add_name write };
+allow hal_gnss_default socket_device:sock_file { create write };
+allow hal_gnss_default sysfs:dir { open read };
+allow hal_gnss_default sysfs:file { getattr open read };
+allow hal_gnss_default vndbinder_device:chr_file { getattr ioctl open read write };
+allow hal_gnss_default vndservicemanager:binder { call };
+
+allow hal_graphics_composer_default qti_display_vndservice:service_manager { add find };
+allow hal_graphics_composer_default self:netlink_kobject_uevent_socket { bind create read setopt };
+allow hal_graphics_composer_default sysfs:file { getattr open read write };
+allow hal_graphics_composer_default vndbinder_device:chr_file { getattr ioctl open read write };
+allow hal_graphics_composer_default vndservicemanager:binder { call transfer };
+
+allow hal_health_default hal_gnss_default:binder { call };
+allow hal_health_default sysfs:file { getattr open read };
+
+allow hal_keymaster_default tee_device:chr_file { getattr ioctl open read write };
+
+allow hal_light_default sysfs:file { getattr open write };
+
+allow hal_perf_qti hidl_base_hwservice:hwservice_manager { add };
+allow hal_perf_qti hwservicemanager:binder { call transfer };
+allow hal_perf_qti hwservicemanager_prop:file { getattr open read };
+allow hal_perf_qti proc:file { open read };
+allow hal_perf_qti qti_perf_hwservice:hwservice_manager { add };
+allow hal_perf_qti vendor_file:dir { read };
+
+allow hal_wifi_supplicant_default cnd:unix_dgram_socket { sendto };
+
+allow hvdcp_opti kmsg_device:chr_file { getattr ioctl open read write };
+allow hvdcp_opti self:capability2 { block_suspend wake_alarm };
+allow hvdcp_opti self:netlink_kobject_uevent_socket { bind create getopt read setopt };
+allow hvdcp_opti sysfs:dir { open read };
+allow hvdcp_opti sysfs:file { open read write };
+allow hvdcp_opti sysfs_wake_lock:file { open write };
+allow hvdcp_opti vendor_file:dir { read };
+
+allow hwservicemanager cnd:binder { transfer };
+allow hwservicemanager loc_launcher:binder { call transfer };
+allow hwservicemanager netmgrd:binder { transfer };
+
+allow imsdatadaemon cnd:binder { call transfer };
+allow imsdatadaemon diag_device:chr_file { getattr ioctl open read write };
+allow imsdatadaemon init:unix_stream_socket { connectto };
+allow imsdatadaemon netmgrd:unix_stream_socket { connectto };
+allow imsdatadaemon property_socket:sock_file { write };
+allow imsdatadaemon qmuxd:unix_stream_socket { connectto };
+allow imsdatadaemon qti_data_factory_hwservice:hwservice_manager { find };
+allow imsdatadaemon self:capability { net_bind_service };
+allow imsdatadaemon self:netlink_route_socket { bind create nlmsg_read read write };
+allow imsdatadaemon self:netlink_socket { bind create read };
+allow imsdatadaemon self:socket { bind create read write };
+allow imsdatadaemon self:udp_socket { create };
+allow imsdatadaemon socket_device:dir { add_name write };
+allow imsdatadaemon socket_device:sock_file { create write };
+allow imsdatadaemon sysfs:dir { open read };
+allow imsdatadaemon sysfs:file { getattr open read };
+allow imsdatadaemon vendor_default_prop:property_service { set };
+allow imsdatadaemon vendor_file:dir { read };
+
+allow imsqmidaemon diag_device:chr_file { getattr ioctl open read write };
+allow imsqmidaemon init:unix_stream_socket { connectto };
+allow imsqmidaemon property_socket:sock_file { write };
+allow imsqmidaemon qmuxd:unix_stream_socket { connectto };
+allow imsqmidaemon self:socket { create read write };
+allow imsqmidaemon socket_device:dir { add_name write };
+allow imsqmidaemon socket_device:sock_file { create write };
+allow imsqmidaemon sysfs:dir { open read };
+allow imsqmidaemon sysfs:file { getattr open read };
+allow imsqmidaemon vendor_default_prop:property_service { set };
+allow imsqmidaemon vendor_file:dir { read };
+
+allow imsrcsd diag_device:chr_file { getattr ioctl open read write };
+allow imsrcsd imsdatadaemon:unix_stream_socket { connectto };
+allow imsrcsd imsqmidaemon:unix_stream_socket { connectto };
+allow imsrcsd node:udp_socket { node_bind };
+allow imsrcsd self:udp_socket { bind create getattr getopt setopt write };
+allow imsrcsd socket_device:sock_file { write };
+allow imsrcsd sysfs:dir { open read };
+allow imsrcsd sysfs:file { open read };
+allow imsrcsd vendor_file:dir { read };
+
+allow kernel atfwd:process { setsched };
+allow kernel flipendo:process { setsched };
+allow kernel gatekeeperd:process { setsched };
+allow kernel hal_cryptfshw_qti:process { setsched };
+allow kernel hal_graphics_composer_default:process { setsched };
+allow kernel hwservicemanager:process { setsched };
+allow kernel init:process { setsched };
+allow kernel iorap_prefetcherd:process { setsched };
+allow kernel iorapd:process { setsched };
+allow kernel lmkd:process { setsched };
+allow kernel logd:process { setsched };
+allow kernel mm_qcamerad:process { setsched };
+allow kernel pm_proxy:process { setsched };
+allow kernel pm_service:process { setsched };
+allow kernel self:socket { create };
+allow kernel servicemanager:process { setsched };
+allow kernel statsd:process { setsched };
+allow kernel storaged:process { setsched };
+allow kernel surfaceflinger:process { setsched };
+allow kernel system_app:process { setsched };
+allow kernel system_server:process { setsched };
+allow kernel tombstoned:process { setsched };
+allow kernel vndservicemanager:process { setsched };
+
+allow loc_launcher fwk_sensor_hwservice:hwservice_manager { find };
+allow loc_launcher hal_gnss_default:unix_dgram_socket { sendto };
+allow loc_launcher hwservicemanager:binder { call transfer };
+allow loc_launcher hwservicemanager_prop:file { getattr open read };
+allow loc_launcher qmuxd:unix_stream_socket { connectto };
+allow loc_launcher self:socket { create read write };
+allow loc_launcher self:udp_socket { create };
+allow loc_launcher socket_device:dir { add_name remove_name write };
+allow loc_launcher socket_device:sock_file { create unlink write };
+allow loc_launcher sysfs:dir { read };
+allow loc_launcher system_server:binder { call transfer };
+allow loc_launcher vendor_data_file:dir { add_name open read remove_name write };
+allow loc_launcher vendor_data_file:file { create getattr ioctl lock open read setattr unlink write };
+
+allow mediaprovider vendor_display_notch_prop:file { read };
+
+allow mm_pp_dpps vendor_file:dir { read };
+allow mm_pp_dpps vndbinder_device:chr_file { getattr ioctl open read write };
+
+allow mm_qcamerad camera_device:chr_file { getattr ioctl open read write };
+allow mm_qcamerad gpu_device:chr_file { getattr ioctl open read write };
+allow mm_qcamerad graphics_device:chr_file { getattr ioctl open read write };
+allow mm_qcamerad hal_camera_default:fd { use };
+allow mm_qcamerad hal_graphics_allocator_default:fd { use };
+allow mm_qcamerad init:unix_stream_socket { connectto };
+allow mm_qcamerad ion_device:chr_file { getattr ioctl open read write };
+allow mm_qcamerad property_socket:sock_file { write };
+allow mm_qcamerad self:socket { create read write };
+allow mm_qcamerad sensors_persist_file:file { open read };
+allow mm_qcamerad sysfs:dir { open read };
+allow mm_qcamerad sysfs:file { open read };
+allow mm_qcamerad vendor_data_file:dir { add_name remove_name write };
+allow mm_qcamerad vendor_data_file:sock_file { create unlink };
+allow mm_qcamerad video_device:chr_file { getattr ioctl open read write };
+
+allow msm_irqbalance proc:file { getattr open read write };
+allow msm_irqbalance proc_interrupts:file { getattr open read };
+allow msm_irqbalance proc_stat:file { getattr open read };
+allow msm_irqbalance sysfs_devices_system_cpu:file { write };
+allow msm_irqbalance vendor_file:dir { read };
+
+allow netmgrd hwservicemanager:binder { call };
+allow netmgrd init:unix_stream_socket { connectto };
+allow netmgrd netutils_wrapper:process { sigkill };
+allow netmgrd proc_net:file { getattr open write };
+allow netmgrd property_socket:sock_file { write };
+allow netmgrd qmuxd:unix_stream_socket { connectto };
+allow netmgrd self:capability { net_admin setgid setpcap setuid };
+allow netmgrd self:netlink_route_socket { bind create read };
+allow netmgrd self:netlink_socket { bind create read write };
+allow netmgrd self:netlink_xfrm_socket { bind create };
+allow netmgrd self:socket { create read write };
+allow netmgrd self:tcp_socket { create };
+allow netmgrd self:udp_socket { create };
+allow netmgrd socket_device:dir { add_name write };
+allow netmgrd socket_device:sock_file { create setattr write };
+allow netmgrd sysfs:dir { open read };
+allow netmgrd sysfs:file { getattr open read };
+allow netmgrd sysfs_net:dir { search };
+allow netmgrd sysfs_net:file { getattr open write };
+allow netmgrd system_net_netd_hwservice:hwservice_manager { find };
+allow netmgrd system_suspend:binder { call };
+allow netmgrd system_suspend_hwservice:hwservice_manager { find };
+allow netmgrd vendor_file:dir { read };
+
+allow netutils_wrapper diag_device:chr_file { getattr ioctl open read write };
+allow netutils_wrapper netmgrd:fd { use };
+allow netutils_wrapper netmgrd:fifo_file { read write };
+allow netutils_wrapper netmgrd:unix_stream_socket { read write };
+
+allow network_stack vendor_display_notch_prop:file { read };
+
+allow permissioncontroller_app vendor_display_notch_prop:file { read };
+
+allow platform_app vendor_display_notch_prop:file { read };
+
+allow pm_proxy pm_service:binder { call transfer };
+allow pm_proxy qti_per_mgr_vndservice:service_manager { find };
+allow pm_proxy sysfs:dir { open read };
+allow pm_proxy sysfs:file { open read };
+allow pm_proxy vendor_file:dir { read };
+allow pm_proxy vndbinder_device:chr_file { getattr ioctl open read write };
+allow pm_proxy vndservicemanager:binder { call };
+
+allow pm_service init:unix_stream_socket { connectto };
+allow pm_service pm_proxy:binder { call };
+allow pm_service property_socket:sock_file { write };
+allow pm_service qti_per_mgr_vndservice:service_manager { add };
+allow pm_service self:capability { net_raw };
+allow pm_service self:socket { bind create read };
+allow pm_service ssr_device:chr_file { getattr ioctl open read write };
+allow pm_service sysfs:dir { open read };
+allow pm_service sysfs:file { open read };
+allow pm_service vendor_default_prop:property_service { set };
+allow pm_service vendor_file:dir { read };
+allow pm_service vndbinder_device:chr_file { getattr ioctl open read write };
+allow pm_service vndservicemanager:binder { call transfer };
+
+allow priv_app vendor_display_notch_prop:file { read };
+
+allow qmuxd self:capability { setpcap setuid };
+allow qmuxd self:capability2 { block_suspend };
+allow qmuxd smd_device:chr_file { getattr ioctl open read write };
+allow qmuxd socket_device:dir { add_name remove_name write };
+allow qmuxd socket_device:sock_file { create getattr setattr unlink };
+allow qmuxd sysfs:dir { open read };
+allow qmuxd sysfs:file { getattr open read write };
+allow qmuxd sysfs_wake_lock:file { append open };
+allow qmuxd vendor_file:dir { read };
+
+allow qseecomd block_device:dir { getattr };
+allow qseecomd firmware_file:dir { search };
+allow qseecomd firmware_file:file { getattr open read };
+allow qseecomd firmware_file:lnk_file { read };
+allow qseecomd init:unix_stream_socket { connectto };
+allow qseecomd ion_device:chr_file { getattr ioctl open read write };
+allow qseecomd property_socket:sock_file { write };
+allow qseecomd rpmb_device:blk_file { getattr open read write };
+allow qseecomd self:capability { setgid setuid };
+allow qseecomd sysfs:file { getattr open read };
+allow qseecomd system_prop:property_service { set };
+allow qseecomd tee_device:chr_file { getattr ioctl open read write };
+allow qseecomd time_daemon:unix_stream_socket { connectto };
+allow qseecomd vendor_file:dir { read };
+
+allow qti_daemon diag_device:chr_file { getattr ioctl open read write };
+allow qti_daemon dpl_device:chr_file { getattr ioctl open read write };
+allow qti_daemon qmuxd:unix_stream_socket { connectto };
+allow qti_daemon self:socket { create };
+allow qti_daemon socket_device:dir { add_name write };
+allow qti_daemon socket_device:sock_file { create write };
+allow qti_daemon sysfs:dir { open read };
+allow qti_daemon sysfs:file { getattr open read };
+allow qti_daemon vendor_file:dir { read };
+
+allow radio cnd:binder { call };
+allow radio qti_oemhook_hwservice:hwservice_manager { find };
+allow radio vendor_display_notch_prop:file { read };
+
+allow rild netmgrd:unix_stream_socket { connectto };
+allow rild pm_service:binder { call transfer };
+allow rild qmuxd:unix_stream_socket { connectto };
+allow rild qti_per_mgr_vndservice:service_manager { find };
+allow rild qti_ril_audio_hwservice:hwservice_manager { add };
+allow rild socket_device:dir { add_name write };
+allow rild socket_device:sock_file { create write };
+allow rild vendor_data_file:dir { add_name open read remove_name write };
+allow rild vendor_data_file:file { create getattr ioctl lock open read unlink write };
+allow rild vendor_default_prop:property_service { set };
+allow rild vendor_file:file { ioctl lock };
+allow rild vndbinder_device:chr_file { getattr ioctl open read write };
+allow rild vndservicemanager:binder { call };
+
+allow rmt_storage kmsg_device:chr_file { getattr ioctl open read write };
+allow rmt_storage modem_st_block_device:blk_file { open read write };
+allow rmt_storage self:capability { net_bind_service setgid setpcap setuid };
+allow rmt_storage self:capability2 { block_suspend };
+allow rmt_storage self:socket { bind create read write };
+allow rmt_storage sysfs:dir { open read };
+allow rmt_storage sysfs:file { getattr open read };
+allow rmt_storage sysfs_wake_lock:file { append open };
+allow rmt_storage uio_device:chr_file { getattr ioctl open read write };
+allow rmt_storage vendor_file:dir { read };
+
+allow secure_element vendor_display_notch_prop:file { read };
+
+allow sensors_qti diag_device:chr_file { getattr ioctl open read write };
+allow sensors_qti mnt_vendor_file:dir { getattr open read };
+allow sensors_qti mnt_vendor_file:file { getattr open read write };
+allow sensors_qti self:capability { net_bind_service };
+allow sensors_qti self:socket { bind create read write };
+allow sensors_qti sensors_device:chr_file { getattr ioctl open read write };
+allow sensors_qti sensors_persist_file:file { read write };
+allow sensors_qti sysfs:dir { open read };
+allow sensors_qti sysfs:file { open read };
+allow sensors_qti vendor_file:dir { read };
+
+allow shared_relro vendor_display_notch_prop:file { read };
+
+allow surfaceflinger hal_graphics_composer_default:dir { search };
+allow surfaceflinger hal_graphics_composer_default:file { getattr open read };
+
+allow system_app qti_uce_hwservice:hwservice_manager { find };
+allow system_app vendor_display_notch_prop:file { read };
+
+allow system_server diag_device:chr_file { getattr ioctl open read write };
+allow system_server loc_launcher:binder { transfer };
+allow system_server sensors_persist_file:file { open read };
+allow system_server userspace_reboot_config_prop:file { getattr open read };
+allow system_server userspace_reboot_exported_prop:file { getattr open };
+allow system_server vendor_display_notch_prop:file { read };
+
+allow system_server_startup vendor_display_notch_prop:file { read };
+
+allow system_suspend netmgrd:binder { transfer };
+
+allow tftp_server mnt_vendor_file:dir { getattr open read search setattr };
+allow tftp_server mnt_vendor_file:file { getattr open read setattr };
+allow tftp_server persist_file:dir { search };
+allow tftp_server rfs_persist_file:dir { add_name remove_name write };
+allow tftp_server rfs_persist_file:file { create getattr open read rename unlink write };
+allow tftp_server self:capability2 { block_suspend };
+allow tftp_server self:socket { bind connect create read write };
+allow tftp_server sysfs_wake_lock:file { append open };
+allow tftp_server vendor_file:dir { read };
+
+allow thermal_engine qmuxd:unix_stream_socket { connectto };
+allow thermal_engine self:capability2 { wake_alarm };
+allow thermal_engine self:socket { create read write };
+allow thermal_engine socket_device:dir { add_name write };
+allow thermal_engine socket_device:sock_file { create write };
+allow thermal_engine sysfs:dir { open read };
+allow thermal_engine sysfs:file { getattr open read write };
+allow thermal_engine sysfs_leds:dir { search };
+allow thermal_engine thermal_device:chr_file { getattr ioctl open read write };
+allow thermal_engine vendor_file:dir { read };
+
+allow time_daemon qmuxd:unix_stream_socket { connectto };
+allow time_daemon rtc_device:chr_file { getattr ioctl open read write };
+allow time_daemon self:socket { read };
+allow time_daemon socket_device:sock_file { write };
+allow time_daemon sysfs:dir { open read };
+allow time_daemon sysfs:file { open read };
+allow time_daemon vendor_data_file:file { open read };
+allow time_daemon vendor_file:dir { read };
+
+allow toolbox ram_device:blk_file { getattr open read write };
+
+allow ueventd firmware_file:dir { search };
+allow ueventd firmware_file:file { getattr open read };
+allow ueventd firmware_file:lnk_file { read };
+allow ueventd mnt_vendor_file:dir { search };
+allow ueventd persist_file:dir { search };
+allow ueventd wifi_persist_file:file { getattr open read };
+
+allow untrusted_app adbd_prop:file { getattr open };
+allow untrusted_app apexd_prop:file { getattr open };
+allow untrusted_app apk_verity_prop:file { getattr open };
+allow untrusted_app vendor_display_notch_prop:file { read };
+
+allow untrusted_app_29 vendor_display_notch_prop:file { read };
+
+allow vendor_boringssl_self_test vendor_file:dir { read };
+
+allow vendor_dataservice_app qti_slm_hwservice:hwservice_manager { find };
+
+allow vendor_init camera_data_file:dir { getattr };
+allow vendor_init nfc_data_file:dir { getattr };
+allow vendor_init proc:file { write };
+allow vendor_init proc_dirty:file { write };
+allow vendor_init rfs_persist_file:dir { open read relabelto };
+allow vendor_init system_data_file:dir { setattr };
+allow vendor_init wifi_persist_file:file { getattr relabelfrom relabelto };
+
+allow vndservicemanager vendor_file:dir { read };
+
+allow wcnss_service diag_device:chr_file { getattr ioctl open read write };
+allow wcnss_service init:unix_stream_socket { connectto };
+allow wcnss_service property_socket:sock_file { write };
+allow wcnss_service qmuxd:unix_stream_socket { connectto };
+allow wcnss_service self:socket { create };
+allow wcnss_service socket_device:dir { add_name write };
+allow wcnss_service socket_device:sock_file { create write };
+allow wcnss_service sysfs:dir { open read };
+allow wcnss_service sysfs:file { getattr open read };
+allow wcnss_service vendor_data_file:file { getattr open setattr write };
+allow wcnss_service vendor_file:dir { read };
+allow wcnss_service wcnss_device:chr_file { getattr ioctl open read write };
+allow wcnss_service wifi_prop:property_service { set };
+
+allow webview_zygote vendor_display_notch_prop:file { read };
+
+allow wifidisplayhalservice hidl_base_hwservice:hwservice_manager { add };
+allow wifidisplayhalservice hwservicemanager:binder { call transfer };
+allow wifidisplayhalservice qti_wfd_hwservice:hwservice_manager { add };
+
+allow zygote exported_camera_prop:file { getattr open read };

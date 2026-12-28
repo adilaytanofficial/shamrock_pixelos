@@ -1,0 +1,122 @@
+# Domains for the vendor daemons that were still running as init.
+# Their allow rules still have to be collected before enforcing.
+
+type atfwd, domain;
+type atfwd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(atfwd)
+
+type cnd, domain;
+type cnd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(cnd)
+
+type dpmqmimgr, domain;
+type dpmqmimgr_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(dpmqmimgr)
+
+type hvdcp_opti, domain;
+type hvdcp_opti_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hvdcp_opti)
+
+type hal_display_color_qti, domain;
+type hal_display_color_qti_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_display_color_qti)
+
+type hal_cryptfshw_qti, domain;
+type hal_cryptfshw_qti_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_cryptfshw_qti)
+
+type hal_perf_qti, domain;
+type hal_perf_qti_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_perf_qti)
+
+type imsdatadaemon, domain;
+type imsdatadaemon_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(imsdatadaemon)
+
+type imsqmidaemon, domain;
+type imsqmidaemon_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(imsqmidaemon)
+
+type imsrcsd, domain;
+type imsrcsd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(imsrcsd)
+
+type loc_launcher, domain;
+type loc_launcher_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(loc_launcher)
+
+type mm_pp_dpps, domain;
+type mm_pp_dpps_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(mm_pp_dpps)
+
+type mm_qcamerad, domain;
+type mm_qcamerad_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(mm_qcamerad)
+
+type msm_irqbalance, domain;
+type msm_irqbalance_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(msm_irqbalance)
+
+type netmgrd, domain;
+type netmgrd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(netmgrd)
+
+type pm_proxy, domain;
+type pm_proxy_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(pm_proxy)
+
+type pm_service, domain;
+type pm_service_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(pm_service)
+
+type qmuxd, domain;
+type qmuxd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(qmuxd)
+
+type qseecomd, domain;
+type qseecomd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(qseecomd)
+
+type qti_daemon, domain;
+type qti_daemon_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(qti_daemon)
+
+type rmt_storage, domain;
+type rmt_storage_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(rmt_storage)
+
+type sensors_qti, domain;
+type sensors_qti_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(sensors_qti)
+
+type slim_daemon, domain;
+type slim_daemon_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(slim_daemon)
+
+type tftp_server, domain;
+type tftp_server_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(tftp_server)
+
+type thermal_engine, domain;
+type thermal_engine_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(thermal_engine)
+
+type time_daemon, domain;
+type time_daemon_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(time_daemon)
+
+type wcnss_service, domain;
+type wcnss_service_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(wcnss_service)
+
+type wifidisplayhalservice, domain;
+type wifidisplayhalservice_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(wifidisplayhalservice)
+
+type xtra_daemon, domain;
+type xtra_daemon_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(xtra_daemon)
+
+type xtwifi_inet_agent, domain;
+type xtwifi_inet_agent_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(xtwifi_inet_agent)

@@ -1,0 +1,28 @@
+# Labels for nodes and services that only had a generic type.
+
+type qdsp_device, dev_type;
+type diag_device, dev_type;
+type dpl_device, dev_type;
+type thermal_device, dev_type;
+type smd_device, dev_type;
+type ssr_device, dev_type;
+type wcnss_device, dev_type;
+type modem_st_block_device, dev_type;
+type rpmb_device, dev_type;
+type sensors_persist_file, file_type;
+type rfs_persist_file, file_type;
+type wifi_persist_file, file_type;
+type qti_cryptfshw_hwservice, hwservice_manager_type;
+type qti_data_factory_hwservice, hwservice_manager_type;
+type qti_display_color_hwservice, hwservice_manager_type;
+type qti_dpmqmi_hwservice, hwservice_manager_type;
+type qti_fm_hwservice, hwservice_manager_type;
+type qti_oemhook_hwservice, hwservice_manager_type;
+type qti_perf_hwservice, hwservice_manager_type;
+type qti_ril_audio_hwservice, hwservice_manager_type;
+type qti_slm_hwservice, hwservice_manager_type;
+type qti_uce_hwservice, hwservice_manager_type;
+type qti_wfd_hwservice, hwservice_manager_type;
+type qti_display_vndservice, vndservice_manager_type;
+type qti_per_mgr_vndservice, vndservice_manager_type;
+type qti_power_vndservice, vndservice_manager_type;

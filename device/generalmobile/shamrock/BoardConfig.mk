@@ -214,6 +214,8 @@ DISABLE_RILD_OEM_HOOK := true
 # Sepolicy
 include device/qcom/sepolicy/sepolicy.mk
 BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+PRODUCT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/product/public
+PRODUCT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/product/private
 #SELINUX_IGNORE_NEVERALLOWS := true
 
 # Root Directories & Symlinks

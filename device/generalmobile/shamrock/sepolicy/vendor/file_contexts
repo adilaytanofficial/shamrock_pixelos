@@ -16,3 +16,88 @@
 
 # Temporary gralloc debug log (root:root under /data/misc).
 /data/misc/shamrock_gralloc\.log  u:object_r:shamrock_gralloc_log:s0
+
+# Light HAL: our binary name carries a suffix AOSP's label does not match.
+/(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service\.device  u:object_r:hal_light_default_exec:s0
+
+# Vendor daemons that were running as init.
+/(vendor|system/vendor)/bin/ATFWD-daemon  u:object_r:atfwd_exec:s0
+/(vendor|system/vendor)/bin/cnd  u:object_r:cnd_exec:s0
+/(vendor|system/vendor)/bin/dpmQmiMgr  u:object_r:dpmqmimgr_exec:s0
+/(vendor|system/vendor)/bin/hvdcp_opti  u:object_r:hvdcp_opti_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.authsecret@1\.0-service  u:object_r:hal_authsecret_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.bluetooth@1\.0-service-qti  u:object_r:hal_bluetooth_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.drm@1\.2-service\.widevine  u:object_r:hal_drm_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.gnss@2\.0-service-qti  u:object_r:hal_gnss_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.display\.color@1\.0-service  u:object_r:hal_display_color_qti_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.qti\.hardware\.cryptfshw@1\.0-service-qti\.qsee  u:object_r:hal_cryptfshw_qti_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.qti\.hardware\.perf@2\.1-service  u:object_r:hal_perf_qti_exec:s0
+/(vendor|system/vendor)/bin/imsdatadaemon  u:object_r:imsdatadaemon_exec:s0
+/(vendor|system/vendor)/bin/imsqmidaemon  u:object_r:imsqmidaemon_exec:s0
+/(vendor|system/vendor)/bin/imsrcsd  u:object_r:imsrcsd_exec:s0
+/(vendor|system/vendor)/bin/loc_launcher  u:object_r:loc_launcher_exec:s0
+/(vendor|system/vendor)/bin/mm-pp-dpps  u:object_r:mm_pp_dpps_exec:s0
+/(vendor|system/vendor)/bin/mm-qcamera-daemon  u:object_r:mm_qcamerad_exec:s0
+/(vendor|system/vendor)/bin/msm_irqbalance  u:object_r:msm_irqbalance_exec:s0
+/(vendor|system/vendor)/bin/netmgrd  u:object_r:netmgrd_exec:s0
+/(vendor|system/vendor)/bin/pm-proxy  u:object_r:pm_proxy_exec:s0
+/(vendor|system/vendor)/bin/pm-service  u:object_r:pm_service_exec:s0
+/(vendor|system/vendor)/bin/qmuxd  u:object_r:qmuxd_exec:s0
+/(vendor|system/vendor)/bin/qseecomd  u:object_r:qseecomd_exec:s0
+/(vendor|system/vendor)/bin/qti  u:object_r:qti_daemon_exec:s0
+/(vendor|system/vendor)/bin/rmt_storage  u:object_r:rmt_storage_exec:s0
+/(vendor|system/vendor)/bin/sensors\.qcom  u:object_r:sensors_qti_exec:s0
+/(vendor|system/vendor)/bin/slim_daemon  u:object_r:slim_daemon_exec:s0
+/(vendor|system/vendor)/bin/tftp_server  u:object_r:tftp_server_exec:s0
+/(vendor|system/vendor)/bin/thermal-engine  u:object_r:thermal_engine_exec:s0
+/(vendor|system/vendor)/bin/time_daemon  u:object_r:time_daemon_exec:s0
+/(vendor|system/vendor)/bin/wcnss_service  u:object_r:wcnss_service_exec:s0
+/(vendor|system/vendor)/bin/wifidisplayhalservice  u:object_r:wifidisplayhalservice_exec:s0
+/(vendor|system/vendor)/bin/xtra-daemon  u:object_r:xtra_daemon_exec:s0
+/(vendor|system/vendor)/bin/xtwifi-inet-agent  u:object_r:xtwifi_inet_agent_exec:s0
+
+# Device nodes, partitions and persist folders that had only a generic label.
+/dev/adsprpc-smd u:object_r:qdsp_device:s0
+/dev/diag u:object_r:diag_device:s0
+/dev/dpl_ctrl u:object_r:dpl_device:s0
+/dev/jpeg[0-9]* u:object_r:camera_device:s0
+/dev/media[0-9]* u:object_r:camera_device:s0
+/dev/v4l-subdev[0-9]* u:object_r:camera_device:s0
+/dev/msm_audio_cal u:object_r:audio_device:s0
+/dev/msm_thermal_query u:object_r:thermal_device:s0
+/dev/qseecom u:object_r:tee_device:s0
+/dev/sensors u:object_r:sensors_device:s0
+/dev/smdcntl[0-9]* u:object_r:smd_device:s0
+/dev/subsys_.* u:object_r:ssr_device:s0
+/dev/wcnss_.* u:object_r:wcnss_device:s0
+/dev/block/platform/soc\.0/7824900\.sdhci/by-name/(modemst1|modemst2) u:object_r:modem_st_block_device:s0
+/dev/block/platform/soc\.0/7824900\.sdhci/by-name/misc u:object_r:misc_block_device:s0
+/dev/block/platform/soc\.0/7824900\.sdhci/by-name/userdata u:object_r:userdata_block_device:s0
+/dev/block/mmcblk0p3[12] u:object_r:modem_st_block_device:s0
+/dev/block/mmcblk0p35 u:object_r:misc_block_device:s0
+/dev/block/mmcblk0p48 u:object_r:userdata_block_device:s0
+/dev/block/mmcblk0rpmb u:object_r:rpmb_device:s0
+/mnt/vendor/persist/sensors(/.*)? u:object_r:sensors_persist_file:s0
+/mnt/vendor/persist/rfs(/.*)? u:object_r:rfs_persist_file:s0
+/mnt/vendor/persist/hlos_rfs(/.*)? u:object_r:rfs_persist_file:s0
+/mnt/vendor/persist/WCNSS_qcom_wlan_nv\.bin u:object_r:wifi_persist_file:s0
+/mnt/vendor/persist/\.bt_nv\.bin u:object_r:wifi_persist_file:s0
+/persist/sensors(/.*)? u:object_r:sensors_persist_file:s0
+/persist/rfs(/.*)? u:object_r:rfs_persist_file:s0
+/persist/hlos_rfs(/.*)? u:object_r:rfs_persist_file:s0
+/persist/WCNSS_qcom_wlan_nv\.bin u:object_r:wifi_persist_file:s0
+/persist/\.bt_nv\.bin u:object_r:wifi_persist_file:s0
+/dev/msm_rtac u:object_r:audio_device:s0
+/dev/rmnet_ctrl[0-9]* u:object_r:smd_device:s0
+/dev/block/platform/soc\.0/7824900\.sdhci/by-name/fsc u:object_r:modem_st_block_device:s0
+/dev/block/platform/soc\.0/7824900\.sdhci/by-name/ssd u:object_r:ssd_block_device:s0
+/dev/block/platform/soc\.0/7824900\.sdhci/by-name/cache u:object_r:cache_block_device:s0
+/dev/block/mmcblk0p28 u:object_r:modem_st_block_device:s0
+/dev/block/mmcblk0p29 u:object_r:ssd_block_device:s0
+/dev/block/mmcblk0p33 u:object_r:cache_block_device:s0
+/dev/block/platform/soc\.0/7824900\.sdhci/by-name/fsg u:object_r:modem_st_block_device:s0
+/dev/block/platform/soc\.0/7824900\.sdhci/by-name/persist u:object_r:persist_block_device:s0
+/dev/block/mmcblk0p11 u:object_r:modem_st_block_device:s0
+/dev/block/mmcblk0p34 u:object_r:persist_block_device:s0
+/data/vendor/wifi/WCNSS_qcom_cfg\.ini u:object_r:wifi_cfg_data_file:s0
+/dev/smd[0-9]+ u:object_r:smd_device:s0
