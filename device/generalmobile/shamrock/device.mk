@@ -20,6 +20,16 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/updated_apps/Gallery_com.google.android.apps.photosgo/extracted/lib/arm64/libnative.so:$(TARGET_COPY_OUT_PRODUCT)/app/GalleryGo/lib/arm64/libnative.so \
 
+# Native libraries of the preinstalled Google Translate
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/updated_apps/Translate_com.google.android.apps.translate/extracted/lib/arm64/libandroidx.graphics.path.so:$(TARGET_COPY_OUT_PRODUCT)/app/PrebuiltTranslate/lib/arm64/libandroidx.graphics.path.so \
+    $(LOCAL_PATH)/prebuilt/updated_apps/Translate_com.google.android.apps.translate/extracted/lib/arm64/libaudioplayerjni.so:$(TARGET_COPY_OUT_PRODUCT)/app/PrebuiltTranslate/lib/arm64/libaudioplayerjni.so \
+    $(LOCAL_PATH)/prebuilt/updated_apps/Translate_com.google.android.apps.translate/extracted/lib/arm64/libgeller_jni_lite_lib.so:$(TARGET_COPY_OUT_PRODUCT)/app/PrebuiltTranslate/lib/arm64/libgeller_jni_lite_lib.so \
+    $(LOCAL_PATH)/prebuilt/updated_apps/Translate_com.google.android.apps.translate/extracted/lib/arm64/liblanguage_id_l2c_jni.so:$(TARGET_COPY_OUT_PRODUCT)/app/PrebuiltTranslate/lib/arm64/liblanguage_id_l2c_jni.so \
+    $(LOCAL_PATH)/prebuilt/updated_apps/Translate_com.google.android.apps.translate/extracted/lib/arm64/libogg_opus_encoder.so:$(TARGET_COPY_OUT_PRODUCT)/app/PrebuiltTranslate/lib/arm64/libogg_opus_encoder.so \
+    $(LOCAL_PATH)/prebuilt/updated_apps/Translate_com.google.android.apps.translate/extracted/lib/arm64/libogg_opus_encoder_translate.so:$(TARGET_COPY_OUT_PRODUCT)/app/PrebuiltTranslate/lib/arm64/libogg_opus_encoder_translate.so \
+    $(LOCAL_PATH)/prebuilt/updated_apps/Translate_com.google.android.apps.translate/extracted/lib/arm64/libtranslate.so:$(TARGET_COPY_OUT_PRODUCT)/app/PrebuiltTranslate/lib/arm64/libtranslate.so
+
 # Screen density
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 PRODUCT_AAPT_CONFIG := normal

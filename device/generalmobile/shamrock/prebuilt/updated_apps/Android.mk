@@ -755,3 +755,13 @@ LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/app/PrebuiltGmail
 LOCAL_MODULE_SUFFIX := .apk
 include $(BUILD_PREBUILT)
 
+# Google Translate, copied byte for byte (libraries are installed by device.mk).
+include $(CLEAR_VARS)
+LOCAL_MODULE := shamrock_Translate_com_google_android_apps_translate
+LOCAL_MODULE_TAGS := optional
+LOCAL_SRC_FILES := Translate_com.google.android.apps.translate/base.apk
+LOCAL_MODULE_STEM := PrebuiltTranslate
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/app/PrebuiltTranslate
+LOCAL_MODULE_SUFFIX := .apk
+include $(BUILD_PREBUILT)

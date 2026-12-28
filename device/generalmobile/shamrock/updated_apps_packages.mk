@@ -75,3 +75,5 @@ PRODUCT_PACKAGES += \
     shamrock_Gmail_com_google_android_gm_split_config_arm64_v8a \
     shamrock_Gmail_com_google_android_gm_split_config_tr \
     shamrock_Gmail_com_google_android_gm_split_config_xxhdpi
+
+PRODUCT_PACKAGES += shamrock_Translate_com_google_android_apps_translate
