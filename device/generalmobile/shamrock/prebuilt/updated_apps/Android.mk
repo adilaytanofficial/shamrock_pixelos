@@ -713,3 +713,45 @@ LOCAL_MODULE_CLASS := ETC
 LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/priv-app/AndroidAutoStubPrebuilt
 LOCAL_MODULE_SUFFIX := .apk
 include $(BUILD_PREBUILT)
+
+# Gmail, copied byte for byte with its splits (no dexpreopt).
+include $(CLEAR_VARS)
+LOCAL_MODULE := shamrock_Gmail_com_google_android_gm_PrebuiltGmail
+LOCAL_MODULE_TAGS := optional
+LOCAL_SRC_FILES := Gmail_com.google.android.gm/base.apk
+LOCAL_MODULE_STEM := PrebuiltGmail
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/app/PrebuiltGmail
+LOCAL_MODULE_SUFFIX := .apk
+include $(BUILD_PREBUILT)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := shamrock_Gmail_com_google_android_gm_split_config_arm64_v8a
+LOCAL_MODULE_TAGS := optional
+LOCAL_SRC_FILES := Gmail_com.google.android.gm/split_config.arm64_v8a.apk
+LOCAL_MODULE_STEM := split_config.arm64_v8a
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/app/PrebuiltGmail
+LOCAL_MODULE_SUFFIX := .apk
+include $(BUILD_PREBUILT)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := shamrock_Gmail_com_google_android_gm_split_config_tr
+LOCAL_MODULE_TAGS := optional
+LOCAL_SRC_FILES := Gmail_com.google.android.gm/split_config.tr.apk
+LOCAL_MODULE_STEM := split_config.tr
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/app/PrebuiltGmail
+LOCAL_MODULE_SUFFIX := .apk
+include $(BUILD_PREBUILT)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := shamrock_Gmail_com_google_android_gm_split_config_xxhdpi
+LOCAL_MODULE_TAGS := optional
+LOCAL_SRC_FILES := Gmail_com.google.android.gm/split_config.xxhdpi.apk
+LOCAL_MODULE_STEM := split_config.xxhdpi
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/app/PrebuiltGmail
+LOCAL_MODULE_SUFFIX := .apk
+include $(BUILD_PREBUILT)
+
