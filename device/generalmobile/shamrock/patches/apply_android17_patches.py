@@ -49,6 +49,23 @@ def patch_wifi_icons():
     if "R.drawable.ic_qs_wifi_0" not in data or "R.drawable.ic_qs_wifi_disconnected" not in data:
         print("[shamrock-a17] WARN WifiIcons patch failed", file=sys.stderr)
 
+def patch_wifi_activity():
+    """Traffic arrows on the Wi-Fi/mobile icons; new-style connecting animation."""
+    for rel, old, new in (
+            ("res/values/config.xml",
+             '<bool name="config_showActivity">false</bool>',
+             '<bool name="config_showActivity">true</bool>'),
+            ("src/com/android/systemui/qs/tiles/WifiTile.java",
+             "com.android.internal.R.drawable.ic_signal_wifi_transient_animation",
+             "com.android.systemui.R.drawable.ic_qs_wifi_transient")):
+        p = os.path.join(SYS, rel)
+        data = open(p).read()
+        if old in data:
+            open(p, "w").write(data.replace(old, new))
+            print(f"[shamrock-a17] patched {rel}", file=sys.stderr)
+        elif new not in data:
+            print(f"[shamrock-a17] WARN pattern missing {rel}", file=sys.stderr)
+
 def patch_battery():
     p = os.path.join(ROOT, "frameworks/base/packages/SettingsLib/src/com/android/settingslib/graph/ThemedBatteryDrawable.kt")
     data = open(p).read()
@@ -626,6 +643,7 @@ def edit(path, old, new):
 def main():
     copy_assets()
     patch_wifi_icons()
+    patch_wifi_activity()
     patch_battery()
     patch_signal_drawable()
     patch_turkish_ims_apns()
