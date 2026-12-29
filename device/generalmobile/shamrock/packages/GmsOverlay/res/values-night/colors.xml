@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
+<?xml version="1.0" ?><resources>
     <color name="googlesettings_color_accent">#ff8ab4f8</color>
     <color name="googlesettings_color_background">#ff1f1f1f</color>
     <color name="googlesettings_color_primary">#ff1f1f1f</color>
@@ -25,4 +24,7 @@
     <color name="material2_google_blue_600">#ff8ab4f8</color>
     <color name="material_google_blue_300">#ff8ab4f8</color>
     <color name="material_grey_black_1000">#ff1f1f1f</color>
+    <!-- Page background of the setup screens GMS draws (Google services). -->
+    <color name="sud_color_background_dark">#ff1f1f1f</color>
+    <color name="sud_glif_background_color_dark">#ff1f1f1f</color>
 </resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- No Gboard icon in the app drawer; its settings stay in Settings and on the keyboard. -->
+    <bool name="show_launcher_icon">false</bool>
+</resources>

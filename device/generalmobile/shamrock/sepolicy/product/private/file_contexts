@@ -1,1 +1,3 @@
 /(system/product|product)/bin/dpmd u:object_r:dpmd_exec:s0
+/system/bin/misc_writer u:object_r:shamrock_misc_writer_exec:s0
+/system/bin/themed_bootanimation u:object_r:bootanim_exec:s0

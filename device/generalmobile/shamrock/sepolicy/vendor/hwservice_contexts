@@ -13,3 +13,7 @@ com.qualcomm.qti.wifidisplayhal::IDSManager u:object_r:qti_idsmanager_hwservice:
 vendor.display.postproc::IDisplayPostproc u:object_r:qti_idisplaypostproc_hwservice:s0
 vendor.qti.hardware.radio.ims::IImsRadio u:object_r:qti_iimsradio_hwservice:s0
 vendor.qti.hardware.radio.uim_remote_server::IUimRemoteServiceServer u:object_r:qti_iuimremoteserviceserver_hwservice:s0
+vendor.qti.hardware.radio.lpa::IUimLpa u:object_r:qti_iuimlpa_hwservice:s0
+vendor.qti.hardware.radio.qtiradio::IQtiRadio u:object_r:qti_iqtiradio_hwservice:s0
+vendor.qti.hardware.radio.uim::IUim u:object_r:qti_iuim_hwservice:s0
+vendor.qti.hardware.radio.uim_remote_client::IUimRemoteServiceClient u:object_r:qti_iuimremoteserviceclient_hwservice:s0

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Search section label: the app sets this from code, over the layout color. -->
-    <color name="grouping_header_nontappable_color">#ff8ab4f8</color>
-</resources>

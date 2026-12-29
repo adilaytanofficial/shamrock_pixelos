@@ -11,17 +11,34 @@ on property:sys.boot_completed=1
     start shamrock-firstboot
 
     # Every boot: all CPU cores stay online.
-    write /sys/devices/system/cpu/cpu0/core_ctl/disable 1
-    write /sys/devices/system/cpu/cpu4/core_ctl/disable 1
-    write /sys/devices/system/cpu/cpu1/online 1
-    write /sys/devices/system/cpu/cpu3/online 1
-    write /sys/devices/system/cpu/cpu4/online 1
-    write /sys/devices/system/cpu/cpu5/online 1
-    write /sys/devices/system/cpu/cpu6/online 1
 
     # Touch boost: raise the clocks for a moment on every input event.
-    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1113600 1:1113600 2:1113600 3:1113600 4:806400 5:806400 6:806400 7:806400"
-    write /sys/module/cpu_boost/parameters/input_boost_ms 80
 
     # Avoids TaskPersister errors before the first recents entry.
     mkdir /data/system_ce/0/recent_tasks 0700 system system
+
+# persist setup, moved out of the vendor rc: vendor_init may not relabel persist.
+# post-fs: the vendor rc has mounted persist (on fs) by then.
+# Only files that have their own persist label: init may not relabel or chown persist_file.
+on post-fs
+    chown system system /persist/WCNSS_qcom_wlan_nv.bin
+    chown root system /persist/sensors/sensors_settings
+    chmod 0664 /persist/sensors/sensors_settings
+    chown root system /persist/sensors/sns.reg
+    chmod 0664 /persist/sensors/sns.reg
+    chmod 0770 /persist/rfs
+    chmod 0770 /persist/rfs/msm
+    chmod 0770 /persist/rfs/msm/adsp
+    chmod 0770 /persist/rfs/msm/cdsp
+    chmod 0770 /persist/rfs/msm/mpss
+    chmod 0770 /persist/rfs/msm/slpi
+    chmod 0770 /persist/rfs/apq
+    chmod 0770 /persist/rfs/apq/gnss
+    chmod 0770 /persist/rfs/mdm
+    chmod 0770 /persist/rfs/mdm/adsp
+    chmod 0770 /persist/rfs/mdm/cdsp
+    chmod 0770 /persist/rfs/mdm/mpss
+    chmod 0770 /persist/rfs/mdm/slpi
+    chmod 0770 /persist/rfs/mdm/sparrow
+    chmod 0770 /persist/rfs/mdm/tn
+    chmod 0770 /persist/rfs/shared

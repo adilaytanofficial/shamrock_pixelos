@@ -101,3 +101,8 @@
 /dev/block/mmcblk0p34 u:object_r:persist_block_device:s0
 /data/vendor/wifi/WCNSS_qcom_cfg\.ini u:object_r:wifi_cfg_data_file:s0
 /dev/smd[0-9]+ u:object_r:smd_device:s0
+/(vendor|system/vendor)/bin/init\.qcom\.sh u:object_r:qti_init_shell_exec:s0
+/(vendor|system/vendor)/bin/init\.qcom\.post_boot\.sh u:object_r:qti_init_shell_exec:s0
+/(vendor|system/vendor)/bin/irsc_util u:object_r:qti_irsc_exec:s0
+/system/bin/misc_writer u:object_r:shamrock_misc_writer_exec:s0
+/system/bin/themed_bootanimation u:object_r:bootanim_exec:s0

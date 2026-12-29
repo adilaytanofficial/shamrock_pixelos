@@ -385,6 +385,12 @@ HOMEPAGE_ICONS = {
     "notification": ("homepage_pixel_background", "ic_notifications_white", "#FFFFFFFF"),
 }
 DARK_COLORS = {
+    "shamrock_switchbar_on": "#FF004A77",
+    "shamrock_switchbar_on_text": "#FFC2E7FF",
+    "shamrock_switch_on": "#FFA8C7FA",
+    "shamrock_switch_on_thumb": "#FF062E6F",
+    "shamrock_switch_off": "#FF36373A",
+    "shamrock_switch_off_line": "#FF8E918F",
     "shamrock_settings_background": "#FF1F1F1F",
     "shamrock_card_background": "#FF393939",
     "shamrock_card_title_color": "#FFE2E2E2",
@@ -397,6 +403,12 @@ DARK_COLORS = {
     "shamrock_toolbar_circle_color": "#FF353535",
 }
 LIGHT_COLORS = {
+    "shamrock_switchbar_on": "#FFD3E3FD",
+    "shamrock_switchbar_on_text": "#FF041E49",
+    "shamrock_switch_on": "#FF1A73E8",
+    "shamrock_switch_on_thumb": "#FFFFFFFF",
+    "shamrock_switch_off": "#FFE1E3E8",
+    "shamrock_switch_off_line": "#FF747775",
     "shamrock_settings_background": "#FFF7F7F7",
     "shamrock_card_background": "#FFFFFFFF",
     "shamrock_card_title_color": "#FF1F1F1F",
@@ -423,6 +435,23 @@ def patch_search_slice_pairs():
         "                continue;\n"
         "            }\n"
         "            cursor.newRow()\n")], "search slice pairs")
+
+
+def patch_switch_style():
+    """Material 3 switches in Settings."""
+    write_asset("packages/apps/Settings/res/drawable/shamrock_switch_track.xml", '<?xml version="1.0" encoding="utf-8"?>\n<selector xmlns:android="http://schemas.android.com/apk/res/android">\n    <item android:state_checked="true">\n        <shape android:shape="rectangle">\n            <size android:width="52dp" android:height="32dp"/>\n            <corners android:radius="16dp"/>\n            <solid android:color="@color/shamrock_switch_on"/>\n            <padding android:left="2dp" android:right="2dp"/>\n        </shape>\n    </item>\n    <item>\n        <shape android:shape="rectangle">\n            <size android:width="52dp" android:height="32dp"/>\n            <corners android:radius="16dp"/>\n            <solid android:color="@color/shamrock_switch_off"/>\n            <stroke android:width="2dp" android:color="@color/shamrock_switch_off_line"/>\n            <padding android:left="2dp" android:right="2dp"/>\n        </shape>\n    </item>\n</selector>\n')
+    write_asset("packages/apps/Settings/res/drawable/shamrock_switch_thumb.xml", '<?xml version="1.0" encoding="utf-8"?>\n<selector xmlns:android="http://schemas.android.com/apk/res/android">\n    <item android:state_checked="true">\n        <layer-list>\n            <item android:width="24dp" android:height="32dp" android:gravity="center">\n                <shape><solid android:color="@android:color/transparent"/></shape>\n            </item>\n            <item android:width="22dp" android:height="22dp" android:gravity="center">\n                <shape android:shape="oval"><solid android:color="@color/shamrock_switch_on_thumb"/></shape>\n            </item>\n        </layer-list>\n    </item>\n    <item>\n        <layer-list>\n            <item android:width="24dp" android:height="32dp" android:gravity="center">\n                <shape><solid android:color="@android:color/transparent"/></shape>\n            </item>\n            <item android:width="16dp" android:height="16dp" android:gravity="center">\n                <shape android:shape="oval"><solid android:color="@color/shamrock_switch_off_line"/></shape>\n            </item>\n        </layer-list>\n    </item>\n</selector>\n')
+    patch_text("packages/apps/Settings/res/values/themes.xml", [(
+        '<style name="Theme.SettingsBase" parent="@android:style/Theme.DeviceDefault.Settings" />',
+        '<style name="Widget.Shamrock.Switch" parent="@android:style/Widget.Material.CompoundButton.Switch">\n        <item name="android:thumb">@drawable/shamrock_switch_thumb</item>\n        <item name="android:track">@drawable/shamrock_switch_track</item>\n        <item name="android:thumbTint">@null</item>\n        <item name="android:trackTint">@null</item>\n        <item name="android:switchMinWidth">52dp</item>\n        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>\n    </style>\n\n    <style name="Theme.SettingsBase" parent="@android:style/Theme.DeviceDefault.Settings">\n        <item name="android:switchStyle">@style/Widget.Shamrock.Switch</item>\n    </style>'), (
+        '<style name="Widget.SwitchBar.Switch" parent="@android:style/Widget.Material.CompoundButton.Switch">\n        <item name="android:trackTint">@color/switchbar_switch_track_tint</item>\n        <item name="android:thumbTint">@color/switchbar_switch_thumb_tint</item>\n',
+        '<style name="Widget.SwitchBar.Switch" parent="@style/Widget.Shamrock.Switch">\n')], "switch style")
+
+
+def write_asset(path, data):
+    full = os.path.join(ROOT, path)
+    if not os.path.isfile(full) or open(full, encoding="utf-8").read() != data:
+        open(full, "w", encoding="utf-8").write(data)
 
 
 def patch_text(path, replacements, label):
@@ -2230,7 +2259,7 @@ def apply_poco_round2():
         mLabel = isChecked ? mOnText : mOffText;
         applyShamrockSwitchBarBackground(isChecked);
         if (mTextView != null) {
-            mTextView.setTextColor(isChecked ? 0xFF000000
+            mTextView.setTextColor(isChecked ? getContext().getColor(R.color.shamrock_switchbar_on_text)
                     : getContext().getColor(R.color.shamrock_card_title_color));
         }
         updateText();
@@ -2238,7 +2267,7 @@ def apply_poco_round2():
 
     private void applyShamrockSwitchBarBackground(boolean isChecked) {
         final float d = getResources().getDisplayMetrics().density;
-        final int color = isChecked ? mBackgroundActivatedColor
+        final int color = isChecked ? getContext().getColor(R.color.shamrock_switchbar_on)
                 : getContext().getColor(R.color.shamrock_card_background);
         final GradientDrawable shape = new GradientDrawable();
         shape.setShape(GradientDrawable.RECTANGLE);
@@ -4131,55 +4160,6 @@ import java.util.Map;""",
             }""",
         "Google homepage tile original background with white G")
 
-    # --- Android Auto row in Connection preferences, opens Gearhead settings.
-    replace_source(
-        "packages/apps/Settings/res/xml/connected_devices_advanced.xml",
-        """    <com.android.settingslib.RestrictedPreference
-        android:key="connected_device_printing"
-        android:title="@string/print_settings"
-        android:summary="@string/summary_placeholder"
-        android:icon="@*android:drawable/ic_settings_print"
-        android:fragment="com.android.settings.print.PrintSettingsFragment"
-        android:order="-3"/>""",
-        """    <com.android.settingslib.RestrictedPreference
-        android:key="connected_device_printing"
-        android:title="@string/print_settings"
-        android:summary="@string/summary_placeholder"
-        android:icon="@*android:drawable/ic_settings_print"
-        android:fragment="com.android.settings.print.PrintSettingsFragment"
-        android:order="-3"/>
-
-    <Preference
-        android:key="shamrock_android_auto"
-        android:title="@string/shamrock_android_auto_title"
-        android:icon="@drawable/ic_shamrock_android_auto"
-        android:order="-2">
-        <intent
-            android:action="com.google.android.projection.gearhead.SETTINGS"
-            android:targetPackage="com.google.android.projection.gearhead"
-            android:targetClass="com.google.android.projection.gearhead.companion.settings.DefaultSettingsActivity" />
-    </Preference>""",
-        "add Android Auto connection preference")
-    auto_vec = os.path.join(ROOT, "packages/apps/Settings/res/drawable/ic_shamrock_android_auto.xml")
-    auto_vec_data = """<?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp"
-    android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24"
-    android:tint="?android:attr/colorControlNormal">
-    <path
-        android:fillColor="#FF000000"
-        android:pathData="M18.92,6.01C18.72,5.42 18.16,5 17.5,5h-11c-0.66,0 -1.21,0.42 -1.42,1.01L3,12v8c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-1h12v1c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-8l-2.08,-5.99zM6.5,16c-0.83,0 -1.5,-0.67 -1.5,-1.5S5.67,13 6.5,13s1.5,0.67 1.5,1.5S7.33,16 6.5,16zM17.5,16c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5 1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5zM5,11l1.5,-4.5h11L19,11H5z" />
-</vector>
-"""
-    if not os.path.isfile(auto_vec) or open(auto_vec, encoding="utf-8").read() != auto_vec_data:
-        open(auto_vec, "w", encoding="utf-8").write(auto_vec_data)
-        print("[shamrock-settings] wrote Android Auto icon", file=sys.stderr)
-    add_rom_strings("packages/apps/Settings/res/values/strings.xml",
-                    {"shamrock_android_auto_title": "Android Auto"})
-    add_rom_strings("packages/apps/Settings/res/values-tr/strings.xml",
-                    {"shamrock_android_auto_title": "Android Auto"})
 
     # --- Backup helper always uses the Settings-themed native screen.
     replace_source(
@@ -4407,6 +4387,7 @@ def main():
     apply_round6_fixes()
     apply_apps_screen()
     patch_search_slice_pairs()
+    patch_switch_style()
     patch_setup_dark_theme()
     return 0
 

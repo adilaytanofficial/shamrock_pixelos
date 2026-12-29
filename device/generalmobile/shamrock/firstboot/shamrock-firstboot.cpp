@@ -6,6 +6,8 @@
 #include <android-base/logging.h>
 #include <android-base/properties.h>
 #include <android-base/strings.h>
+#include <dirent.h>
+#include <fcntl.h>
 #include <selinux/selinux.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
@@ -22,12 +24,17 @@ namespace {
 const char kDone[] = "persist.shamrock.firstboot";
 
 // Runs a program without a shell and returns what it printed.
-std::string Run(const std::vector<std::string>& args) {
+std::string Run(const std::vector<std::string>& args, const std::string& input = "") {
     int fds[2];
     if (pipe(fds) != 0) return "";
     pid_t pid = fork();
     if (pid == 0) {
         dup2(fds[1], STDOUT_FILENO);
+        if (!input.empty()) {
+            int in = open(input.c_str(), O_RDONLY);
+            if (in < 0) _exit(126);
+            dup2(in, STDIN_FILENO);
+        }
         close(fds[0]);
         close(fds[1]);
         std::vector<char*> argv;
@@ -44,9 +51,9 @@ std::string Run(const std::vector<std::string>& args) {
     return out;
 }
 
-std::string Cmd(std::vector<std::string> args) {
+std::string Cmd(std::vector<std::string> args, const std::string& input = "") {
     args.insert(args.begin(), "/system/bin/cmd");
-    return Run(args);
+    return Run(args, input);
 }
 
 void Setting(const std::string& table, const std::string& key, const std::string& value) {
@@ -222,11 +229,58 @@ void GalleryWelcome() {
     WriteAppFile(appdir, "files", "FirstTimeAppOpen.pb", std::string("\x08\x01", 2));
 }
 
+// Apps the flashable zip copied to /data (SHAMROCK_EXTRA_APPS): one folder per app.
+const char kPreload[] = "/data/shamrock_preload";
+
+std::vector<std::string> List(const std::string& dir) {
+    std::vector<std::string> names;
+    if (DIR* d = opendir(dir.c_str())) {
+        while (dirent* e = readdir(d)) {
+            if (e->d_name[0] != '.') names.push_back(e->d_name);
+        }
+        closedir(d);
+    }
+    return names;
+}
+
+// Installs one app (base and splits) and removes its files when that worked.
+void InstallApp(const std::string& dir) {
+    const std::string created = Cmd({"package", "install-create", "-r"});
+    const size_t open_at = created.find('['), close_at = created.find(']');
+    if (open_at == std::string::npos || close_at == std::string::npos) {
+        LOG(ERROR) << "no install session for " << dir << ": " << created;
+        return;
+    }
+    const std::string session = created.substr(open_at + 1, close_at - open_at - 1);
+    for (const auto& apk : List(dir)) {
+        const std::string path = dir + "/" + apk;
+        struct stat st;
+        if (stat(path.c_str(), &st) != 0) continue;
+        Cmd({"package", "install-write", "-S", std::to_string(st.st_size), session, apk, "-"}, path);
+    }
+    const std::string result = Trim(Cmd({"package", "install-commit", session}));
+    LOG(INFO) << "install " << dir << ": " << result;
+    if (result.find("Success") != 0) {
+        Cmd({"package", "install-abandon", session});
+        return;
+    }
+    for (const auto& apk : List(dir)) unlink((dir + "/" + apk).c_str());
+    rmdir(dir.c_str());
+}
+
+void InstallPreloaded() {
+    for (const auto& app : List(kPreload)) InstallApp(std::string(kPreload) + "/" + app);
+    rmdir(kPreload);
+}
+
 }  // namespace
 
 int main(int, char** argv) {
     android::base::InitLogging(argv, android::base::LogdLogger(android::base::SYSTEM));
-    if (android::base::GetBoolProperty(kDone, false)) return 0;
+    if (android::base::GetBoolProperty(kDone, false)) {
+        InstallPreloaded();
+        return 0;
+    }
     LOG(INFO) << "first boot setup";
     sleep(10);  // let the first screen settle
     DeviceSettings();
@@ -235,6 +289,7 @@ int main(int, char** argv) {
     Keyboard();
     GalleryWelcome();
     android::base::SetProperty(kDone, "1");
+    InstallPreloaded();
     LOG(INFO) << "done";
     return 0;
 }

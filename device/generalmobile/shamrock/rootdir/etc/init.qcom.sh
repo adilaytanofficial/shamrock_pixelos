@@ -126,6 +126,7 @@ start_copying_prebuilt_qcril_db()
 {
     if [ -f /vendor/radio/qcril_database/qcril.db -a ! -f /data/vendor/radio/qcril.db ]; then
         cp /vendor/radio/qcril_database/qcril.db /data/vendor/radio/qcril.db
+        chmod 660 /data/vendor/radio/qcril.db
         chown -h radio.radio /data/vendor/radio/qcril.db
     fi
 }
@@ -446,12 +447,19 @@ if [ ! -f /firmware/verinfo/ver_info.txt -o "$prev_version_info" != "$cur_versio
     rm -rf /data/vendor/radio/modem_config
     mkdir /data/vendor/radio/modem_config
     chmod 770 /data/vendor/radio/modem_config
-    cp -r /firmware/image/modem_pr/mcfg/configs/* /data/vendor/radio/modem_config
+    # copy contents only: cp -r would keep the read-only modes of the firmware partition
+    (cd /firmware/image/modem_pr/mcfg/configs && find . -type f | while read f; do
+        mkdir -p "/data/vendor/radio/modem_config/${f%/*}"
+        cat "$f" > "/data/vendor/radio/modem_config/$f"
+    done)
+    chmod -R g+rwX /data/vendor/radio/modem_config
     chown -hR radio.radio /data/vendor/radio/modem_config
     cp /firmware/verinfo/ver_info.txt /data/vendor/radio/ver_info.txt
+    chmod 660 /data/vendor/radio/ver_info.txt
     chown radio.radio /data/vendor/radio/ver_info.txt
 fi
 cp /firmware/image/modem_pr/mbn_ota.txt /data/vendor/radio/modem_config
+chmod 660 /data/vendor/radio/modem_config/mbn_ota.txt
 chown radio.radio /data/vendor/radio/modem_config/mbn_ota.txt
 echo 1 > /data/vendor/radio/copy_complete
 

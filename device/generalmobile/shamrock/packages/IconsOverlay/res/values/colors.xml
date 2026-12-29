@@ -2,5 +2,4 @@
 <resources>
     <!-- Dark "DeviceDefault.Settings" screens (Digital Wellbeing and others) were pure black;
          use the same surface as the rest of the settings-style screens. -->
-    <color name="primary_dark_device_default_settings">#ff1f1f1f</color>
 </resources>

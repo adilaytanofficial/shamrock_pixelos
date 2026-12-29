@@ -8,6 +8,10 @@ signed again with the key it was signed with.
   make_zip.py IN.zip -o OUT.zip    work on a given zip
   make_zip.py --splash FILE        splash.img, or a 1080x1920 picture to convert
                                    (default: splash.img or splash.png next to this script)
+
+  SHAMROCK_EXTRA_APPS="maps youtube ytmusic" (or "all") adds those apps to the zip. Recovery
+  copies them to /data and they are installed as normal apps on the next boot. Unset: the zip
+  and the installation are as usual.
 """
 import argparse
 import glob
@@ -25,6 +29,8 @@ KEY_DIRS = (os.path.join(HERE, "../keys"), os.path.join(ROOT, "build/target/prod
 SPLASH_ENTRY = "install/firmware-update/splash.img"
 SPLASH_PARTITION = 11534336
 WIDTH, HEIGHT = 1080, 1920
+EXTRA_DIR = os.path.join(HERE, "../prebuilt/extra_apps")
+EXTRA_ENTRY = "install/preload/"
 # Header of the splash partition: magic, width, height, then zeros up to 512 bytes.
 SPLASH_HEADER = (b"SPLASH!!" + WIDTH.to_bytes(4, "little") + HEIGHT.to_bytes(4, "little")).ljust(512, b"\0")
 
@@ -49,11 +55,17 @@ block_image_update("/dev/block/bootdevice/by-name/vendor", package_extract_file(
 delete_recursive("/data/system/package_cache");
 ui_print("Flashing boot image...");
 package_extract_file("boot.img", "/dev/block/bootdevice/by-name/boot");
-@SPLASH@set_progress(1.000000);
+@EXTRA@@SPLASH@set_progress(1.000000);
 """
 
 SPLASH_STEP = """ui_print("Flashing splash...");
 package_extract_file("install/firmware-update/splash.img", "/dev/block/bootdevice/by-name/splash");
+"""
+
+EXTRA_STEP = """ui_print("Copying extra apps to data: @APPS@");
+ifelse(is_mounted("/data"), "", mount("ext4", "EMMC", "/dev/block/bootdevice/by-name/userdata", "/data", ""));
+delete_recursive("/data/shamrock_preload");
+package_extract_dir("install/preload", "/data/shamrock_preload") || abort("E4001: Failed to copy extra apps.");
 """
 
 REQUIRED = ("boot.img", "system.new.dat.br", "system.transfer.list", "system.patch.dat",
@@ -90,6 +102,19 @@ def load_splash(path):
     return data
 
 
+def extra_apps(value):
+    """The apps named in SHAMROCK_EXTRA_APPS, as (name, [apk paths])."""
+    available = sorted(n for n in os.listdir(EXTRA_DIR) if os.path.isdir(os.path.join(EXTRA_DIR, n)))
+    names = available if value.strip() == "all" else value.replace(",", " ").split()
+    apps = []
+    for name in names:
+        apks = sorted(glob.glob(os.path.join(EXTRA_DIR, name, "*.apk"))) if name in available else []
+        if not apks:
+            sys.exit(f"make_zip: unknown extra app {name!r}; available: {' '.join(available)}")
+        apps.append((name, apks))
+    return apps
+
+
 def signing_key(source):
     """The key the input zip was signed with, found through its certificate."""
     cert = source.read("META-INF/com/android/otacert").strip()
@@ -109,6 +134,7 @@ def main():
     source_path = args.input or newest_zip()
     output = args.output or source_path
     splash = load_splash(args.splash)
+    extra = extra_apps(os.environ.get("SHAMROCK_EXTRA_APPS", ""))
 
     with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(output))) as tmp, \
             zipfile.ZipFile(source_path) as source:
@@ -120,13 +146,14 @@ def main():
                         source.read("META-INF/com/android/metadata").decode().splitlines() if "=" in line)
         script = (SCRIPT.replace("@BUILD@", os.path.basename(source_path)[:-4].split("-", 1)[-1])
                   .replace("@TARGET@", metadata.get("post-build", "unknown"))
+                  .replace("@EXTRA@", EXTRA_STEP.replace("@APPS@", " ".join(n for n, _ in extra)) if extra else "")
                   .replace("@SPLASH@", SPLASH_STEP if splash else ""))
 
         unsigned = os.path.join(tmp, "unsigned.zip")
         replaced = ("META-INF/com/google/android/updater-script", "META-INF/com/android/otacert", SPLASH_ENTRY)
         with zipfile.ZipFile(unsigned, "w", allowZip64=True) as target:
             for info in source.infolist():
-                if info.filename in replaced:
+                if info.filename in replaced or info.filename.startswith(EXTRA_ENTRY):
                     continue
                 # Keep each entry's compression: the updater reads *.new.dat.br straight from the zip.
                 with source.open(info) as entry, target.open(info, "w") as copy:
@@ -138,6 +165,9 @@ def main():
             target.writestr("META-INF/com/google/android/updater-script", script, zipfile.ZIP_DEFLATED)
             if splash:
                 target.writestr(SPLASH_ENTRY, splash, zipfile.ZIP_DEFLATED)
+            for name, apks in extra:
+                for apk in apks:
+                    target.write(apk, f"{EXTRA_ENTRY}{name}/{os.path.basename(apk)}", zipfile.ZIP_STORED)
 
         signed = os.path.join(tmp, "signed.zip")
         subprocess.check_call([
@@ -155,7 +185,7 @@ def main():
                     digest.update(block)
             with open(output + suffix, "w") as f:
                 f.write(f"{digest.hexdigest()}  {os.path.basename(output)}\n")
-    print(f"make_zip: {output} ({'with' if splash else 'WITHOUT'} splash)")
+    print(f"make_zip: {output} ({'with' if splash else 'WITHOUT'} splash, extra apps: {' '.join(n for n, _ in extra) or 'none'})")
 
 
 if __name__ == "__main__":

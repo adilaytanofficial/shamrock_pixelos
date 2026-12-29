@@ -1,0 +1,2 @@
+type shamrock_misc_writer, domain;
+type shamrock_misc_writer_exec, exec_type, system_file_type, file_type;

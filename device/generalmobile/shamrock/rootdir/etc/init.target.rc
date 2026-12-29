@@ -38,11 +38,6 @@ on fs
     mount_all /vendor/etc/fstab.qcom
     swapon_all /vendor/etc/fstab.qcom
 
-    chown root system /mnt/vendor/persist
-    chmod 0771 /mnt/vendor/persist
-    mkdir /mnt/vendor/persist/data 0700 system system
-    mkdir /mnt/vendor/persist/bms 0700 root system
-    restorecon_recursive /mnt/vendor/persist
 
 on init
     write /sys/module/qpnp_rtc/parameters/poweron_alarm 1
@@ -59,9 +54,6 @@ on post-fs
     chmod 0660 /dev/cpuset/camera-daemon/tasks
 
 on post-fs-data
-    mkdir /persist/data/sfs 0700 system system
-    mkdir /persist/data/tz 0700 system system
-    mkdir /persist/qti_fp 0700 system system
     mkdir /data/misc/audio_pp 0771 media audio
 
 #Create folder for mm-qcamera-daemon
@@ -105,6 +97,7 @@ service vendor.qseecomd /vendor/bin/qseecomd
 service thermal-engine /vendor/bin/thermal-engine
    class main
    user root
+   group root system radio vendor_qti_diag
    socket thermal-send-client stream 0666 system system
    socket thermal-recv-client stream 0660 system system
    socket thermal-recv-passive-client stream 0666 system system
@@ -159,8 +152,17 @@ service ppd /vendor/bin/mm-pp-dpps
     disabled
 	
 on property:sys.boot_completed=1
-    # Fix zram priority
-    exec - root root -- /vendor/bin/sh -c "swapoff /dev/block/zram0; swapon -p 32758 /dev/block/zram0"
+    # CPU cores and input boost (from the system rc: vendor_init may write sysfs)
+    write /sys/devices/system/cpu/cpu0/core_ctl/disable 1
+    write /sys/devices/system/cpu/cpu4/core_ctl/disable 1
+    write /sys/devices/system/cpu/cpu1/online 1
+    write /sys/devices/system/cpu/cpu3/online 1
+    write /sys/devices/system/cpu/cpu4/online 1
+    write /sys/devices/system/cpu/cpu5/online 1
+    write /sys/devices/system/cpu/cpu6/online 1
+    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1113600 1:1113600 2:1113600 3:1113600 4:806400 5:806400 6:806400 7:806400"
+    write /sys/module/cpu_boost/parameters/input_boost_ms 80
+
 
 # shamrock: with two SIMs the RIL maps both slots to modem stack 0, so the card
 # in slot 2 is seen but its subscription is never activated (NOT_READY).

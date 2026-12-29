@@ -1,0 +1,5 @@
+typeattribute shamrock_misc_writer coredomain;
+init_daemon_domain(shamrock_misc_writer)
+
+# harmless: init does not need to pass its environment to this helper
+dontaudit init shamrock_misc_writer:process noatsecure;
