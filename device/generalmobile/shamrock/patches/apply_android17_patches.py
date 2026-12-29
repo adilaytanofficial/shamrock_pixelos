@@ -740,17 +740,13 @@ def patch_wifi_no_internet_icons():
             print("[shamrock-a17] wrote no-internet Wi-Fi icon %d" % level, file=sys.stderr)
 
 def patch_wifi_statusbar_no_internet():
-    """Status bar: connected without internet shows the arcs plus "!", with no data arrows on top."""
+    """Status bar and quick tile: connected without internet shows the arcs plus "!", with no data arrows."""
     base = os.path.join(ROOT, "frameworks/base/packages/SystemUI/src/com/android/systemui/statusbar/policy")
+    head = "private static final int[] WIFI_NO_INTERNET_ICONS = {\n"
     edits = {
         "WifiIcons.java": [(
-            "static final int[][] WIFI_SIGNAL_STRENGTH = QS_WIFI_SIGNAL_STRENGTH;",
-            "static final int[][] WIFI_SIGNAL_STRENGTH = {\n"
-            "            {\n"
-            + "".join("                    R.drawable.ic_show_x_wifi_signal_%d,\n" % i for i in range(5)) +
-            "            },\n"
-            "            WIFI_FULL_ICONS\n"
-            "    };")],
+            head + ",\n".join("            R.drawable.ic_qs_wifi_%d" % i for i in range(5)) + "\n    };",
+            head + ",\n".join("            R.drawable.ic_show_x_wifi_signal_%d" % i for i in range(5)) + "\n    };")],
         "WifiSignalController.java": [(
             "ssidPresent && mCurrentState.activityIn, ssidPresent && mCurrentState.activityOut,",
             "ssidPresent && mCurrentState.inetCondition == 1 && mCurrentState.activityIn,\n"
