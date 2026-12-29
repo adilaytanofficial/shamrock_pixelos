@@ -4324,6 +4324,41 @@ def patch_setup_dark_theme():
         print("[shamrock-settings] updated setup lock list dividers", file=sys.stderr)
 
 
+def patch_bluetooth_row_text():
+    """A device connected only for internet sharing had an empty row."""
+    lib = "frameworks/base/packages/SettingsLib/"
+    replace_source(
+        lib + "src/com/android/settingslib/bluetooth/CachedBluetoothDevice.java",
+        """        if (stringRes != R.string.bluetooth_pairing
+                || getBondState() == BluetoothDevice.BOND_BONDING) {
+""",
+        """        // Shamrock: say so when nothing more specific applies.
+        if (profileConnected && stringRes == R.string.bluetooth_pairing) {
+            return mContext.getString(R.string.shamrock_bt_connected);
+        }
+
+        if (stringRes != R.string.bluetooth_pairing
+                || getBondState() == BluetoothDevice.BOND_BONDING) {
+""",
+        "bluetooth connected text")
+    for folder, text in (("values", "Connected"), ("values-tr", "Bağlı")):
+        add_rom_strings(lib + "res/" + folder + "/strings.xml", {"shamrock_bt_connected": text})
+
+
+def patch_card_stale_summary():
+    """Preference hides an emptied summary but keeps its old text; the card code showed it
+    again, so rows stayed at "Connecting..." and the like."""
+    replace_source(
+        ADAPTER_JAVA,
+        """                shamSummary.setVisibility(View.GONE);
+            } else {
+                shamSummary.setVisibility(View.VISIBLE);""",
+        """                shamSummary.setVisibility(View.GONE);
+            } else if (!android.text.TextUtils.isEmpty(getItem(position).getSummary())) {
+                shamSummary.setVisibility(View.VISIBLE);""",
+        "card stale summary")
+
+
 def main():
     path = os.path.join(ROOT, SETTINGS_HOMEPAGE)
     if not os.path.isfile(path):
@@ -4389,6 +4424,8 @@ def main():
     patch_search_slice_pairs()
     patch_switch_style()
     patch_setup_dark_theme()
+    patch_bluetooth_row_text()
+    patch_card_stale_summary()
     return 0
 
 

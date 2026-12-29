@@ -42,3 +42,12 @@ on post-fs
     chmod 0770 /persist/rfs/mdm/sparrow
     chmod 0770 /persist/rfs/mdm/tn
     chmod 0770 /persist/rfs/shared
+
+# vendor_init may not create these in /data; moved out of the vendor rc
+on post-fs-data
+    mkdir /data/misc/camera 0770 camera camera
+    mkdir /data/misc/qsee 0770 system system
+    mkdir /data/shared 0755
+    mkdir /data/fota 0771
+    mkdir /data/hostapd 0770 system wifi
+    mkdir /data/misc/audio_pp 0771 media audio

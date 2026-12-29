@@ -1,0 +1,13 @@
+# /data/vendor has no per-service labels: on a clean install these daemons must create their own
+# files there (without this Wi-Fi does not come up at all).
+allow { wcnss_service rild time_daemon cnd loc_launcher } vendor_data_file:dir create_dir_perms;
+allow { wcnss_service rild time_daemon cnd loc_launcher } vendor_data_file:file create_file_perms;
+allow ueventd vendor_data_file:file r_file_perms;
+allow wcnss_service self:socket { read write };
+allow time_daemon mnt_vendor_file:file rw_file_perms;
+allow rild socket_device:sock_file unlink;
+allow netmgrd self:netlink_route_socket { getattr nlmsg_read setopt write };
+# the themed boot animation switch is not allowed to touch misc
+dontaudit bootanim misc_block_device:blk_file getattr;
+dontaudit shamrock_misc_writer misc_block_device:blk_file write;
+allow time_daemon mnt_vendor_file:dir search;

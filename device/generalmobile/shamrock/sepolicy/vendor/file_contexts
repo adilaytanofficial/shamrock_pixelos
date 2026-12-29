@@ -104,5 +104,3 @@
 /(vendor|system/vendor)/bin/init\.qcom\.sh u:object_r:qti_init_shell_exec:s0
 /(vendor|system/vendor)/bin/init\.qcom\.post_boot\.sh u:object_r:qti_init_shell_exec:s0
 /(vendor|system/vendor)/bin/irsc_util u:object_r:qti_irsc_exec:s0
-/system/bin/misc_writer u:object_r:shamrock_misc_writer_exec:s0
-/system/bin/themed_bootanimation u:object_r:bootanim_exec:s0

@@ -185,7 +185,6 @@ allow kernel pm_service:process { setsched };
 allow kernel self:socket { create };
 allow kernel servicemanager:process { setsched };
 allow kernel statsd:process { setsched };
-allow kernel storaged:process { setsched };
 allow kernel surfaceflinger:process { setsched };
 allow kernel system_app:process { setsched };
 allow kernel system_server:process { setsched };
@@ -253,7 +252,6 @@ allow netmgrd sysfs:file { getattr open read };
 allow netmgrd sysfs_net:dir { search };
 allow netmgrd sysfs_net:file { getattr open write };
 allow netmgrd system_net_netd_hwservice:hwservice_manager { find };
-allow netmgrd system_suspend:binder { call };
 allow netmgrd system_suspend_hwservice:hwservice_manager { find };
 allow netmgrd vendor_file:dir { read };
 
@@ -264,7 +262,6 @@ allow netutils_wrapper netmgrd:unix_stream_socket { read write };
 
 allow network_stack vendor_display_notch_prop:file { read };
 
-allow permissioncontroller_app vendor_display_notch_prop:file { read };
 
 allow platform_app vendor_display_notch_prop:file { read };
 
@@ -384,9 +381,7 @@ allow system_server userspace_reboot_config_prop:file { getattr open read };
 allow system_server userspace_reboot_exported_prop:file { getattr open };
 allow system_server vendor_display_notch_prop:file { read };
 
-allow system_server_startup vendor_display_notch_prop:file { read };
 
-allow system_suspend netmgrd:binder { transfer };
 
 allow tftp_server mnt_vendor_file:dir { getattr open read search setattr };
 allow tftp_server mnt_vendor_file:file { getattr open read setattr };
@@ -434,7 +429,6 @@ allow untrusted_app vendor_display_notch_prop:file { read };
 
 allow untrusted_app_29 vendor_display_notch_prop:file { read };
 
-allow vendor_boringssl_self_test vendor_file:dir { read };
 
 allow vendor_dataservice_app qti_slm_hwservice:hwservice_manager { find };
 

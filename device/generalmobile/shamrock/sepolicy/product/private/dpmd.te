@@ -1,3 +1,4 @@
 typeattribute dpmd coredomain;
 init_daemon_domain(dpmd)
 domain_auto_trans(dpmd, netutils_wrapper_exec, netutils_wrapper)
+allow dpmd vendor_dpmd_data_file:dir { search };

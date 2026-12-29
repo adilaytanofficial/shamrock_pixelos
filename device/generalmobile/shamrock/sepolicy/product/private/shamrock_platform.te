@@ -1,0 +1,3 @@
+# rules on platform-private types (not visible to vendor policy)
+allow kernel storaged:process { setsched };
+allow vendor_boringssl_self_test vendor_file:dir { read };
