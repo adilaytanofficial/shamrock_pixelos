@@ -36,3 +36,4 @@ GM 5 Plus için Android 11 tabanlı PixelOS. Depoda cihaz, vendor ve kernel ağa
 
 - VoWiFi desteklenmiyor
 - Görüntülü arama desteklenmiyor
+- GPS kısmi olarak çalışmaktadır.
