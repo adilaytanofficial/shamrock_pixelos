@@ -1,0 +1,11 @@
+service shamrock-datacheck /system/bin/sh /system/system_ext/bin/shamrock-datacheck.sh
+    class late_start
+    user root
+    group root system
+    disabled
+    oneshot
+    seclabel u:r:su:s0
+
+# Only until it has reached a result once, i.e. on the first boot.
+on property:sys.boot_completed=1 && property:persist.shamrock.datacheck=
+    start shamrock-datacheck

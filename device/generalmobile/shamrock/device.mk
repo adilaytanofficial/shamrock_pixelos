@@ -1136,3 +1136,9 @@ PRODUCT_COPY_FILES += \
 # One-time setup of a fresh data partition and the every-boot kernel knobs.
 PRODUCT_PACKAGES += \
     shamrock-firstboot
+
+# First boot: recover SIM data registration if the modem lost it.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/firstboot/shamrock-datacheck.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/bin/shamrock-datacheck.sh \
+    $(LOCAL_PATH)/firstboot/shamrock-datacheck.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/shamrock-datacheck.rc
+
