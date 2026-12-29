@@ -86,5 +86,3 @@ adb reboot
 | Şebeke | arama yap, mobil veriyle gezin | ses iki yönlü, internet var |
 | Wi-Fi | ağa bağlan | internet erişimi |
 | Kamera | fotoğraf ve video çek | dosyalar kaydedilir |
-
-> Bu adımlar sıfırdan indirilmiş bir kaynak ağacında henüz denenmedi.
